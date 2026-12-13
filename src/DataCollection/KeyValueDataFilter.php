@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
 /**
  * Applies a {@see KeyValueCollectionBehavior} together with the sensitive deny list to key-value data.

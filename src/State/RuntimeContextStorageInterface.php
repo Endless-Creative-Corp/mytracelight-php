@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\State;
+namespace MyTraceLight\State;
 
-use Sentry\SentrySdk;
+use MyTraceLight\MyTraceLightSdk;
 
 /**
  * Stores the SDK runtime context for the current logical execution.
@@ -13,7 +13,7 @@ use Sentry\SentrySdk;
  * They must start a context before replacing the current Hub so one execution
  * cannot modify the process-wide baseline used by other executions.
  *
- * Integrations must call {@see SentrySdk::endContext()} before execution-local
+ * Integrations must call {@see MyTraceLightSdk::endContext()} before execution-local
  * state is released so buffered telemetry is flushed. Storage must still release
  * the context if an execution terminates without reaching that boundary.
  *
@@ -22,7 +22,7 @@ use Sentry\SentrySdk;
  * independent context.
  *
  * Storage is registered once during framework bootstrap through
- * {@see SentrySdk::setRuntimeContextStorage()} and remains registered across SDK
+ * {@see MyTraceLightSdk::setRuntimeContextStorage()} and remains registered across SDK
  * initialization. SDK initialization and registration changes discard the context
  * stored for the current logical execution without flushing it. Concurrent runtimes
  * must not reinitialize the SDK or change the registration while other logical

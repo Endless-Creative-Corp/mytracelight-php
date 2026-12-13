@@ -2,37 +2,37 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\State;
+namespace MyTraceLight\Tests\State;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\Breadcrumb;
-use Sentry\CheckIn;
-use Sentry\CheckInStatus;
-use Sentry\Client;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\EventId;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\MonitorConfig;
-use Sentry\MonitorSchedule;
-use Sentry\Options;
-use Sentry\Profiling\ProfilerInterface;
-use Sentry\Profiling\Profiles;
-use Sentry\SentrySdk;
-use Sentry\Severity;
-use Sentry\State\Hub;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\Tests\StubLogger;
-use Sentry\Tests\StubTransport;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\SamplingContext;
-use Sentry\Tracing\TransactionContext;
-use Sentry\Tracing\TransactionMetadata;
-use Sentry\Util\SentryUid;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\CheckIn;
+use MyTraceLight\CheckInStatus;
+use MyTraceLight\Client;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\EventId;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\MonitorConfig;
+use MyTraceLight\MonitorSchedule;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\ProfilerInterface;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Severity;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tests\StubLogger;
+use MyTraceLight\Tests\StubTransport;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\SamplingContext;
+use MyTraceLight\Tracing\TransactionContext;
+use MyTraceLight\Tracing\TransactionMetadata;
+use MyTraceLight\Util\MyTraceLightUid;
 
 final class HubTest extends TestCase
 {
@@ -440,7 +440,7 @@ final class HubTest extends TestCase
         $expectedCheckIn = new CheckIn(
             'test-crontab',
             CheckInStatus::ok(),
-            SentryUid::generate(),
+            MyTraceLightUid::generate(),
             '0.0.1-dev',
             Event::DEFAULT_ENVIRONMENT,
             10,
@@ -715,7 +715,7 @@ final class HubTest extends TestCase
         ], StubLogger::$logs);
     }
 
-    public function testStartTransactionIgnoresBaggageSampleRateWithoutSentryTrace(): void
+    public function testStartTransactionIgnoresBaggageSampleRateWithoutMyTraceLightTrace(): void
     {
         $client = $this->createMock(ClientInterface::class);
         $client->expects($this->once())
@@ -1293,7 +1293,7 @@ final class HubTest extends TestCase
         $firstTransaction = $hub->startTransaction(TransactionContext::make());
 
         $cancellation = new \RuntimeException('Request canceled');
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
             return $exception === $cancellation;
         });
         $hub->pushScope();
@@ -1328,7 +1328,7 @@ final class HubTest extends TestCase
 
     private function initHubWithProfileLifecycleTrace(): HubInterface
     {
-        $hub = SentrySdk::init();
+        $hub = MyTraceLightSdk::init();
         $hub->bindClient(new Client(new Options([
             'traces_sample_rate' => 1.0,
             'profile_lifecycle' => 'trace',

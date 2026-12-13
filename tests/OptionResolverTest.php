@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Sentry\OptionsResolver;
+use MyTraceLight\OptionsResolver;
 
 class OptionResolverTest extends TestCase
 {

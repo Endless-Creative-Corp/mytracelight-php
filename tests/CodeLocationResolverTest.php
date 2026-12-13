@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Frame;
-use Sentry\Options;
-use Sentry\Serializer\RepresentationSerializer;
-use Sentry\Util\CodeLocationResolver;
+use MyTraceLight\Frame;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\RepresentationSerializer;
+use MyTraceLight\Util\CodeLocationResolver;
 
 final class CodeLocationResolverTest extends TestCase
 {

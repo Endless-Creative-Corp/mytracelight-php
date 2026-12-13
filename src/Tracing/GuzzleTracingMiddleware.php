@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
 use GuzzleHttp\Exception\RequestException as GuzzleRequestException;
 use GuzzleHttp\Promise\Create;
@@ -10,17 +10,17 @@ use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7\Uri;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use Sentry\Breadcrumb;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\HttpSpanDataCollector;
-use Sentry\DataCollection\HttpUrlCollector;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\State\HubInterface;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\HttpSpanDataCollector;
+use MyTraceLight\DataCollection\HttpUrlCollector;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubInterface;
 
-use function Sentry\getBaggage;
-use function Sentry\getTraceparent;
+use function MyTraceLight\getBaggage;
+use function MyTraceLight\getTraceparent;
 
 /**
  * This handler traces each outgoing HTTP request by recording performance data.
@@ -31,7 +31,7 @@ final class GuzzleTracingMiddleware
     {
         return static function (callable $handler) use ($hub): \Closure {
             return static function (RequestInterface $request, array $options) use ($hub, $handler) {
-                $hub = $hub ?? SentrySdk::getCurrentHub();
+                $hub = $hub ?? MyTraceLightSdk::getCurrentHub();
                 $client = $hub->getClient();
                 $parentSpan = $hub->getSpan();
                 $requestUri = $request->getUri();
@@ -190,9 +190,9 @@ final class GuzzleTracingMiddleware
 
     /**
      * Keeps the baggage members of other vendors that are already set on the request
-     * and replaces only the Sentry ones.
+     * and replaces only the MyTraceLight ones.
      */
-    private static function mergeBaggage(string $existingBaggage, string $sentryBaggage): string
+    private static function mergeBaggage(string $existingBaggage, string $mytracelightBaggage): string
     {
         $members = [];
 
@@ -204,7 +204,7 @@ final class GuzzleTracingMiddleware
             }
         }
 
-        $members[] = $sentryBaggage;
+        $members[] = $mytracelightBaggage;
 
         return implode(',', $members);
     }

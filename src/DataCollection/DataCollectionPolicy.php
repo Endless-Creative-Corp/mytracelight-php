@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
-use Sentry\Options;
-use Sentry\State\HubInterface;
+use MyTraceLight\Options;
+use MyTraceLight\State\HubInterface;
 
 /**
  * The policy acts as a container to deal with legacy and new data collection options.

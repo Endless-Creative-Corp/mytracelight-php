@@ -12,13 +12,13 @@ fatal_error_backtraces=1
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ErrorHandler;
-use Sentry\Exception\FatalErrorException;
-use Sentry\Options;
-use Sentry\Serializer\RepresentationSerializer;
-use Sentry\StacktraceBuilder;
+use MyTraceLight\ErrorHandler;
+use MyTraceLight\Exception\FatalErrorException;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\RepresentationSerializer;
+use MyTraceLight\StacktraceBuilder;
 
 $vendor = __DIR__;
 
@@ -70,7 +70,7 @@ function innerRecursion(int $depth): void
 outerRecursion(0);
 ?>
 --EXPECTF--
-Fatal error: Class Sentry\Tests\TestClass contains 1 abstract method and must therefore be declared abstract or implement the remaining method (JsonSerializable::jsonSerialize) in %s on line %d
+Fatal error: Class MyTraceLight\Tests\TestClass contains 1 abstract method and must therefore be declared abstract or implement the remaining method (JsonSerializable::jsonSerialize) in %s on line %d
 Stack trace:
 %A
 All frames: %d

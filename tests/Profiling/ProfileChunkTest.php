@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Profiling;
+namespace MyTraceLight\Tests\Profiling;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\Profiling\ExcimerLogConverter;
-use Sentry\Profiling\ProfileChunk;
-use Sentry\Profiling\ProfileData;
-use Sentry\Profiling\ProfileFrame;
-use Sentry\Profiling\ProfileSample;
-use Sentry\Util\JSON;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\ExcimerLogConverter;
+use MyTraceLight\Profiling\ProfileChunk;
+use MyTraceLight\Profiling\ProfileData;
+use MyTraceLight\Profiling\ProfileFrame;
+use MyTraceLight\Profiling\ProfileSample;
+use MyTraceLight\Util\JSON;
 
 final class ProfileChunkTest extends TestCase
 {
@@ -26,7 +26,7 @@ final class ProfileChunkTest extends TestCase
         $event = Event::createEvent();
         $event->setRelease('1.0.0');
         $event->setEnvironment('dev');
-        $event->setSdkIdentifier('sentry.php');
+        $event->setSdkIdentifier('mytracelight.php');
         $event->setSdkVersion('4.34.0');
 
         $chunk = new ProfileChunk(self::PROFILER_ID, self::START_TIMESTAMP, self::getProfileData(new Options([
@@ -44,7 +44,7 @@ final class ProfileChunkTest extends TestCase
             'platform' => 'php',
             'environment' => 'dev',
             'client_sdk' => [
-                'name' => 'sentry.php',
+                'name' => 'mytracelight.php',
                 'version' => '4.34.0',
             ],
             'profile' => [

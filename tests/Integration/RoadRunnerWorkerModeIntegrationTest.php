@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Integration;
+namespace MyTraceLight\Tests\Integration;
 
 final class RoadRunnerWorkerModeIntegrationTest extends RuntimeContextWorkerModeIntegrationTestCase
 {

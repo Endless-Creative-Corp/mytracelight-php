@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Profiling;
+namespace MyTraceLight\Profiling;
 
-use Sentry\Options;
-use Sentry\Util\PrefixStripper;
+use MyTraceLight\Options;
+use MyTraceLight\Util\PrefixStripper;
 
 /**
  * Converts the stack samples recorded by Excimer into the deduplicated frames,
- * stacks and samples shared by all Sentry profile formats.
+ * stacks and samples shared by all MyTraceLight profile formats.
  *
  * @phpstan-type ExcimerLogStackEntryTrace array{
  *     file: string,
@@ -107,7 +107,7 @@ final class ExcimerLogConverter
 
             // When blocking calls happen, Excimer will produce a sample with the timestamp when the blocking call
             // ended and with an event count to describe how many ticks were spent in the blocking call.
-            // This can lead to invalid flame graphs, as Sentry shows each sample until the next one, which attributes
+            // This can lead to invalid flame graphs, as MyTraceLight shows each sample until the next one, which attributes
             // the waiting time to the previous call.
             // Here, we estimate when the blocking call actually started, leading to a correct flame graph.
             $sampleTimestamp = $timestamp;

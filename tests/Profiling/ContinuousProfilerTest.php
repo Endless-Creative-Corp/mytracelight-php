@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Profiling;
+namespace MyTraceLight\Tests\Profiling;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\Client;
-use Sentry\ClientInterface;
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\Event;
-use Sentry\EventType;
-use Sentry\Options;
-use Sentry\Profiling\ContinuousProfiler;
-use Sentry\Profiling\Profiles;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
-use Sentry\Tests\ClientReport\ClientReportAssertions;
-use Sentry\Tests\StubLogger;
-use Sentry\Tests\StubTransport;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\Client;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\Event;
+use MyTraceLight\EventType;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\ContinuousProfiler;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tests\ClientReport\ClientReportAssertions;
+use MyTraceLight\Tests\StubLogger;
+use MyTraceLight\Tests\StubTransport;
+use MyTraceLight\Tracing\TransactionContext;
 
 final class ContinuousProfilerTest extends TestCase
 {
@@ -101,7 +101,7 @@ final class ContinuousProfilerTest extends TestCase
                     $profiler->startForRootSpan('second');
                 }
             });
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $profiler->startForRootSpan('first');
         try {
@@ -131,7 +131,7 @@ final class ContinuousProfilerTest extends TestCase
 
         $eventProcessorCalled = false;
 
-        SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope) use (&$eventProcessorCalled): void {
+        MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope) use (&$eventProcessorCalled): void {
             $scope->addEventProcessor(static function (Event $event) use (&$eventProcessorCalled): Event {
                 $eventProcessorCalled = true;
 
@@ -261,7 +261,7 @@ final class ContinuousProfilerTest extends TestCase
             'profile_lifecycle' => 'trace',
             'profile_session_sample_rate' => 1.0,
         ]);
-        $transaction = SentrySdk::getCurrentHub()->startTransaction(TransactionContext::make()->setEndTimestamp(123.0));
+        $transaction = MyTraceLightSdk::getCurrentHub()->startTransaction(TransactionContext::make()->setEndTimestamp(123.0));
         $profiler = Profiles::getInstance()->continuousProfiler();
         $this->assertTrue($profiler->isRunning());
 
@@ -458,7 +458,7 @@ final class ContinuousProfilerTest extends TestCase
         try {
             self::busyWait(0.1);
 
-            SentrySdk::init();
+            MyTraceLightSdk::init();
 
             $profiler->capturePendingChunks();
 
@@ -486,7 +486,7 @@ final class ContinuousProfilerTest extends TestCase
         $client->method('captureEvent')
             ->willThrowException(new \RuntimeException('Failed to capture the event.'));
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $profiler = new ContinuousProfiler();
         $profiler->start();
@@ -795,7 +795,7 @@ final class ContinuousProfilerTest extends TestCase
 
         $profiler->start();
 
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
         $profiler->start();
 
@@ -1080,7 +1080,7 @@ final class ContinuousProfilerTest extends TestCase
     {
         $client = new Client(new Options($options), StubTransport::getInstance());
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         return $client;
     }
@@ -1120,7 +1120,7 @@ final class ContinuousProfilerTest extends TestCase
      */
     private function tryRunInForkedProcess(callable $callback, float $timeout): ?array
     {
-        $resultFile = tempnam(sys_get_temp_dir(), 'sentry-profiler-fork');
+        $resultFile = tempnam(sys_get_temp_dir(), 'mytracelight-profiler-fork');
 
         $pid = pcntl_fork();
 

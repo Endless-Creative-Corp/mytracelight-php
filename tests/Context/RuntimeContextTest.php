@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Context;
+namespace MyTraceLight\Tests\Context;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Context\RuntimeContext;
+use MyTraceLight\Context\RuntimeContext;
 
 final class RuntimeContextTest extends TestCase
 {

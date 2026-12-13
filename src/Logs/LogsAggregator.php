@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Logs;
+namespace MyTraceLight\Logs;
 
-use Sentry\Attributes\Attribute;
-use Sentry\Client;
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\ClientReport\Reason;
-use Sentry\Event;
-use Sentry\EventId;
-use Sentry\SentrySdk;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\Transport\DataCategory;
-use Sentry\Util\Arr;
-use Sentry\Util\Str;
-use Sentry\Util\TelemetryStorage;
+use MyTraceLight\Attributes\Attribute;
+use MyTraceLight\Client;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\Reason;
+use MyTraceLight\Event;
+use MyTraceLight\EventId;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Transport\DataCategory;
+use MyTraceLight\Util\Arr;
+use MyTraceLight\Util\Str;
+use MyTraceLight\Util\TelemetryStorage;
 
 /**
  * @internal
@@ -43,7 +43,7 @@ final class LogsAggregator
     ): void {
         $timestamp = microtime(true);
 
-        $hub = SentrySdk::getCurrentHub();
+        $hub = MyTraceLightSdk::getCurrentHub();
         $client = $hub->getClient();
 
         // There is no need to continue if there is no client
@@ -141,7 +141,7 @@ final class LogsAggregator
         try {
             $log = ($options->getBeforeSendLogCallback())($log);
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
@@ -190,7 +190,7 @@ final class LogsAggregator
             return null;
         }
 
-        $hub = $hub ?? SentrySdk::getCurrentHub();
+        $hub = $hub ?? MyTraceLightSdk::getCurrentHub();
         $event = Event::createLogs()->setLogs($this->logs->drain());
 
         return $hub->captureEvent($event);

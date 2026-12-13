@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
 use GuzzleHttp\Psr7\Uri;
 use Psr\Http\Message\UriInterface;

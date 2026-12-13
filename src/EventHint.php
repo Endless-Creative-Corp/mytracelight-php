@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 /**
  * This class represents hints on how to process an event.

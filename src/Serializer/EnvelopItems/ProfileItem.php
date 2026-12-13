@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer\EnvelopItems;
+namespace MyTraceLight\Serializer\EnvelopItems;
 
-use Sentry\Event;
-use Sentry\Profiling\Profile;
-use Sentry\Util\JSON;
+use MyTraceLight\Event;
+use MyTraceLight\Profiling\Profile;
+use MyTraceLight\Util\JSON;
 
 /**
  * @internal

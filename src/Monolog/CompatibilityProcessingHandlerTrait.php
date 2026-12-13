@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Monolog;
+namespace MyTraceLight\Monolog;
 
 use Monolog\Level;
 use Monolog\Logger;
 use Monolog\LogRecord;
-use Sentry\Severity;
+use MyTraceLight\Severity;
 
 if (Logger::API >= 3) {
     /**
@@ -31,7 +31,7 @@ if (Logger::API >= 3) {
         }
 
         /**
-         * Translates the Monolog level into the Sentry severity.
+         * Translates the Monolog level into the MyTraceLight severity.
          */
         private static function getSeverityFromLevel(int $level): Severity
         {
@@ -77,7 +77,7 @@ if (Logger::API >= 3) {
         }
 
         /**
-         * Translates the Monolog level into the Sentry severity.
+         * Translates the Monolog level into the MyTraceLight severity.
          *
          * @param Logger::DEBUG|Logger::INFO|Logger::NOTICE|Logger::WARNING|Logger::ERROR|Logger::CRITICAL|Logger::ALERT|Logger::EMERGENCY $level The Monolog log level
          */

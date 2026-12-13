@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\EventId;
+use MyTraceLight\EventId;
 
 final class EventIdTest extends TestCase
 {

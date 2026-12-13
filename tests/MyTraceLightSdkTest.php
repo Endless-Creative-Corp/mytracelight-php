@@ -2,46 +2,46 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\Breadcrumb;
-use Sentry\Client;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\Logs\Logs;
-use Sentry\Metrics\TraceMetrics;
-use Sentry\Options;
-use Sentry\Profiling\ContinuousProfiler;
-use Sentry\Profiling\Profiles;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanContext;
-use Sentry\Tracing\TransactionContext;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\Client;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\Logs\Logs;
+use MyTraceLight\Metrics\TraceMetrics;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\ContinuousProfiler;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\TransactionContext;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
 
-final class SentrySdkTest extends TestCase
+final class MyTraceLightSdkTest extends TestCase
 {
     public function testInit(): void
     {
-        $hub1 = SentrySdk::init();
-        $hub2 = SentrySdk::getCurrentHub();
+        $hub1 = MyTraceLightSdk::init();
+        $hub2 = MyTraceLightSdk::getCurrentHub();
 
         $this->assertSame($hub1, $hub2);
-        $this->assertNotSame(SentrySdk::init(), SentrySdk::init());
+        $this->assertNotSame(MyTraceLightSdk::init(), MyTraceLightSdk::init());
     }
 
     public function testGetCurrentHub(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
-        $hub2 = SentrySdk::getCurrentHub();
-        $hub3 = SentrySdk::getCurrentHub();
+        $hub2 = MyTraceLightSdk::getCurrentHub();
+        $hub3 = MyTraceLightSdk::getCurrentHub();
 
         $this->assertSame($hub2, $hub3);
     }
@@ -50,29 +50,29 @@ final class SentrySdkTest extends TestCase
     {
         $hub = new Hub();
 
-        $this->assertSame($hub, SentrySdk::setCurrentHub($hub));
-        $this->assertSame($hub, SentrySdk::getCurrentHub());
+        $this->assertSame($hub, MyTraceLightSdk::setCurrentHub($hub));
+        $this->assertSame($hub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testStartAndEndContextIsolateScopeData(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
-        SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope): void {
+        MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope): void {
             $scope->setTag('baseline', 'yes');
         });
 
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
 
-        SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope): void {
+        MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope): void {
             $scope->setTag('request', 'yes');
         });
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
         $event = Event::createEvent();
 
-        SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope) use (&$event): void {
+        MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope) use (&$event): void {
             $event = $scope->applyToEvent($event);
         });
 
@@ -82,26 +82,26 @@ final class SentrySdkTest extends TestCase
 
     public function testStartContextDoesNotInheritBaselineSpan(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
         $baselineSpan = new Span(new SpanContext());
-        SentrySdk::getCurrentHub()->setSpan($baselineSpan);
+        MyTraceLightSdk::getCurrentHub()->setSpan($baselineSpan);
 
-        SentrySdk::startContext();
-        $contextHub = SentrySdk::getCurrentHub();
+        MyTraceLightSdk::startContext();
+        $contextHub = MyTraceLightSdk::getCurrentHub();
 
         $this->assertNull($contextHub->getSpan());
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
-        $this->assertSame($baselineSpan, SentrySdk::getCurrentHub()->getSpan());
+        $this->assertSame($baselineSpan, MyTraceLightSdk::getCurrentHub()->getSpan());
     }
 
     public function testStartContextUsesProvidedHubAsIs(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
         $span = new Span(new SpanContext());
         $hub = new Hub();
         $hub->setSpan($span);
@@ -110,30 +110,30 @@ final class SentrySdkTest extends TestCase
             $traceparent = $scope->getPropagationContext()->toTraceparent();
         });
 
-        SentrySdk::startContext($hub);
+        MyTraceLightSdk::startContext($hub);
 
-        $this->assertSame($hub, SentrySdk::getCurrentHub());
-        $this->assertSame($span, SentrySdk::getCurrentHub()->getSpan());
+        $this->assertSame($hub, MyTraceLightSdk::getCurrentHub());
+        $this->assertSame($span, MyTraceLightSdk::getCurrentHub()->getSpan());
         $this->assertSame($traceparent, $this->getCurrentScopeTraceparent());
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testStartContextCreatesFreshPropagationContext(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
         $globalTraceparent = $this->getCurrentScopeTraceparent();
 
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
         $firstContextTraceparent = $this->getCurrentScopeTraceparent();
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
         $secondContextTraceparent = $this->getCurrentScopeTraceparent();
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
         $this->assertNotSame($globalTraceparent, $firstContextTraceparent);
         $this->assertNotSame($firstContextTraceparent, $secondContextTraceparent);
@@ -141,77 +141,77 @@ final class SentrySdkTest extends TestCase
 
     public function testWithContextResetsSpanAndTransactionAcrossInvocations(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
-        SentrySdk::withContext(function (): void {
-            $transaction = SentrySdk::getCurrentHub()->startTransaction(new TransactionContext('request-1'));
-            SentrySdk::getCurrentHub()->setSpan($transaction);
+        MyTraceLightSdk::withContext(function (): void {
+            $transaction = MyTraceLightSdk::getCurrentHub()->startTransaction(new TransactionContext('request-1'));
+            MyTraceLightSdk::getCurrentHub()->setSpan($transaction);
 
-            $this->assertSame($transaction, SentrySdk::getCurrentHub()->getSpan());
-            $this->assertSame($transaction, SentrySdk::getCurrentHub()->getTransaction());
+            $this->assertSame($transaction, MyTraceLightSdk::getCurrentHub()->getSpan());
+            $this->assertSame($transaction, MyTraceLightSdk::getCurrentHub()->getTransaction());
         });
 
-        SentrySdk::withContext(function (): void {
-            $this->assertNull(SentrySdk::getCurrentHub()->getSpan());
-            $this->assertNull(SentrySdk::getCurrentHub()->getTransaction());
+        MyTraceLightSdk::withContext(function (): void {
+            $this->assertNull(MyTraceLightSdk::getCurrentHub()->getSpan());
+            $this->assertNull(MyTraceLightSdk::getCurrentHub()->getTransaction());
         });
     }
 
     public function testNestedStartContextIsNoOp(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
 
-        SentrySdk::startContext();
-        $firstContextHub = SentrySdk::getCurrentHub();
+        MyTraceLightSdk::startContext();
+        $firstContextHub = MyTraceLightSdk::getCurrentHub();
 
-        SentrySdk::startContext();
-        $secondContextHub = SentrySdk::getCurrentHub();
+        MyTraceLightSdk::startContext();
+        $secondContextHub = MyTraceLightSdk::getCurrentHub();
 
         $this->assertNotSame($globalHub, $firstContextHub);
         $this->assertSame($firstContextHub, $secondContextHub);
 
-        SentrySdk::endContext();
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        MyTraceLightSdk::endContext();
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
 
-        SentrySdk::endContext();
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        MyTraceLightSdk::endContext();
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testNestedStartContextIgnoresProvidedHub(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
 
-        SentrySdk::startContext();
-        $contextHub = SentrySdk::getCurrentHub();
+        MyTraceLightSdk::startContext();
+        $contextHub = MyTraceLightSdk::getCurrentHub();
 
-        SentrySdk::startContext(new Hub());
+        MyTraceLightSdk::startContext(new Hub());
 
-        $this->assertSame($contextHub, SentrySdk::getCurrentHub());
+        $this->assertSame($contextHub, MyTraceLightSdk::getCurrentHub());
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testRuntimeContextStorageIsolatesConcurrentExecutions(): void
     {
         $storage = new StubRuntimeContextStorage();
-        SentrySdk::setRuntimeContextStorage($storage);
-        $globalHub = SentrySdk::init();
+        MyTraceLightSdk::setRuntimeContextStorage($storage);
+        $globalHub = MyTraceLightSdk::init();
 
         $storage->switchTo('first');
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
 
-        $firstContext = SentrySdk::getCurrentRuntimeContext();
+        $firstContext = MyTraceLightSdk::getCurrentRuntimeContext();
         $firstLogsAggregator = $firstContext->getLogsAggregator();
         $firstMetricsAggregator = $firstContext->getMetricsAggregator();
         $firstHub = new Hub();
 
-        SentrySdk::setCurrentHub($firstHub);
+        MyTraceLightSdk::setCurrentHub($firstHub);
 
         $this->assertSame($firstHub, $firstContext->getHub());
 
@@ -220,9 +220,9 @@ final class SentrySdkTest extends TestCase
         });
 
         $storage->switchTo('second');
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
 
-        $secondContext = SentrySdk::getCurrentRuntimeContext();
+        $secondContext = MyTraceLightSdk::getCurrentRuntimeContext();
         $secondHub = $secondContext->getHub();
 
         $secondHub->configureScope(static function (Scope $scope): void {
@@ -236,42 +236,42 @@ final class SentrySdkTest extends TestCase
 
         $storage->switchTo('first');
 
-        $this->assertSame($firstContext, SentrySdk::getCurrentRuntimeContext());
+        $this->assertSame($firstContext, MyTraceLightSdk::getCurrentRuntimeContext());
         $this->assertSame('first', $this->getCurrentScopeTag('execution'));
 
         $storage->switchTo('second');
 
-        $this->assertSame($secondContext, SentrySdk::getCurrentRuntimeContext());
+        $this->assertSame($secondContext, MyTraceLightSdk::getCurrentRuntimeContext());
         $this->assertSame('second', $this->getCurrentScopeTag('execution'));
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
 
         $storage->switchTo('first');
 
-        $this->assertSame($firstContext, SentrySdk::getCurrentRuntimeContext());
+        $this->assertSame($firstContext, MyTraceLightSdk::getCurrentRuntimeContext());
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testRuntimeContextStorageCanReleaseAbandonedExecutions(): void
     {
         $storage = new StubRuntimeContextStorage();
-        SentrySdk::setRuntimeContextStorage($storage);
-        $globalHub = SentrySdk::init();
+        MyTraceLightSdk::setRuntimeContextStorage($storage);
+        $globalHub = MyTraceLightSdk::init();
 
         $storage->switchTo('abandoned');
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
 
-        $abandonedContext = SentrySdk::getCurrentRuntimeContext();
+        $abandonedContext = MyTraceLightSdk::getCurrentRuntimeContext();
 
         $storage->release('abandoned');
 
-        $this->assertNotSame($abandonedContext, SentrySdk::getCurrentRuntimeContext());
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertNotSame($abandonedContext, MyTraceLightSdk::getCurrentRuntimeContext());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testRepeatedEndContextWithRuntimeContextStorageIsNoOp(): void
@@ -286,20 +286,20 @@ final class SentrySdkTest extends TestCase
             ->willReturn(new Result(ResultStatus::success()));
 
         $storage = new StubRuntimeContextStorage();
-        SentrySdk::setRuntimeContextStorage($storage);
-        $globalHub = SentrySdk::init();
+        MyTraceLightSdk::setRuntimeContextStorage($storage);
+        $globalHub = MyTraceLightSdk::init();
         $globalHub->bindClient($client);
 
         $storage->switchTo('request');
-        SentrySdk::startContext();
-        SentrySdk::endContext();
+        MyTraceLightSdk::startContext();
+        MyTraceLightSdk::endContext();
 
         $this->assertNull($storage->get());
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
         $this->assertNull($storage->get());
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testInitClearsContextStoredByPreviousManager(): void
@@ -319,30 +319,30 @@ final class SentrySdkTest extends TestCase
             ->willReturn(new Result(ResultStatus::success()));
 
         $storage = new StubRuntimeContextStorage();
-        SentrySdk::setRuntimeContextStorage($storage);
-        SentrySdk::init()->bindClient($firstClient);
+        MyTraceLightSdk::setRuntimeContextStorage($storage);
+        MyTraceLightSdk::init()->bindClient($firstClient);
 
         $storage->switchTo('request');
-        SentrySdk::startContext();
-        $previousHub = SentrySdk::getCurrentHub();
+        MyTraceLightSdk::startContext();
+        $previousHub = MyTraceLightSdk::getCurrentHub();
 
-        $freshHub = SentrySdk::init();
+        $freshHub = MyTraceLightSdk::init();
 
         $this->assertNull($storage->get());
         $this->assertNotSame($previousHub, $freshHub);
 
         $freshHub->bindClient($secondClient);
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
         $this->assertNull($storage->get());
 
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
 
         $this->assertNotNull($storage->get());
-        $this->assertSame($secondClient, SentrySdk::getCurrentHub()->getClient());
+        $this->assertSame($secondClient, MyTraceLightSdk::getCurrentHub()->getClient());
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
     }
 
     public function testReplacingRuntimeContextStorageDiscardsContextFromPreviousStorage(): void
@@ -350,48 +350,48 @@ final class SentrySdkTest extends TestCase
         $firstStorage = new StubRuntimeContextStorage();
         $secondStorage = new StubRuntimeContextStorage();
 
-        SentrySdk::setRuntimeContextStorage($firstStorage);
-        $globalHub = SentrySdk::init();
-        SentrySdk::startContext();
+        MyTraceLightSdk::setRuntimeContextStorage($firstStorage);
+        $globalHub = MyTraceLightSdk::init();
+        MyTraceLightSdk::startContext();
 
         $this->assertNotNull($firstStorage->get());
 
-        SentrySdk::setRuntimeContextStorage($secondStorage);
+        MyTraceLightSdk::setRuntimeContextStorage($secondStorage);
 
         $this->assertNull($firstStorage->get());
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
 
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
 
         $this->assertNull($firstStorage->get());
-        $this->assertSame(SentrySdk::getCurrentRuntimeContext(), $secondStorage->get());
+        $this->assertSame(MyTraceLightSdk::getCurrentRuntimeContext(), $secondStorage->get());
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
     }
 
     public function testUnregisteringRuntimeContextStorageRestoresProcessLocalContext(): void
     {
         $storage = new StubRuntimeContextStorage();
 
-        SentrySdk::setRuntimeContextStorage($storage);
-        $globalHub = SentrySdk::init();
-        SentrySdk::startContext();
+        MyTraceLightSdk::setRuntimeContextStorage($storage);
+        $globalHub = MyTraceLightSdk::init();
+        MyTraceLightSdk::startContext();
 
         $this->assertNotNull($storage->get());
 
-        SentrySdk::setRuntimeContextStorage(null);
+        MyTraceLightSdk::setRuntimeContextStorage(null);
 
         $this->assertNull($storage->get());
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
 
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
 
         $this->assertNull($storage->get());
-        $this->assertNotSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertNotSame($globalHub, MyTraceLightSdk::getCurrentHub());
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testEndContextFlushesClientTransportWithOptionalTimeout(): void
@@ -406,10 +406,10 @@ final class SentrySdkTest extends TestCase
             ->with(12)
             ->willReturn(new Result(ResultStatus::success()));
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
-        SentrySdk::startContext();
-        SentrySdk::endContext(12);
+        MyTraceLightSdk::startContext();
+        MyTraceLightSdk::endContext(12);
     }
 
     /**
@@ -419,7 +419,7 @@ final class SentrySdkTest extends TestCase
     {
         StubTransport::$events = [];
 
-        SentrySdk::init()->bindClient(new Client(new Options(['profile_session_sample_rate' => 1.0]), StubTransport::getInstance()));
+        MyTraceLightSdk::init()->bindClient(new Client(new Options(['profile_session_sample_rate' => 1.0]), StubTransport::getInstance()));
 
         $profiler = Profiles::getInstance()->continuousProfiler();
         $profiler->start();
@@ -428,7 +428,7 @@ final class SentrySdkTest extends TestCase
 
         self::busyWait(0.05);
 
-        SentrySdk::flush();
+        MyTraceLightSdk::flush();
 
         $this->assertTrue($profiler->isRunning());
         $this->assertSame($profilerId, $profiler->getProfilerId());
@@ -457,14 +457,14 @@ final class SentrySdkTest extends TestCase
 
         $profiler = Profiles::getInstance()->continuousProfiler();
 
-        SentrySdk::startContext();
-        SentrySdk::getCurrentHub()->startTransaction(TransactionContext::make());
+        MyTraceLightSdk::startContext();
+        MyTraceLightSdk::getCurrentHub()->startTransaction(TransactionContext::make());
 
         $this->assertTrue($profiler->isRunning());
 
         self::busyWait(0.05);
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
         $this->assertFalse($profiler->isRunning());
         $this->assertCount(1, StubTransport::$events);
@@ -480,12 +480,12 @@ final class SentrySdkTest extends TestCase
 
         $profiler = Profiles::getInstance()->continuousProfiler();
 
-        SentrySdk::startContext();
-        SentrySdk::getCurrentHub()->startTransaction(TransactionContext::make());
+        MyTraceLightSdk::startContext();
+        MyTraceLightSdk::getCurrentHub()->startTransaction(TransactionContext::make());
 
         $this->assertTrue($profiler->isRunning());
 
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
         $this->assertFalse($profiler->isRunning());
     }
@@ -498,11 +498,11 @@ final class SentrySdkTest extends TestCase
         self::initWithProfileLifecycleTrace();
 
         $profiler = Profiles::getInstance()->continuousProfiler();
-        $transaction = SentrySdk::getCurrentHub()->startTransaction(TransactionContext::make());
+        $transaction = MyTraceLightSdk::getCurrentHub()->startTransaction(TransactionContext::make());
 
-        SentrySdk::startContext();
-        SentrySdk::getCurrentHub()->startTransaction(TransactionContext::make());
-        SentrySdk::endContext();
+        MyTraceLightSdk::startContext();
+        MyTraceLightSdk::getCurrentHub()->startTransaction(TransactionContext::make());
+        MyTraceLightSdk::endContext();
 
         $this->assertTrue($profiler->isRunning());
 
@@ -517,26 +517,26 @@ final class SentrySdkTest extends TestCase
     public function testEndContextKeepsProfilerRunningWhileAnotherExecutionSharesTheContext(): void
     {
         $storage = new StubRuntimeContextStorage();
-        SentrySdk::setRuntimeContextStorage($storage);
+        MyTraceLightSdk::setRuntimeContextStorage($storage);
 
         self::initWithProfileLifecycleTrace();
 
         $profiler = Profiles::getInstance()->continuousProfiler();
 
-        SentrySdk::startContext();
-        SentrySdk::getCurrentHub()->startTransaction(TransactionContext::make());
+        MyTraceLightSdk::startContext();
+        MyTraceLightSdk::getCurrentHub()->startTransaction(TransactionContext::make());
 
         // A child coroutine of the request shares its context and ends first
         $storage->share('child');
         $storage->switchTo('child');
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
         $this->assertTrue($profiler->isRunning());
 
         $storage->switchTo('default');
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
         $this->assertFalse($profiler->isRunning());
     }
@@ -547,14 +547,14 @@ final class SentrySdkTest extends TestCase
     public function testWithContextKeepsProfilerRunningWhileAnotherExecutionSharesTheContext(): void
     {
         $storage = new StubRuntimeContextStorage();
-        SentrySdk::setRuntimeContextStorage($storage);
+        MyTraceLightSdk::setRuntimeContextStorage($storage);
 
         self::initWithProfileLifecycleTrace();
 
         $profiler = Profiles::getInstance()->continuousProfiler();
 
-        SentrySdk::withContext(static function () use ($storage): void {
-            SentrySdk::getCurrentHub()->startTransaction(TransactionContext::make());
+        MyTraceLightSdk::withContext(static function () use ($storage): void {
+            MyTraceLightSdk::getCurrentHub()->startTransaction(TransactionContext::make());
 
             // A detached child coroutine shares the context and outlives the callback
             $storage->share('child');
@@ -564,7 +564,7 @@ final class SentrySdkTest extends TestCase
 
         $storage->switchTo('child');
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
         $this->assertFalse($profiler->isRunning());
     }
@@ -576,7 +576,7 @@ final class SentrySdkTest extends TestCase
     {
         StubTransport::$events = [];
 
-        SentrySdk::init()->bindClient(new Client(new Options(['profile_session_sample_rate' => 1.0]), StubTransport::getInstance()));
+        MyTraceLightSdk::init()->bindClient(new Client(new Options(['profile_session_sample_rate' => 1.0]), StubTransport::getInstance()));
 
         $profiler = new ContinuousProfiler(5);
         $previousProfiler = self::replaceContinuousProfiler($profiler);
@@ -584,13 +584,13 @@ final class SentrySdkTest extends TestCase
         try {
             $profiler->start();
 
-            SentrySdk::startContext();
+            MyTraceLightSdk::startContext();
 
             self::busyWait(0.2);
 
             $this->assertSame([], StubTransport::$events);
 
-            SentrySdk::endContext();
+            MyTraceLightSdk::endContext();
 
             $this->assertTrue($profiler->isRunning());
             $this->assertGreaterThanOrEqual(2, \count(StubTransport::$events));
@@ -610,9 +610,9 @@ final class SentrySdkTest extends TestCase
             ->with(null)
             ->willReturn(new Result(ResultStatus::success()));
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
-        SentrySdk::flush();
+        MyTraceLightSdk::flush();
     }
 
     /**
@@ -621,7 +621,7 @@ final class SentrySdkTest extends TestCase
     public function testCancellationPropagatesFromSdkCallbacks(?string $option, callable $capture): void
     {
         $cancellation = new \RuntimeException('Request canceled');
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
             return $exception === $cancellation;
         });
         $cancel = static function () use ($cancellation): void {
@@ -631,7 +631,7 @@ final class SentrySdkTest extends TestCase
         if ($option !== null) {
             $options[$option] = $cancel;
         }
-        $hub = SentrySdk::init();
+        $hub = MyTraceLightSdk::init();
         $hub->bindClient(new Client(new Options($options), StubTransport::getInstance()));
 
         try {
@@ -673,25 +673,25 @@ final class SentrySdkTest extends TestCase
     public function testEndContextReleasesTheContextWhenFlushingIsCanceled(): void
     {
         $cancellation = new \RuntimeException('Request canceled');
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
             return $exception === $cancellation;
         });
 
         $client = $this->createMock(ClientInterface::class);
         $client->method('getOptions')->willReturn(new Options());
         $client->expects($this->once())->method('flush')->willThrowException($cancellation);
-        $hub = SentrySdk::init();
+        $hub = MyTraceLightSdk::init();
         $hub->bindClient($client);
-        SentrySdk::startContext();
+        MyTraceLightSdk::startContext();
 
         try {
-            SentrySdk::endContext();
+            MyTraceLightSdk::endContext();
             $this->fail('Expected the cancellation to propagate.');
         } catch (\RuntimeException $exception) {
             $this->assertSame($cancellation, $exception);
         }
 
-        $this->assertSame($hub, SentrySdk::getCurrentHub());
+        $this->assertSame($hub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testEndContextFlushesResourcesIndependently(): void
@@ -712,13 +712,13 @@ final class SentrySdkTest extends TestCase
             ->method('flush')
             ->willThrowException(new \RuntimeException('Failed flushing transport'));
 
-        SentrySdk::init()->bindClient($client);
-        SentrySdk::startContext();
+        MyTraceLightSdk::init()->bindClient($client);
+        MyTraceLightSdk::startContext();
 
         Logs::getInstance()->info('log');
         TraceMetrics::getInstance()->count('metric', 1);
 
-        SentrySdk::endContext();
+        MyTraceLightSdk::endContext();
 
         $errors = array_filter(StubLogger::$logs, static function (array $log): bool {
             return $log['level'] === 'error';
@@ -733,13 +733,13 @@ final class SentrySdkTest extends TestCase
 
     public function testWithContextReturnsCallbackResultAndRestoresGlobalHub(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
         $callbackHub = null;
 
-        $result = SentrySdk::withContext(static function () use (&$callbackHub): string {
-            $callbackHub = SentrySdk::getCurrentHub();
+        $result = MyTraceLightSdk::withContext(static function () use (&$callbackHub): string {
+            $callbackHub = MyTraceLightSdk::getCurrentHub();
 
             return 'ok';
         });
@@ -747,41 +747,41 @@ final class SentrySdkTest extends TestCase
         $this->assertSame('ok', $result);
         $this->assertNotNull($callbackHub);
         $this->assertNotSame($globalHub, $callbackHub);
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testNestedWithContextReusesOuterContext(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
         $outerHub = null;
         $innerHub = null;
         $outerContextId = null;
         $innerContextId = null;
 
-        SentrySdk::withContext(function () use (&$outerHub, &$innerHub, &$outerContextId, &$innerContextId, $globalHub): void {
-            $outerHub = SentrySdk::getCurrentHub();
-            $outerContextId = SentrySdk::getCurrentRuntimeContext()->getId();
+        MyTraceLightSdk::withContext(function () use (&$outerHub, &$innerHub, &$outerContextId, &$innerContextId, $globalHub): void {
+            $outerHub = MyTraceLightSdk::getCurrentHub();
+            $outerContextId = MyTraceLightSdk::getCurrentRuntimeContext()->getId();
 
-            SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope): void {
+            MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope): void {
                 $scope->setTag('outer', 'yes');
             });
 
-            SentrySdk::withContext(static function () use (&$innerHub, &$innerContextId): void {
-                $innerHub = SentrySdk::getCurrentHub();
-                $innerContextId = SentrySdk::getCurrentRuntimeContext()->getId();
+            MyTraceLightSdk::withContext(static function () use (&$innerHub, &$innerContextId): void {
+                $innerHub = MyTraceLightSdk::getCurrentHub();
+                $innerContextId = MyTraceLightSdk::getCurrentRuntimeContext()->getId();
             });
 
             $event = Event::createEvent();
 
-            SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope) use (&$event): void {
+            MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope) use (&$event): void {
                 $event = $scope->applyToEvent($event);
             });
 
-            $this->assertNotSame($globalHub, SentrySdk::getCurrentHub());
+            $this->assertNotSame($globalHub, MyTraceLightSdk::getCurrentHub());
             $this->assertSame('yes', $event->getTags()['outer'] ?? null);
-            $this->assertSame($outerContextId, SentrySdk::getCurrentRuntimeContext()->getId());
+            $this->assertSame($outerContextId, MyTraceLightSdk::getCurrentRuntimeContext()->getId());
         });
 
         $this->assertNotNull($outerHub);
@@ -790,19 +790,19 @@ final class SentrySdkTest extends TestCase
         $this->assertNotNull($innerContextId);
         $this->assertSame($outerHub, $innerHub);
         $this->assertSame($outerContextId, $innerContextId);
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     public function testWithContextEndsContextWhenCallbackThrows(): void
     {
-        SentrySdk::init();
+        MyTraceLightSdk::init();
 
-        $globalHub = SentrySdk::getCurrentHub();
+        $globalHub = MyTraceLightSdk::getCurrentHub();
         $callbackHub = null;
 
         try {
-            SentrySdk::withContext(static function () use (&$callbackHub): void {
-                $callbackHub = SentrySdk::getCurrentHub();
+            MyTraceLightSdk::withContext(static function () use (&$callbackHub): void {
+                $callbackHub = MyTraceLightSdk::getCurrentHub();
 
                 throw new \RuntimeException('boom');
             });
@@ -814,14 +814,14 @@ final class SentrySdkTest extends TestCase
 
         $this->assertNotNull($callbackHub);
         $this->assertNotSame($globalHub, $callbackHub);
-        $this->assertSame($globalHub, SentrySdk::getCurrentHub());
+        $this->assertSame($globalHub, MyTraceLightSdk::getCurrentHub());
     }
 
     private function getCurrentScopeTraceparent(): string
     {
         $traceparent = '';
 
-        SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope) use (&$traceparent): void {
+        MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope) use (&$traceparent): void {
             $traceparent = $scope->getPropagationContext()->toTraceparent();
         });
 
@@ -832,7 +832,7 @@ final class SentrySdkTest extends TestCase
     {
         $value = null;
 
-        SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope) use ($key, &$value): void {
+        MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope) use ($key, &$value): void {
             $event = $scope->applyToEvent(Event::createEvent());
             $value = $event !== null ? $event->getTags()[$key] ?? null : null;
         });
@@ -842,7 +842,7 @@ final class SentrySdkTest extends TestCase
 
     private static function initWithProfileLifecycleTrace(): void
     {
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'traces_sample_rate' => 1.0,
             'profile_lifecycle' => 'trace',
             'profile_session_sample_rate' => 1.0,

@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Integration;
+namespace MyTraceLight\Tests\Integration;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\Frame;
-use Sentry\Integration\FrameContextifierIntegration;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Stacktrace;
-use Sentry\State\Scope;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\Frame;
+use MyTraceLight\Integration\FrameContextifierIntegration;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Stacktrace;
+use MyTraceLight\State\Scope;
 
-use function Sentry\withScope;
+use function MyTraceLight\withScope;
 
 final class FrameContextifierIntegrationTest extends TestCase
 {
@@ -57,7 +57,7 @@ final class FrameContextifierIntegrationTest extends TestCase
             ->method('getOptions')
             ->willReturn($options);
 
-        SentrySdk::getCurrentHub()->bindClient($client);
+        MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
         $stacktrace = new Stacktrace([
             new Frame('[unknown]', $fixtureFilePath, $lineNumber, null, $fixtureFilePath),
@@ -168,7 +168,7 @@ final class FrameContextifierIntegrationTest extends TestCase
             ->method('getOptions')
             ->willReturn($options);
 
-        SentrySdk::getCurrentHub()->bindClient($client);
+        MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
         $stacktrace = new Stacktrace([
             new Frame(null, '[internal]', 0),

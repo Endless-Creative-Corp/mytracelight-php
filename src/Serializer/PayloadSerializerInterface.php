@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer;
+namespace MyTraceLight\Serializer;
 
-use Sentry\Event;
+use MyTraceLight\Event;
 
 /**
  * This interface defines the contract for the classes willing to serialize an
- * event object to a format suitable for sending over the wire to Sentry.
+ * event object to a format suitable for sending over the wire to MyTraceLight.
  */
 interface PayloadSerializerInterface
 {

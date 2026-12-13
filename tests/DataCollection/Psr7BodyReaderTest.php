@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use GuzzleHttp\Psr7\NoSeekStream;
 use GuzzleHttp\Psr7\Utils;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\StreamInterface;
-use Sentry\DataCollection\Psr7BodyReader;
-use Sentry\SentrySdk;
+use MyTraceLight\DataCollection\Psr7BodyReader;
+use MyTraceLight\MyTraceLightSdk;
 
 final class Psr7BodyReaderTest extends TestCase
 {
@@ -143,7 +143,7 @@ final class Psr7BodyReaderTest extends TestCase
     public function testCanceledReadRestoresOriginalPositionAndPropagates(): void
     {
         $cancellation = new \RuntimeException('Read canceled');
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
             return $exception === $cancellation;
         });
         $stream = $this->createMock(StreamInterface::class);
@@ -163,7 +163,7 @@ final class Psr7BodyReaderTest extends TestCase
     public function testCanceledReadPropagatesWhenRestoreFails(): void
     {
         $cancellation = new \RuntimeException('Read canceled');
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
             return $exception === $cancellation;
         });
         $stream = $this->createMock(StreamInterface::class);

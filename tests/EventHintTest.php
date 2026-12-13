@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\EventHint;
-use Sentry\ExceptionMechanism;
-use Sentry\Frame;
-use Sentry\Stacktrace;
+use MyTraceLight\EventHint;
+use MyTraceLight\ExceptionMechanism;
+use MyTraceLight\Frame;
+use MyTraceLight\Stacktrace;
 
 final class EventHintTest extends TestCase
 {
@@ -53,12 +53,12 @@ final class EventHintTest extends TestCase
 
         yield [
             ['mechanism' => 'foo'],
-            'The value of the "mechanism" field must be an instance of the "Sentry\\ExceptionMechanism" class. Got: "string".',
+            'The value of the "mechanism" field must be an instance of the "MyTraceLight\\ExceptionMechanism" class. Got: "string".',
         ];
 
         yield [
             ['stacktrace' => 'foo'],
-            'The value of the "stacktrace" field must be an instance of the "Sentry\\Stacktrace" class. Got: "string".',
+            'The value of the "stacktrace" field must be an instance of the "MyTraceLight\\Stacktrace" class. Got: "string".',
         ];
 
         yield [

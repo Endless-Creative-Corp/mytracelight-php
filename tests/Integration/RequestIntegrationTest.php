@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Integration;
+namespace MyTraceLight\Tests\Integration;
 
 use GuzzleHttp\Psr7\ServerRequest;
 use GuzzleHttp\Psr7\UploadedFile;
@@ -11,16 +11,16 @@ use GuzzleHttp\Psr7\Utils;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ServerRequestInterface;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\Integration\RequestFetcherInterface;
-use Sentry\Integration\RequestIntegration;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
-use Sentry\UserDataBag;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\Integration\RequestFetcherInterface;
+use MyTraceLight\Integration\RequestIntegration;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
+use MyTraceLight\UserDataBag;
 
-use function Sentry\withScope;
+use function MyTraceLight\withScope;
 
 final class RequestIntegrationTest extends TestCase
 {
@@ -755,7 +755,7 @@ final class RequestIntegrationTest extends TestCase
             ->method('getOptions')
             ->willReturn(new Options($options));
 
-        SentrySdk::getCurrentHub()->bindClient($client);
+        MyTraceLightSdk::getCurrentHub()->bindClient($client);
     }
 
     private function createRequestFetcher(ServerRequestInterface $request): RequestFetcherInterface

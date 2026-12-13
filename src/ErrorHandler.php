@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
-use Sentry\Exception\FatalErrorException;
-use Sentry\Exception\SilencedErrorException;
+use MyTraceLight\Exception\FatalErrorException;
+use MyTraceLight\Exception\SilencedErrorException;
 
 /**
  * This class implements a simple error handler that catches all configured
@@ -279,7 +279,7 @@ final class ErrorHandler
      *
      * @param callable $listener A callable that will act as a listener
      *                           and that must accept a single argument
-     *                           of type \Sentry\Exception\FatalErrorException
+     *                           of type \MyTraceLight\Exception\FatalErrorException
      *
      * @phpstan-param callable(FatalErrorException): void $listener
      */
@@ -434,7 +434,7 @@ final class ErrorHandler
 
                 // It can happen that the memory limit + increase is still lower than
                 // the memory that is currently being used. This produces warnings
-                // that may end up in Sentry. To prevent this, we can check the real
+                // that may end up in MyTraceLight. To prevent this, we can check the real
                 // usage before.
                 if ($newMemoryLimit > memory_get_usage(true)) {
                     $this->setMemoryLimitWithoutHandlingWarnings($newMemoryLimit);
@@ -609,7 +609,7 @@ final class ErrorHandler
             try {
                 $listener($throwable);
             } catch (\Throwable $exception) {
-                if ($propagateCancellation && SentrySdk::isCancellation($exception)) {
+                if ($propagateCancellation && MyTraceLightSdk::isCancellation($exception)) {
                     throw $exception;
                 }
 

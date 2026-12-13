@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 /**
- * This class represents a Sentry DSN that can be obtained from the Settings
+ * This class represents a MyTraceLight DSN that can be obtained from the Settings
  * page of a project.
  *
  * @author Stefano Arlandini <sarlandini@alice.it>
@@ -14,9 +14,9 @@ final class Dsn implements \Stringable
 {
     /**
      * @var string Regex to match the organization ID in the host.
-     *             This only applies to Sentry SaaS DSNs that contain the organization ID.
+     *             This only applies to MyTraceLight SaaS DSNs that contain the organization ID.
      */
-    private const SENTRY_ORG_ID_REGEX = '/^o(\d+)\./';
+    private const MYTRACELIGHT_ORG_ID_REGEX = '/^o(\d+)\./';
 
     /**
      * @var string The protocol to be used to access the resource
@@ -109,7 +109,7 @@ final class Dsn implements \Stringable
 
         $orgId = null;
         $matches = [];
-        if (preg_match(self::SENTRY_ORG_ID_REGEX, $parsedDsn['host'], $matches) === 1) {
+        if (preg_match(self::MYTRACELIGHT_ORG_ID_REGEX, $parsedDsn['host'], $matches) === 1) {
             $orgId = (int) $matches[1];
         }
 
@@ -224,7 +224,7 @@ final class Dsn implements \Stringable
     }
 
     /**
-     * Returns the base url to Sentry from the DSN.
+     * Returns the base url to MyTraceLight from the DSN.
      */
     private function getBaseEndpointUrl(): string
     {

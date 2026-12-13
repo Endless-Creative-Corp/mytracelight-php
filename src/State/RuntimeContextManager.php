@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\State;
+namespace MyTraceLight\State;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\ErrorHandler;
-use Sentry\Profiling\Profiles;
-use Sentry\SentrySdk;
-use Sentry\Tracing\PropagationContext;
+use MyTraceLight\ErrorHandler;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Tracing\PropagationContext;
 
 /**
  * Manages runtime-local SDK state across different execution models.
@@ -156,7 +156,7 @@ final class RuntimeContextManager
         try {
             $runtimeContext->getLogsAggregator()->flush($hub);
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
@@ -170,7 +170,7 @@ final class RuntimeContextManager
         try {
             $runtimeContext->getMetricsAggregator()->flush($hub);
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
@@ -190,7 +190,7 @@ final class RuntimeContextManager
         try {
             $client->flush($timeout);
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 

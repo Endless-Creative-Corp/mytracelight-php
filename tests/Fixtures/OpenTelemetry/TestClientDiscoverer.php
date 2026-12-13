@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Fixtures\OpenTelemetry;
+namespace MyTraceLight\Tests\Fixtures\OpenTelemetry;
 
 final class TestClientDiscoverer
 {

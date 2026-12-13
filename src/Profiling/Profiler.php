@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Profiling;
+namespace MyTraceLight\Profiling;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\Options;
+use MyTraceLight\Options;
 
 /**
  * @internal

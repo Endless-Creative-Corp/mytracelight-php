@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\Options;
-use Sentry\State\HubInterface;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\Options;
+use MyTraceLight\State\HubInterface;
 
 final class DataCollectionPolicyTest extends TestCase
 {

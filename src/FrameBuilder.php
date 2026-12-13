@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
-use Sentry\DataCollection\KeyValueDataFilter;
-use Sentry\Serializer\RepresentationSerializerInterface;
-use Sentry\Util\PrefixStripper;
+use MyTraceLight\DataCollection\KeyValueDataFilter;
+use MyTraceLight\Serializer\RepresentationSerializerInterface;
+use MyTraceLight\Util\PrefixStripper;
 
 /**
  * This class builds a {@see Frame} object out of a backtrace's raw frame.
@@ -128,7 +128,7 @@ final class FrameBuilder
             return false;
         }
 
-        if ($functionName !== null && substr($functionName, 0, \strlen('Sentry\\')) === 'Sentry\\') {
+        if ($functionName !== null && substr($functionName, 0, \strlen('MyTraceLight\\')) === 'MyTraceLight\\') {
             return false;
         }
 

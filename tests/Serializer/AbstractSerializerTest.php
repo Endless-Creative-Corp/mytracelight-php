@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Serializer;
+namespace MyTraceLight\Tests\Serializer;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Options;
-use Sentry\Serializer\AbstractSerializer;
-use Sentry\Serializer\RepresentationSerializerInterface;
-use Sentry\Serializer\SerializerInterface;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\AbstractSerializer;
+use MyTraceLight\Serializer\RepresentationSerializerInterface;
+use MyTraceLight\Serializer\SerializerInterface;
 
 abstract class AbstractSerializerTest extends TestCase
 {
@@ -113,7 +113,7 @@ abstract class AbstractSerializerTest extends TestCase
         $input = new SerializerTestObject();
         $result = $this->invokeSerialization($serializer, $input);
 
-        $this->assertSame('Object Sentry\Tests\Serializer\SerializerTestObject', $result);
+        $this->assertSame('Object MyTraceLight\Tests\Serializer\SerializerTestObject', $result);
     }
 
     /**
@@ -125,7 +125,7 @@ abstract class AbstractSerializerTest extends TestCase
         $input = SerializerTestEnum::CASE_NAME;
         $result = $this->invokeSerialization($serializer, $input);
 
-        $this->assertSame('Enum Sentry\Tests\Serializer\SerializerTestEnum::CASE_NAME', $result);
+        $this->assertSame('Enum MyTraceLight\Tests\Serializer\SerializerTestEnum::CASE_NAME', $result);
     }
 
     /**
@@ -137,7 +137,7 @@ abstract class AbstractSerializerTest extends TestCase
         $input = SerializerTestBackedEnum::CASE_NAME;
         $result = $this->invokeSerialization($serializer, $input);
 
-        $this->assertSame('Enum Sentry\Tests\Serializer\SerializerTestBackedEnum::CASE_NAME(case_value)', $result);
+        $this->assertSame('Enum MyTraceLight\Tests\Serializer\SerializerTestBackedEnum::CASE_NAME(case_value)', $result);
     }
 
     /**
@@ -156,7 +156,7 @@ abstract class AbstractSerializerTest extends TestCase
         $input = SerializerTestEnum::CASE_NAME;
         $result = $this->invokeSerialization($serializer, $input);
 
-        $this->assertSame('Enum Sentry\Tests\Serializer\SerializerTestEnum::CASE_NAME', $result);
+        $this->assertSame('Enum MyTraceLight\Tests\Serializer\SerializerTestEnum::CASE_NAME', $result);
     }
 
     /**
@@ -175,17 +175,17 @@ abstract class AbstractSerializerTest extends TestCase
         $input = SerializerTestBackedEnum::CASE_NAME;
         $result = $this->invokeSerialization($serializer, $input);
 
-        $this->assertSame('Enum Sentry\Tests\Serializer\SerializerTestBackedEnum::CASE_NAME(case_value)', $result);
+        $this->assertSame('Enum MyTraceLight\Tests\Serializer\SerializerTestBackedEnum::CASE_NAME(case_value)', $result);
     }
 
     public static function objectsWithIdPropertyDataProvider(): array
     {
         return [
-            ['bar', 'Object Sentry\Tests\Serializer\SerializerTestObjectWithIdProperty(#bar)'],
-            [123, 'Object Sentry\Tests\Serializer\SerializerTestObjectWithIdProperty(#123)'],
-            [[1, 2, 3], 'Object Sentry\Tests\Serializer\SerializerTestObjectWithIdProperty'],
-            [(object) ['id' => 321], 'Object Sentry\Tests\Serializer\SerializerTestObjectWithIdProperty'],
-            [null, 'Object Sentry\Tests\Serializer\SerializerTestObjectWithIdProperty'],
+            ['bar', 'Object MyTraceLight\Tests\Serializer\SerializerTestObjectWithIdProperty(#bar)'],
+            [123, 'Object MyTraceLight\Tests\Serializer\SerializerTestObjectWithIdProperty(#123)'],
+            [[1, 2, 3], 'Object MyTraceLight\Tests\Serializer\SerializerTestObjectWithIdProperty'],
+            [(object) ['id' => 321], 'Object MyTraceLight\Tests\Serializer\SerializerTestObjectWithIdProperty'],
+            [null, 'Object MyTraceLight\Tests\Serializer\SerializerTestObjectWithIdProperty'],
         ];
     }
 
@@ -208,7 +208,7 @@ abstract class AbstractSerializerTest extends TestCase
         $input = new SerializerTestObjectWithMagicGetAndIssetMethods();
         $result = $this->invokeSerialization($serializer, $input);
 
-        $this->assertSame('Object Sentry\Tests\Serializer\SerializerTestObjectWithMagicGetAndIssetMethods', $result);
+        $this->assertSame('Object MyTraceLight\Tests\Serializer\SerializerTestObjectWithMagicGetAndIssetMethods', $result);
     }
 
     public function testObjectsWithSerializerTestObjectWithGetIdMethodAreStrings(): void
@@ -217,7 +217,7 @@ abstract class AbstractSerializerTest extends TestCase
         $input = new SerializerTestObjectWithGetIdMethod();
         $result = $this->invokeSerialization($serializer, $input);
 
-        $this->assertSame('Object Sentry\Tests\Serializer\SerializerTestObjectWithGetIdMethod(#foobar)', $result);
+        $this->assertSame('Object MyTraceLight\Tests\Serializer\SerializerTestObjectWithGetIdMethod(#foobar)', $result);
     }
 
     public function testObjectsWithStaticGetIdMethodAreStringsWithoutDeprecations(): void
@@ -238,7 +238,7 @@ abstract class AbstractSerializerTest extends TestCase
             restore_error_handler();
         }
 
-        $this->assertSame('Object Sentry\Tests\Serializer\SerializerTestObjectWithStaticGetIdMethod(#foobar)', $result);
+        $this->assertSame('Object MyTraceLight\Tests\Serializer\SerializerTestObjectWithStaticGetIdMethod(#foobar)', $result);
         $this->assertSame([], $deprecations);
     }
 
@@ -609,7 +609,7 @@ abstract class AbstractSerializerTest extends TestCase
             $serializer->setSerializeAllObjects(true);
         }
 
-        $filename = tempnam(sys_get_temp_dir(), 'sentry_test_');
+        $filename = tempnam(sys_get_temp_dir(), 'mytracelight_test_');
 
         $this->assertNotFalse($filename, 'Temp file creation failed');
 
@@ -818,7 +818,7 @@ abstract class AbstractSerializerTest extends TestCase
     public function testSerializationOfInvokable(): void
     {
         $serializer = $this->createSerializer();
-        $this->assertSame('Callable bool Sentry\Tests\Serializer\Invokable::__invoke []', $this->invokeSerialization($serializer, new Invokable()));
+        $this->assertSame('Callable bool MyTraceLight\Tests\Serializer\Invokable::__invoke []', $this->invokeSerialization($serializer, new Invokable()));
     }
 
     protected function invokeSerialization(AbstractSerializer $serializer, $input)

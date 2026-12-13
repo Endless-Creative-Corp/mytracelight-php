@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\HttpClient;
+namespace MyTraceLight\HttpClient;
 
-use Sentry\Options;
+use MyTraceLight\Options;
 
 interface HttpClientInterface
 {

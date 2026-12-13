@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
 final class SamplingContext
 {
@@ -68,7 +68,7 @@ final class SamplingContext
     }
 
     /**
-     * Sets additional data that will be provided as a second argument to {@link \Sentry\startTransaction()}.
+     * Sets additional data that will be provided as a second argument to {@link \MyTraceLight\startTransaction()}.
      *
      * @param array<string, mixed>|null $additionalContext
      */
@@ -80,7 +80,7 @@ final class SamplingContext
     }
 
     /**
-     * Gets the additional data that will be provided as a second argument to {@link \Sentry\startTransaction()}.
+     * Gets the additional data that will be provided as a second argument to {@link \MyTraceLight\startTransaction()}.
      *
      * @return array<string, mixed>|null
      */

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Serializer;
+namespace MyTraceLight\Tests\Serializer;
 
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Serializer\AbstractSerializer;
-use Sentry\Serializer\SerializableInterface;
-use Sentry\Serializer\Serializer;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Serializer\AbstractSerializer;
+use MyTraceLight\Serializer\SerializableInterface;
+use MyTraceLight\Serializer\Serializer;
 
 final class SerializerTest extends AbstractSerializerTest
 {
@@ -130,7 +130,7 @@ final class SerializerTest extends AbstractSerializerTest
     public function testCancellationFromAClassSerializerPropagates(): void
     {
         $cancellation = new \RuntimeException('Serialization canceled');
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
             return $exception === $cancellation;
         });
         $serializer = $this->createSerializer(new Options([
@@ -234,7 +234,7 @@ final class SerializerTest extends AbstractSerializerTest
     public function testObjectClassSerializerIsTriedAfterSerializableInterface(): void
     {
         $object = $this->createMock(SerializableInterface::class);
-        $object->method('toSentry')
+        $object->method('toMyTraceLight')
             ->willReturn(['serializer' => 'serializable']);
 
         $serializer = $this->createSerializer(new Options([
@@ -262,7 +262,7 @@ final class SerializerTest extends AbstractSerializerTest
         ];
 
         $object = $this->createMock(SerializableInterface::class);
-        $object->method('toSentry')
+        $object->method('toMyTraceLight')
             ->willReturn($serializedValue);
 
         $this->assertEquals([
@@ -311,7 +311,7 @@ final class SerializerTest extends AbstractSerializerTest
         $serializer = $this->createSerializer();
 
         $object = $this->createMock(SerializableInterface::class);
-        $object->method('toSentry')
+        $object->method('toMyTraceLight')
             ->willReturn(null);
 
         $this->assertEquals('Object ' . \get_class($object), $this->invokeSerialization($serializer, $object));
@@ -322,7 +322,7 @@ final class SerializerTest extends AbstractSerializerTest
         $serializer = $this->createSerializer();
 
         $object = $this->createMock(SerializableInterface::class);
-        $object->method('toSentry')
+        $object->method('toMyTraceLight')
             ->willThrowException(new \Exception('Doesn\'t matter what the exception is.'));
 
         $this->assertEquals('Object ' . \get_class($object), $this->invokeSerialization($serializer, $object));

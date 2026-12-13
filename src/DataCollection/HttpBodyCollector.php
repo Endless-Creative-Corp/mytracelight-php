@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
 use GuzzleHttp\Psr7\Query;
 use Psr\Http\Message\MessageInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use Sentry\Exception\JsonException;
-use Sentry\Util\JSON;
+use MyTraceLight\Exception\JsonException;
+use MyTraceLight\Util\JSON;
 
 final class HttpBodyCollector
 {

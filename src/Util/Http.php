@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Util;
+namespace MyTraceLight\Util;
 
-use Sentry\Client;
-use Sentry\Dsn;
+use MyTraceLight\Client;
+use MyTraceLight\Dsn;
 
 /**
  * @internal
  */
 final class Http
 {
-    public static function getSentryAuthHeader(Dsn $dsn, string $sdkIdentifier, string $sdkVersion): string
+    public static function getMyTraceLightAuthHeader(Dsn $dsn, string $sdkIdentifier, string $sdkVersion): string
     {
         $authHeader = [
             'sentry_version=' . Client::PROTOCOL_VERSION,
@@ -30,7 +30,7 @@ final class Http
     {
         return [
             'Content-Type: application/x-sentry-envelope',
-            'X-Sentry-Auth: ' . self::getSentryAuthHeader($dsn, $sdkIdentifier, $sdkVersion),
+            'X-Sentry-Auth: ' . self::getMyTraceLightAuthHeader($dsn, $sdkIdentifier, $sdkVersion),
         ];
     }
 

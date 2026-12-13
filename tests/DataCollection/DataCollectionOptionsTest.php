@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\DataCollection\DataCollectionOptions;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\KeyValueCollectionBehavior;
-use Sentry\Tests\StubLogger;
+use MyTraceLight\DataCollection\DataCollectionOptions;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\KeyValueCollectionBehavior;
+use MyTraceLight\Tests\StubLogger;
 
 final class DataCollectionOptionsTest extends TestCase
 {

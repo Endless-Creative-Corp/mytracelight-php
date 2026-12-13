@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Attributes;
+namespace MyTraceLight\Attributes;
 
 /**
  * @phpstan-import-type AttributeValue from Attribute

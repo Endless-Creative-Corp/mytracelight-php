@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Util;
+namespace MyTraceLight\Util;
 
-use Sentry\Exception\JsonException;
+use MyTraceLight\Exception\JsonException;
 
 /**
  * This class provides some utility methods to encode/decode JSON data.

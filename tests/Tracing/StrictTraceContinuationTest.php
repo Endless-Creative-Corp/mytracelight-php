@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\TransactionContext;
 
 final class StrictTraceContinuationTest extends TestCase
 {
-    private const SENTRY_TRACE_HEADER = '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1';
+    private const MYTRACELIGHT_TRACE_HEADER = '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1';
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        SentrySdk::setCurrentHub(new Hub());
+        MyTraceLightSdk::setCurrentHub(new Hub());
     }
 
     /**
@@ -33,11 +33,11 @@ final class StrictTraceContinuationTest extends TestCase
             ->method('getOptions')
             ->willReturn($options);
 
-        SentrySdk::setCurrentHub(new Hub($client));
+        MyTraceLightSdk::setCurrentHub(new Hub($client));
 
         $contexts = [
-            PropagationContext::fromHeaders(self::SENTRY_TRACE_HEADER, $baggage),
-            PropagationContext::fromEnvironment(self::SENTRY_TRACE_HEADER, $baggage),
+            PropagationContext::fromHeaders(self::MYTRACELIGHT_TRACE_HEADER, $baggage),
+            PropagationContext::fromEnvironment(self::MYTRACELIGHT_TRACE_HEADER, $baggage),
         ];
 
         foreach ($contexts as $context) {
@@ -63,11 +63,11 @@ final class StrictTraceContinuationTest extends TestCase
             ->method('getOptions')
             ->willReturn($options);
 
-        SentrySdk::setCurrentHub(new Hub($client));
+        MyTraceLightSdk::setCurrentHub(new Hub($client));
 
         $contexts = [
-            TransactionContext::fromHeaders(self::SENTRY_TRACE_HEADER, $baggage),
-            TransactionContext::fromEnvironment(self::SENTRY_TRACE_HEADER, $baggage),
+            TransactionContext::fromHeaders(self::MYTRACELIGHT_TRACE_HEADER, $baggage),
+            TransactionContext::fromEnvironment(self::MYTRACELIGHT_TRACE_HEADER, $baggage),
         ];
 
         foreach ($contexts as $context) {

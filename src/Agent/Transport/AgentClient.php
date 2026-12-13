@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Agent\Transport;
+namespace MyTraceLight\Agent\Transport;
 
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\HttpClient\Request;
-use Sentry\HttpClient\Response;
-use Sentry\Options;
-use Sentry\SentrySdk;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\HttpClient\Request;
+use MyTraceLight\HttpClient\Response;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
 
 class AgentClient implements HttpClientInterface
 {
@@ -80,7 +80,7 @@ class AgentClient implements HttpClientInterface
 
         if ($socket === false) {
             $this->lastSendError = \sprintf(
-                'Failed to connect to the local Sentry agent at %s:%d. [%d] %s',
+                'Failed to connect to the local MyTraceLight agent at %s:%d. [%d] %s',
                 $this->host,
                 $this->port,
                 $errorNo,
@@ -130,7 +130,7 @@ class AgentClient implements HttpClientInterface
         }
 
         $this->lastSendError = \sprintf(
-            'Failed to write envelope to the local Sentry agent at %s:%d.',
+            'Failed to write envelope to the local MyTraceLight agent at %s:%d.',
             $this->host,
             $this->port
         );
@@ -204,7 +204,7 @@ class AgentClient implements HttpClientInterface
         try {
             $fallbackClient = ($this->fallbackClientFactory)();
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
@@ -251,16 +251,16 @@ class AgentClient implements HttpClientInterface
             $logContext['error'] = $this->lastSendError;
         }
 
-        $options->getLoggerOrNullLogger()->debug('Failed to hand off envelope to local Sentry agent.', $logContext);
+        $options->getLoggerOrNullLogger()->debug('Failed to hand off envelope to local MyTraceLight agent.', $logContext);
 
         $fallbackClient = $this->getFallbackClient();
         if ($fallbackClient !== null) {
-            $options->getLoggerOrNullLogger()->debug('Using fallback HTTP client because local Sentry agent handoff failed.', $logContext);
+            $options->getLoggerOrNullLogger()->debug('Using fallback HTTP client because local MyTraceLight agent handoff failed.', $logContext);
 
             try {
                 return $fallbackClient->sendRequest($request, $options);
             } catch (\Throwable $exception) {
-                if (SentrySdk::isCancellation($exception)) {
+                if (MyTraceLightSdk::isCancellation($exception)) {
                     throw $exception;
                 }
 
@@ -281,6 +281,6 @@ class AgentClient implements HttpClientInterface
             $this->fallbackClientError = null;
         }
 
-        return new Response(502, [], 'Failed to send envelope to the local Sentry agent and no fallback client is available.');
+        return new Response(502, [], 'Failed to send envelope to the local MyTraceLight agent and no fallback client is available.');
     }
 }

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Integration;
+namespace MyTraceLight\Tests\Integration;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\Integration\TransactionIntegration;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\Integration\TransactionIntegration;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
 
-use function Sentry\withScope;
+use function MyTraceLight\withScope;
 
 final class TransactionIntegrationTest extends TestCase
 {
@@ -35,7 +35,7 @@ final class TransactionIntegrationTest extends TestCase
             ->method('getIntegration')
             ->willReturn($isIntegrationEnabled ? $integration : null);
 
-        SentrySdk::getCurrentHub()->bindClient($client);
+        MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
         withScope(function (Scope $scope) use ($event, $hint, $expectedTransaction): void {
             $event = $scope->applyToEvent($event, $hint);

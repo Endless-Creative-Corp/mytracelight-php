@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\HttpClient;
+namespace MyTraceLight\Tests\HttpClient;
 
 /**
  * This is a test server that can be used to test the HttpClient.

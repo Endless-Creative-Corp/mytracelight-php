@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Sentry\State;
+namespace MyTraceLight\State;
 
-use Sentry\Attachment\Attachment;
-use Sentry\Breadcrumb;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\EventType;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Severity;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\Transaction;
-use Sentry\UserDataBag;
+use MyTraceLight\Attachment\Attachment;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\EventType;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Severity;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\UserDataBag;
 
 /**
- * The scope holds data that should implicitly be sent with Sentry events. It
+ * The scope holds data that should implicitly be sent with MyTraceLight events. It
  * can hold context data, extra parameters, level overrides, fingerprints etc.
  */
 class Scope
@@ -73,7 +73,7 @@ class Scope
 
     /**
      * @var string[] List of fingerprints used to group events together in
-     *               Sentry
+     *               MyTraceLight
      */
     private $fingerprint = [];
 
@@ -265,7 +265,7 @@ class Scope
         try {
             $resolvedUser = $userResolver();
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
@@ -471,7 +471,7 @@ class Scope
         try {
             $context = $callback();
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
@@ -630,7 +630,7 @@ class Scope
             try {
                 $event = $processor($event, $hint);
             } catch (\Throwable $exception) {
-                if (SentrySdk::isCancellation($exception)) {
+                if (MyTraceLightSdk::isCancellation($exception)) {
                     throw $exception;
                 }
 

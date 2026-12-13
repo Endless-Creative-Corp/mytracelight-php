@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
 use Composer\InstalledVersions;
 use Jean85\PrettyVersions;
-use Sentry\Event;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
+use MyTraceLight\Event;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
 
 /**
  * This integration logs with the event details all the versions of the packages
@@ -27,7 +27,7 @@ final class ModulesIntegration implements IntegrationInterface
     public function setupOnce(): void
     {
         Scope::addGlobalEventProcessor(static function (Event $event): Event {
-            $integration = SentrySdk::getCurrentHub()->getIntegration(self::class);
+            $integration = MyTraceLightSdk::getCurrentHub()->getIntegration(self::class);
 
             // The integration could be bound to a client that is not the one
             // attached to the current hub. If this is the case, bail out
@@ -82,6 +82,6 @@ final class ModulesIntegration implements IntegrationInterface
         }
 
         // this should not happen
-        return ['sentry/sentry'];
+        return ['mytracelight/mytracelight'];
     }
 }

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Logs;
+namespace MyTraceLight\Logs;
 
-use Sentry\EventId;
-use Sentry\SentrySdk;
+use MyTraceLight\EventId;
+use MyTraceLight\MyTraceLightSdk;
 
 class Logs
 {
@@ -88,7 +88,7 @@ class Logs
     }
 
     /**
-     * Flush the captured logs and send them to Sentry.
+     * Flush the captured logs and send them to MyTraceLight.
      */
     public function flush(): ?EventId
     {
@@ -102,6 +102,6 @@ class Logs
      */
     public function aggregator(): LogsAggregator
     {
-        return SentrySdk::getCurrentRuntimeContext()->getLogsAggregator();
+        return MyTraceLightSdk::getCurrentRuntimeContext()->getLogsAggregator();
     }
 }

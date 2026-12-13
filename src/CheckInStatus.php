@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 /**
  * This enum represents all the possible status of a check in.

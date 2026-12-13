@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
 
 /**
  * This integration sets the `transaction` attribute of the event to the value
@@ -24,7 +24,7 @@ final class TransactionIntegration implements IntegrationInterface
     public function setupOnce(): void
     {
         Scope::addGlobalEventProcessor(static function (Event $event, EventHint $hint): Event {
-            $integration = SentrySdk::getCurrentHub()->getIntegration(self::class);
+            $integration = MyTraceLightSdk::getCurrentHub()->getIntegration(self::class);
 
             // The client bound to the current hub, if any, could not have this
             // integration enabled. If this is the case, bail out

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer\EnvelopItems;
+namespace MyTraceLight\Serializer\EnvelopItems;
 
-use Sentry\Attributes\Attribute;
-use Sentry\Event;
-use Sentry\EventType;
-use Sentry\Logs\Log;
-use Sentry\Util\JSON;
+use MyTraceLight\Attributes\Attribute;
+use MyTraceLight\Event;
+use MyTraceLight\EventType;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\Util\JSON;
 
 /**
  * @internal

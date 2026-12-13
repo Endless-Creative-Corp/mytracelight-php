@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Monolog;
+namespace MyTraceLight\Monolog;
 
 use Monolog\Handler\AbstractProcessingHandler;
 use Monolog\Level;
 use Monolog\Logger;
 use Monolog\LogRecord;
 use Psr\Log\LogLevel;
-use Sentry\Breadcrumb;
-use Sentry\Event;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\Event;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 
 /**
  * This Monolog handler logs every message as a {@see Breadcrumb} into the current {@see Scope},
- * to enrich any event sent to Sentry.
+ * to enrich any event sent to MyTraceLight.
  */
 final class BreadcrumbHandler extends AbstractProcessingHandler
 {

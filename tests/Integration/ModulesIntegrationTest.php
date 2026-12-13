@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Integration;
+namespace MyTraceLight\Tests\Integration;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\Integration\ModulesIntegration;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\Integration\ModulesIntegration;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
 
-use function Sentry\withScope;
+use function MyTraceLight\withScope;
 
 final class ModulesIntegrationTest extends TestCase
 {
@@ -30,7 +30,7 @@ final class ModulesIntegrationTest extends TestCase
             ->method('getIntegration')
             ->willReturn($isIntegrationEnabled ? $integration : null);
 
-        SentrySdk::getCurrentHub()->bindClient($client);
+        MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
         withScope(function (Scope $scope) use ($expectedEmptyModules): void {
             $event = $scope->applyToEvent(Event::createEvent());

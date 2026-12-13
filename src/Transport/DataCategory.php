@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Transport;
+namespace MyTraceLight\Transport;
 
 class DataCategory
 {

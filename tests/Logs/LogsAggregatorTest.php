@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Logs;
+namespace MyTraceLight\Tests\Logs;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Client;
-use Sentry\ClientBuilder;
-use Sentry\Logs\Log;
-use Sentry\Logs\LogLevel;
-use Sentry\Logs\LogsAggregator;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\State\Scope;
-use Sentry\Tests\ClientReport\ClientReportAssertions;
-use Sentry\Tests\StubLogger;
-use Sentry\Tests\StubTransport;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanContext;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\TraceId;
-use Sentry\UserDataBag;
+use MyTraceLight\Client;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\Logs\LogLevel;
+use MyTraceLight\Logs\LogsAggregator;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tests\ClientReport\ClientReportAssertions;
+use MyTraceLight\Tests\StubLogger;
+use MyTraceLight\Tests\StubTransport;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\UserDataBag;
 
 final class LogsAggregatorTest extends TestCase
 {
@@ -39,7 +39,7 @@ final class LogsAggregatorTest extends TestCase
         $client = ClientBuilder::create()->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $aggregator = new LogsAggregator();
 
@@ -56,7 +56,7 @@ final class LogsAggregatorTest extends TestCase
             array_filter(
                 $log->attributes()->toSimpleArray(),
                 static function (string $key) {
-                    // We are not testing internal Sentry attributes here, only the ones the user supplied
+                    // We are not testing internal MyTraceLight attributes here, only the ones the user supplied
                     return !str_starts_with($key, 'sentry.') && $key !== 'server.address';
                 },
                 \ARRAY_FILTER_USE_KEY
@@ -95,7 +95,7 @@ final class LogsAggregatorTest extends TestCase
         $client = ClientBuilder::create()->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $aggregator = new LogsAggregator();
 
@@ -171,7 +171,7 @@ final class LogsAggregatorTest extends TestCase
         ])->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $hub->configureScope(static function (Scope $scope) {
             $userDataBag = new UserDataBag();
@@ -204,7 +204,7 @@ final class LogsAggregatorTest extends TestCase
         $this->assertSame('web-server-01', $attributes->get('server.address')->getValue());
         $this->assertSame('User %s performed action %s', $attributes->get('sentry.message.template')->getValue());
         $this->assertSame('566e3688a61d4bc8', $attributes->get('sentry.trace.parent_span_id')->getValue());
-        $this->assertSame('sentry.php', $attributes->get('sentry.sdk.name')->getValue());
+        $this->assertSame('mytracelight.php', $attributes->get('sentry.sdk.name')->getValue());
         $this->assertSame(Client::SDK_VERSION, $attributes->get('sentry.sdk.version')->getValue());
         $this->assertSame('unique_id', $attributes->get('user.id')->getValue());
         $this->assertSame('foo@example.com', $attributes->get('user.email')->getValue());
@@ -213,7 +213,7 @@ final class LogsAggregatorTest extends TestCase
 
     public function testReleaseAttributeIsOmittedWithoutARelease(): void
     {
-        SentrySdk::setCurrentHub(new Hub(ClientBuilder::create(['release' => null])->getClient()));
+        MyTraceLightSdk::setCurrentHub(new Hub(ClientBuilder::create(['release' => null])->getClient()));
 
         $aggregator = new LogsAggregator();
         $aggregator->add(LogLevel::info(), 'Test message');
@@ -231,7 +231,7 @@ final class LogsAggregatorTest extends TestCase
         ])->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $hub->configureScope(static function (Scope $scope) {
             $userDataBag = new UserDataBag();
@@ -264,7 +264,7 @@ final class LogsAggregatorTest extends TestCase
             'logger' => StubLogger::getInstance(),
             'send_client_reports' => true,
         ])->getClient();
-        SentrySdk::setCurrentHub(new Hub($client));
+        MyTraceLightSdk::setCurrentHub(new Hub($client));
         $aggregator = new LogsAggregator();
 
         $aggregator->add(LogLevel::info(), 'Test message');
@@ -286,7 +286,7 @@ final class LogsAggregatorTest extends TestCase
             },
             'send_client_reports' => true,
         ])->getClient();
-        SentrySdk::setCurrentHub(new Hub($client));
+        MyTraceLightSdk::setCurrentHub(new Hub($client));
         $aggregator = new LogsAggregator();
 
         $aggregator->add(LogLevel::info(), 'Test message');
@@ -305,7 +305,7 @@ final class LogsAggregatorTest extends TestCase
         ])->setTransport($transport)->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $aggregator = new LogsAggregator();
 
@@ -333,7 +333,7 @@ final class LogsAggregatorTest extends TestCase
         ])->setTransport($transport)->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $aggregator = new LogsAggregator();
 
@@ -350,7 +350,7 @@ final class LogsAggregatorTest extends TestCase
             'log_flush_threshold' => null,
             'send_client_reports' => true,
         ])->getClient();
-        SentrySdk::setCurrentHub(new Hub($client));
+        MyTraceLightSdk::setCurrentHub(new Hub($client));
         $aggregator = new LogsAggregator();
 
         for ($i = 0; $i < 1000; ++$i) {
@@ -374,7 +374,7 @@ final class LogsAggregatorTest extends TestCase
         $propagationContext->setSpanId(new SpanId('1234567890abcdef'));
 
         $hub = new Hub($client, new Scope($propagationContext));
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $aggregator = new LogsAggregator();
         $aggregator->add(LogLevel::info(), 'Test message');
@@ -394,7 +394,7 @@ final class LogsAggregatorTest extends TestCase
         $client = ClientBuilder::create()->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         Scope::registerExternalPropagationContext(static function (): array {
             return [

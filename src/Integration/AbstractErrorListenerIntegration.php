@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
-use Sentry\Event;
-use Sentry\ExceptionMechanism;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\Event;
+use MyTraceLight\ExceptionMechanism;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 
 abstract class AbstractErrorListenerIntegration implements IntegrationInterface
 {

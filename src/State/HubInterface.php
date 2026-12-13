@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry\State;
+namespace MyTraceLight\State;
 
-use Sentry\Breadcrumb;
-use Sentry\CheckInStatus;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\EventId;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\MonitorConfig;
-use Sentry\Severity;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\CheckInStatus;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\EventId;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\MonitorConfig;
+use MyTraceLight\Severity;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 
 interface HubInterface
 {
@@ -73,12 +73,12 @@ interface HubInterface
     public function bindClient(ClientInterface $client): void;
 
     /**
-     * Captures a message event and sends it to Sentry.
+     * Captures a message event and sends it to MyTraceLight.
      */
     public function captureMessage(string $message, ?Severity $level = null, ?EventHint $hint = null): ?EventId;
 
     /**
-     * Captures an exception event and sends it to Sentry.
+     * Captures an exception event and sends it to MyTraceLight.
      */
     public function captureException(\Throwable $exception, ?EventHint $hint = null): ?EventId;
 
@@ -132,7 +132,7 @@ interface HubInterface
      *
      * The transaction must be finished with a call to its `finish()` method, at
      * which point the transaction with all its finished child spans will be sent to
-     * Sentry.
+     * MyTraceLight.
      *
      * @param array<string, mixed> $customSamplingContext Additional context that will be passed to the {@see SamplingContext}
      */

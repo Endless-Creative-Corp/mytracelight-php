@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\DataCollection\KeyValueCollectionBehavior;
-use Sentry\DataCollection\KeyValueDataFilter;
+use MyTraceLight\DataCollection\KeyValueCollectionBehavior;
+use MyTraceLight\DataCollection\KeyValueDataFilter;
 
 final class KeyValueDataFilterTest extends TestCase
 {

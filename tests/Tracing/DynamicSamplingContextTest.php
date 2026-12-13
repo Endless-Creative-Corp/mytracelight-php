@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Options;
-use Sentry\State\Hub;
-use Sentry\State\Scope;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\TraceId;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
-use Sentry\Tracing\TransactionSource;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Options;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
+use MyTraceLight\Tracing\TransactionSource;
 
 final class DynamicSamplingContextTest extends TestCase
 {
@@ -107,7 +107,7 @@ final class DynamicSamplingContextTest extends TestCase
         $client->expects($this->once())
             ->method('getOptions')
             ->willReturn(new Options([
-                'dsn' => 'http://public@example.com/sentry/1',
+                'dsn' => 'http://public@example.com/mytracelight/1',
                 'release' => '1.0.0',
                 'environment' => 'test',
             ]));
@@ -151,7 +151,7 @@ final class DynamicSamplingContextTest extends TestCase
     public function testFromOptions(): void
     {
         $options = new Options([
-            'dsn' => 'http://public@example.com/sentry/1',
+            'dsn' => 'http://public@example.com/mytracelight/1',
             'release' => '1.0.0',
             'environment' => 'test',
             'traces_sample_rate' => 0.5,

@@ -16,17 +16,17 @@ memory_limit=67108864
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Serializer\PayloadSerializer;
-use Sentry\Serializer\PayloadSerializerInterface;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Serializer\PayloadSerializer;
+use MyTraceLight\Serializer\PayloadSerializerInterface;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 
@@ -39,7 +39,7 @@ while (!file_exists($vendor . '/vendor')) {
 require $vendor . '/vendor/autoload.php';
 
 $options = new Options([
-    'dsn' => 'http://public@example.com/sentry/1',
+    'dsn' => 'http://public@example.com/mytracelight/1',
 ]);
 
 $transport = new class(new PayloadSerializer($options)) implements TransportInterface {
@@ -69,7 +69,7 @@ $options->setTransport($transport);
 
 $client = (new ClientBuilder($options))->getClient();
 
-SentrySdk::init()->bindClient($client);
+MyTraceLightSdk::init()->bindClient($client);
 
 echo 'Before OOM memory limit: ' . \ini_get('memory_limit');
 
@@ -79,7 +79,7 @@ register_shutdown_function(function () {
 
 $array = [];
 for ($i = 0; $i < 100000000; ++$i) {
-    $array[] = 'sentry';
+    $array[] = 'mytracelight';
 }
 --EXPECTF--
 Before OOM memory limit: 67108864

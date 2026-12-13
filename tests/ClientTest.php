@@ -2,32 +2,32 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\Constraint\StringMatchesFormatDescription;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Sentry\Client;
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\ExceptionDataBag;
-use Sentry\ExceptionMechanism;
-use Sentry\Frame;
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Serializer\RepresentationSerializerInterface;
-use Sentry\Severity;
-use Sentry\Stacktrace;
-use Sentry\State\Scope;
-use Sentry\Tests\ClientReport\ClientReportAssertions;
-use Sentry\Tracing\Span;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\Client;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\ExceptionDataBag;
+use MyTraceLight\ExceptionMechanism;
+use MyTraceLight\Frame;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Serializer\RepresentationSerializerInterface;
+use MyTraceLight\Severity;
+use MyTraceLight\Stacktrace;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tests\ClientReport\ClientReportAssertions;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
 final class ClientTest extends TestCase
 {
@@ -580,7 +580,7 @@ final class ClientTest extends TestCase
             'send_client_reports' => true,
         ])->setTransport(StubTransport::getInstance())->getClient();
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $client->captureEvent(Event::createEvent());
 
@@ -593,7 +593,7 @@ final class ClientTest extends TestCase
             'send_client_reports' => true,
         ])->setTransport(StubTransport::getInstance())->getClient();
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $scope = new Scope();
         $scope->addEventProcessor(static function (): ?Event {
@@ -612,7 +612,7 @@ final class ClientTest extends TestCase
             'send_client_reports' => true,
         ])->setTransport(StubTransport::getInstance())->getClient();
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $client->captureEvent(Event::createEvent());
 
@@ -626,7 +626,7 @@ final class ClientTest extends TestCase
             'send_client_reports' => true,
         ])->setTransport(StubTransport::getInstance())->getClient();
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $client->captureException(new \RuntimeException());
 
@@ -640,7 +640,7 @@ final class ClientTest extends TestCase
             'send_client_reports' => true,
         ])->setTransport(StubTransport::getInstance())->getClient();
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $event = Event::createEvent();
         $event->setExceptions([new ExceptionDataBag(new \RuntimeException())]);
@@ -657,7 +657,7 @@ final class ClientTest extends TestCase
             'send_client_reports' => true,
         ])->setTransport(StubTransport::getInstance())->getClient();
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $event = Event::createTransaction();
         $event->setTransaction('GET /health');
@@ -676,7 +676,7 @@ final class ClientTest extends TestCase
             'send_client_reports' => true,
         ])->setTransport(StubTransport::getInstance())->getClient();
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $scope = new Scope();
         $scope->addEventProcessor(static function (Event $event): Event {
@@ -700,7 +700,7 @@ final class ClientTest extends TestCase
             'send_client_reports' => true,
         ])->setTransport(StubTransport::getInstance())->getClient();
 
-        SentrySdk::init()->bindClient($client);
+        MyTraceLightSdk::init()->bindClient($client);
 
         $event = Event::createTransaction();
         $event->setSpans([new Span(), new Span()]);
@@ -1322,7 +1322,7 @@ final class ClientTest extends TestCase
 
     public function testOrdinaryCallbackFailuresAreStillDroppedWithACancellationDetector(): void
     {
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception): bool {
             return $exception instanceof \LogicException;
         });
 
@@ -1336,7 +1336,7 @@ final class ClientTest extends TestCase
     public function testCaptureEventPropagatesCancellationFromTheHttpClient(): void
     {
         $cancellation = new \RuntimeException('Request canceled');
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
             return $exception === $cancellation;
         });
 
@@ -1553,7 +1553,7 @@ final class ClientTest extends TestCase
         $client = new Client(
             new Options(),
             $transport,
-            'sentry.sdk.identifier',
+            'mytracelight.sdk.identifier',
             '1.2.3',
             $this->createMock(RepresentationSerializerInterface::class)
         );
@@ -1591,7 +1591,7 @@ final class ClientTest extends TestCase
         $client = new Client(
             $options,
             $transport,
-            'sentry.sdk.identifier',
+            'mytracelight.sdk.identifier',
             '1.2.3',
             $this->createMock(RepresentationSerializerInterface::class)
         );
@@ -1625,7 +1625,7 @@ final class ClientTest extends TestCase
         $client = new Client(
             $options,
             $transport,
-            'sentry.sdk.identifier',
+            'mytracelight.sdk.identifier',
             '1.2.3',
             $this->createMock(RepresentationSerializerInterface::class)
         );
@@ -1653,7 +1653,7 @@ final class ClientTest extends TestCase
         $client = new Client(
             $options,
             $transport,
-            'sentry.sdk.identifier',
+            'mytracelight.sdk.identifier',
             '1.2.3',
             $this->createMock(RepresentationSerializerInterface::class)
         );
@@ -1691,7 +1691,7 @@ final class ClientTest extends TestCase
         $client = new Client(
             $options,
             $transport,
-            'sentry.sdk.identifier',
+            'mytracelight.sdk.identifier',
             '1.2.3',
             $this->createMock(RepresentationSerializerInterface::class)
         );
@@ -1726,7 +1726,7 @@ final class ClientTest extends TestCase
         $client = new Client(
             $options,
             $transport,
-            'sentry.sdk.identifier',
+            'mytracelight.sdk.identifier',
             '1.2.3',
             $this->createMock(RepresentationSerializerInterface::class)
         );
@@ -1747,7 +1747,7 @@ final class ClientTest extends TestCase
         $client = new Client(
             new Options($options),
             $this->createMock(TransportInterface::class),
-            'sentry.sdk.identifier',
+            'mytracelight.sdk.identifier',
             '1.2.3',
             $this->createMock(RepresentationSerializerInterface::class)
         );

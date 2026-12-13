@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Context;
+namespace MyTraceLight\Context;
 
 /**
  * This class stores information about the current runtime.

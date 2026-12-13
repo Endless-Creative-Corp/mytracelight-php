@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Attachment;
+namespace MyTraceLight\Attachment;
 
 /**
  * Represents an attachment that is stored in memory and will not be read from the filesystem.

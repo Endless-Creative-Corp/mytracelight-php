@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Serializer;
+namespace MyTraceLight\Tests\Serializer;
 
-use Sentry\Options;
-use Sentry\Serializer\AbstractSerializer;
-use Sentry\Serializer\RepresentationSerializer;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\AbstractSerializer;
+use MyTraceLight\Serializer\RepresentationSerializer;
 
 final class RepresentationSerializerTest extends AbstractSerializerTest
 {

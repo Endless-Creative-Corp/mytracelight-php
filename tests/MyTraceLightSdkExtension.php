@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Runner\BeforeTestHook as BeforeTestHookInterface;
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\Integration\IntegrationRegistry;
-use Sentry\Profiling\Profiles;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\Integration\IntegrationRegistry;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
 
-final class SentrySdkExtension implements BeforeTestHookInterface
+final class MyTraceLightSdkExtension implements BeforeTestHookInterface
 {
     public function executeBeforeTest(string $test): void
     {
-        $reflectionProperty = new \ReflectionProperty(SentrySdk::class, 'currentHub');
+        $reflectionProperty = new \ReflectionProperty(MyTraceLightSdk::class, 'currentHub');
         if (\PHP_VERSION_ID < 80100) {
             $reflectionProperty->setAccessible(true);
         }
@@ -24,7 +24,7 @@ final class SentrySdkExtension implements BeforeTestHookInterface
             $reflectionProperty->setAccessible(false);
         }
 
-        $reflectionProperty = new \ReflectionProperty(SentrySdk::class, 'runtimeContextManager');
+        $reflectionProperty = new \ReflectionProperty(MyTraceLightSdk::class, 'runtimeContextManager');
         if (\PHP_VERSION_ID < 80100) {
             $reflectionProperty->setAccessible(true);
         }
@@ -33,7 +33,7 @@ final class SentrySdkExtension implements BeforeTestHookInterface
             $reflectionProperty->setAccessible(false);
         }
 
-        $reflectionProperty = new \ReflectionProperty(SentrySdk::class, 'runtimeContextStorage');
+        $reflectionProperty = new \ReflectionProperty(MyTraceLightSdk::class, 'runtimeContextStorage');
         if (\PHP_VERSION_ID < 80100) {
             $reflectionProperty->setAccessible(true);
         }
@@ -42,7 +42,7 @@ final class SentrySdkExtension implements BeforeTestHookInterface
             $reflectionProperty->setAccessible(false);
         }
 
-        SentrySdk::setCancellationDetector(null);
+        MyTraceLightSdk::setCancellationDetector(null);
         StubTransport::$events = [];
 
         $reflectionProperty = new \ReflectionProperty(Scope::class, 'globalEventProcessors');

@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 use Psr\Log\LoggerInterface;
-use Sentry\Client;
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\HttpClient\HttpClient;
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\HttpClient\Request;
-use Sentry\HttpClient\Response;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\Options;
-use Sentry\Transport\HttpTransport;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\Client;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\HttpClient\HttpClient;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\HttpClient\Request;
+use MyTraceLight\HttpClient\Response;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\Options;
+use MyTraceLight\Transport\HttpTransport;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
 final class ClientBuilderTest extends TestCase
 {
@@ -58,14 +58,14 @@ final class ClientBuilderTest extends TestCase
         $options->setBeforeSendCallback(function (Event $event) use (&$callbackCalled) {
             $callbackCalled = true;
 
-            $this->assertSame('sentry.test', $event->getSdkIdentifier());
+            $this->assertSame('mytracelight.test', $event->getSdkIdentifier());
             $this->assertSame('1.2.3-test', $event->getSdkVersion());
 
             return null;
         });
 
         (new ClientBuilder($options))
-            ->setSdkIdentifier('sentry.test')
+            ->setSdkIdentifier('mytracelight.test')
             ->setSdkVersion('1.2.3-test')
             ->getClient()
             ->captureMessage('test');

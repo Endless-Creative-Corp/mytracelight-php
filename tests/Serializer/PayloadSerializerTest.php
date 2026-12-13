@@ -2,51 +2,51 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Serializer;
+namespace MyTraceLight\Tests\Serializer;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Attachment\Attachment;
-use Sentry\Breadcrumb;
-use Sentry\CheckIn;
-use Sentry\CheckInStatus;
-use Sentry\Client;
-use Sentry\ClientReport\DiscardedEvent;
-use Sentry\Context\OsContext;
-use Sentry\Context\RuntimeContext;
-use Sentry\Event;
-use Sentry\EventId;
-use Sentry\ExceptionDataBag;
-use Sentry\ExceptionMechanism;
-use Sentry\Frame;
-use Sentry\Logs\Log;
-use Sentry\Logs\LogLevel;
-use Sentry\Metrics\Types\CounterMetric;
-use Sentry\Metrics\Types\DistributionMetric;
-use Sentry\Metrics\Types\GaugeMetric;
-use Sentry\MonitorConfig;
-use Sentry\MonitorSchedule;
-use Sentry\Options;
-use Sentry\Profiling\Profile;
-use Sentry\Profiling\ProfileChunk;
-use Sentry\Profiling\ProfileData;
-use Sentry\Profiling\ProfileFrame;
-use Sentry\Profiling\ProfileSample;
-use Sentry\SentrySdk;
-use Sentry\Serializer\PayloadSerializer;
-use Sentry\Severity;
-use Sentry\Stacktrace;
-use Sentry\Tests\ClientReport\ClientReportAssertions;
-use Sentry\Tests\StubTransport;
-use Sentry\Tests\TestUtil\ClockMock;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\SpanStatus;
-use Sentry\Tracing\TraceId;
-use Sentry\Tracing\TransactionMetadata;
-use Sentry\Unit;
-use Sentry\UserDataBag;
-use Sentry\Util\SentryUid;
+use MyTraceLight\Attachment\Attachment;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\CheckIn;
+use MyTraceLight\CheckInStatus;
+use MyTraceLight\Client;
+use MyTraceLight\ClientReport\DiscardedEvent;
+use MyTraceLight\Context\OsContext;
+use MyTraceLight\Context\RuntimeContext;
+use MyTraceLight\Event;
+use MyTraceLight\EventId;
+use MyTraceLight\ExceptionDataBag;
+use MyTraceLight\ExceptionMechanism;
+use MyTraceLight\Frame;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\Logs\LogLevel;
+use MyTraceLight\Metrics\Types\CounterMetric;
+use MyTraceLight\Metrics\Types\DistributionMetric;
+use MyTraceLight\Metrics\Types\GaugeMetric;
+use MyTraceLight\MonitorConfig;
+use MyTraceLight\MonitorSchedule;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\Profile;
+use MyTraceLight\Profiling\ProfileChunk;
+use MyTraceLight\Profiling\ProfileData;
+use MyTraceLight\Profiling\ProfileFrame;
+use MyTraceLight\Profiling\ProfileSample;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Serializer\PayloadSerializer;
+use MyTraceLight\Severity;
+use MyTraceLight\Stacktrace;
+use MyTraceLight\Tests\ClientReport\ClientReportAssertions;
+use MyTraceLight\Tests\StubTransport;
+use MyTraceLight\Tests\TestUtil\ClockMock;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\SpanStatus;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Tracing\TransactionMetadata;
+use MyTraceLight\Unit;
+use MyTraceLight\UserDataBag;
+use MyTraceLight\Util\MyTraceLightUid;
 
 /**
  * @group time-sensitive
@@ -63,7 +63,7 @@ final class PayloadSerializerTest extends TestCase
         ClockMock::withClockMock(1597790835);
 
         $serializer = new PayloadSerializer(new Options([
-            'dsn' => 'http://public@example.com/sentry/1',
+            'dsn' => 'http://public@example.com/mytracelight/1',
         ]));
 
         $result = $serializer->serialize($event);
@@ -74,7 +74,7 @@ final class PayloadSerializerTest extends TestCase
     public function testSerializeKeepsNumericContextNames(): void
     {
         $serializer = new PayloadSerializer(new Options([
-            'dsn' => 'http://public@example.com/sentry/1',
+            'dsn' => 'http://public@example.com/mytracelight/1',
         ]));
 
         foreach ([Event::createEvent(), Event::createTransaction()] as $event) {
@@ -91,7 +91,7 @@ final class PayloadSerializerTest extends TestCase
     public function testSerializeNumericTagsAndExtrasAsObjects(): void
     {
         $serializer = new PayloadSerializer(new Options([
-            'dsn' => 'http://public@example.com/sentry/1',
+            'dsn' => 'http://public@example.com/mytracelight/1',
         ]));
 
         foreach ([Event::createEvent(), Event::createTransaction()] as $event) {
@@ -107,7 +107,7 @@ final class PayloadSerializerTest extends TestCase
 
     public function testSerializeRecordsProfileWithNotEnoughSamplesOnce(): void
     {
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
 
@@ -128,7 +128,7 @@ final class PayloadSerializerTest extends TestCase
         $event->setSdkMetadata('profile', $profile);
 
         $serializer = new PayloadSerializer(new Options([
-            'dsn' => 'http://public@example.com/sentry/1',
+            'dsn' => 'http://public@example.com/mytracelight/1',
         ]));
 
         // Serialize twice, like HttpTransport does when Spotlight is enabled
@@ -148,9 +148,9 @@ final class PayloadSerializerTest extends TestCase
         yield [
             Event::createEvent(new EventId('fc9442f5aef34234bb22b9a615e30ccd')),
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"event","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 TEXT
             ,
         ];
@@ -254,9 +254,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"event","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"start_timestamp":1597790835,"level":"error","logger":"app.php","transaction":"\/users\/<username>\/","server_name":"foo.example.com","release":"721e41770371db95eee98ca2707686226b993eda","environment":"production","fingerprint":["myrpc","POST","\/foo.bar"],"modules":{"my.module.name":"1.0"},"extra":{"my_key":1,"some_other_value":"foo bar"},"tags":{"ios_version":"4.0","context":"production"},"user":{"id":"unique_id","username":"my_user","email":"foo@example.com","ip_address":"127.0.0.1","segment":"my_segment"},"contexts":{"os":{"name":"Linux","version":"4.19.104-microsoft-standard","build":"#1 SMP Wed Feb 19 06:37:35 UTC 2020","kernel_version":"Linux 7944782cd697 4.19.104-microsoft-standard #1 SMP Wed Feb 19 06:37:35 UTC 2020 x86_64"},"runtime":{"name":"php","sapi":"cli","version":"7.4.3"},"electron":{"type":"runtime","name":"Electron","version":"4.0"}},"breadcrumbs":{"values":[{"type":"user","category":"log","level":"info","timestamp":1597790835},{"type":"navigation","category":"log","level":"info","timestamp":1597790835,"data":{"from":"\/login","to":"\/dashboard"}},{"type":"default","category":"log","level":"info","timestamp":1597790835,"data":{"0":"foo","1":"bar"}}]},"request":{"method":"POST","url":"http:\/\/absolute.uri\/foo","query_string":"query=foobar&page=2","data":{"foo":"bar"},"cookies":{"PHPSESSID":"298zf09hf012fh2"},"headers":{"content-type":"text\/html"},"env":{"REMOTE_ADDR":"127.0.0.1"}},"exception":{"values":[{"type":"Exception","value":"chained exception","stacktrace":{"frames":[{"filename":"file\/name.py","lineno":3,"in_app":true},{"filename":"file\/name.py","lineno":3,"in_app":false,"abs_path":"absolute\/file\/name.py","function":"myfunction","raw_function":"raw_function_name","pre_context":["def foo():","  my_var = 'foo'"],"context_line":"  raise ValueError()","post_context":["","def main():"],"vars":{"my_var":"value"}}]},"mechanism":{"type":"generic","handled":true,"data":{"code":123}}},{"type":"Exception","value":"initial exception"}]}}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"start_timestamp":1597790835,"level":"error","logger":"app.php","transaction":"\/users\/<username>\/","server_name":"foo.example.com","release":"721e41770371db95eee98ca2707686226b993eda","environment":"production","fingerprint":["myrpc","POST","\/foo.bar"],"modules":{"my.module.name":"1.0"},"extra":{"my_key":1,"some_other_value":"foo bar"},"tags":{"ios_version":"4.0","context":"production"},"user":{"id":"unique_id","username":"my_user","email":"foo@example.com","ip_address":"127.0.0.1","segment":"my_segment"},"contexts":{"os":{"name":"Linux","version":"4.19.104-microsoft-standard","build":"#1 SMP Wed Feb 19 06:37:35 UTC 2020","kernel_version":"Linux 7944782cd697 4.19.104-microsoft-standard #1 SMP Wed Feb 19 06:37:35 UTC 2020 x86_64"},"runtime":{"name":"php","sapi":"cli","version":"7.4.3"},"electron":{"type":"runtime","name":"Electron","version":"4.0"}},"breadcrumbs":{"values":[{"type":"user","category":"log","level":"info","timestamp":1597790835},{"type":"navigation","category":"log","level":"info","timestamp":1597790835,"data":{"from":"\/login","to":"\/dashboard"}},{"type":"default","category":"log","level":"info","timestamp":1597790835,"data":{"0":"foo","1":"bar"}}]},"request":{"method":"POST","url":"http:\/\/absolute.uri\/foo","query_string":"query=foobar&page=2","data":{"foo":"bar"},"cookies":{"PHPSESSID":"298zf09hf012fh2"},"headers":{"content-type":"text\/html"},"env":{"REMOTE_ADDR":"127.0.0.1"}},"exception":{"values":[{"type":"Exception","value":"chained exception","stacktrace":{"frames":[{"filename":"file\/name.py","lineno":3,"in_app":true},{"filename":"file\/name.py","lineno":3,"in_app":false,"abs_path":"absolute\/file\/name.py","function":"myfunction","raw_function":"raw_function_name","pre_context":["def foo():","  my_var = 'foo'"],"context_line":"  raise ValueError()","post_context":["","def main():"],"vars":{"my_var":"value"}}]},"mechanism":{"type":"generic","handled":true,"data":{"code":123}}},{"type":"Exception","value":"initial exception"}]}}
 TEXT
         ];
 
@@ -266,9 +266,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"event","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"message":"My raw message with interpreted strings like this"}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"message":"My raw message with interpreted strings like this"}
 TEXT
             ,
         ];
@@ -279,9 +279,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"event","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"message":{"message":"My raw message with interpreted strings like %s","params":["this"],"formatted":"My raw message with interpreted strings like this"}}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"message":{"message":"My raw message with interpreted strings like %s","params":["this"],"formatted":"My raw message with interpreted strings like this"}}
 TEXT
         ];
 
@@ -291,9 +291,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"event","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"message":{"message":"My raw message with interpreted strings like %s","params":["this"],"formatted":"My raw message with interpreted strings like that"}}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"message":{"message":"My raw message with interpreted strings like %s","params":["this"],"formatted":"My raw message with interpreted strings like that"}}
 TEXT
             ,
         ];
@@ -380,9 +380,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"transaction","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"transaction":"GET \/","release":"1.0.0","environment":"dev","contexts":{"os":{"name":"macOS","version":"13.2.1","build":"22D68","kernel_version":"Darwin Kernel Version 22.2.0"},"runtime":{"name":"php","sapi":"cli","version":"8.2.3"},"trace":{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"5dd538dc297544cc"}},"spans":[{"span_id":"5dd538dc297544cc","trace_id":"21160e9b836d479f81611368b2aa3d2c","start_timestamp":1597790835,"origin":"manual"},{"span_id":"b01b9f6349558cd1","trace_id":"1e57b752bc6e4544bbaa246cd1d05dee","start_timestamp":1597790835,"origin":"manual","parent_span_id":"b0e6f15b45c36b12","timestamp":1598659060,"status":"ok","description":"GET \/sockjs-node\/info","op":"http","data":{"url":"http:\/\/localhost:8080\/sockjs-node\/info?t=1588601703755","status_code":200,"type":"xhr","method":"GET"},"tags":{"http.status_code":"200"}}]}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"transaction":"GET \/","release":"1.0.0","environment":"dev","contexts":{"os":{"name":"macOS","version":"13.2.1","build":"22D68","kernel_version":"Darwin Kernel Version 22.2.0"},"runtime":{"name":"php","sapi":"cli","version":"8.2.3"},"trace":{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"5dd538dc297544cc"}},"spans":[{"span_id":"5dd538dc297544cc","trace_id":"21160e9b836d479f81611368b2aa3d2c","start_timestamp":1597790835,"origin":"manual"},{"span_id":"b01b9f6349558cd1","trace_id":"1e57b752bc6e4544bbaa246cd1d05dee","start_timestamp":1597790835,"origin":"manual","parent_span_id":"b0e6f15b45c36b12","timestamp":1598659060,"status":"ok","description":"GET \/sockjs-node\/info","op":"http","data":{"url":"http:\/\/localhost:8080\/sockjs-node\/info?t=1588601703755","status_code":200,"type":"xhr","method":"GET"},"tags":{"http.status_code":"200"}}]}
 {"type":"profile","content_type":"application\/json"}
 {"device":{"architecture":"aarch64"},"event_id":"fc9442f5aef34234bb22b9a615e30ccd","os":{"name":"macOS","version":"13.2.1","build_number":"22D68"},"platform":"php","release":"1.0.0","environment":"dev","runtime":{"name":"php","sapi":"cli","version":"8.2.3"},"timestamp":"2023-02-28T08:41:00.000+00:00","transaction":{"id":"fc9442f5aef34234bb22b9a615e30ccd","name":"GET \/","trace_id":"21160e9b836d479f81611368b2aa3d2c","active_thread_id":"0"},"version":"1","profile":{"frames":[{"filename":"\/var\/www\/html\/index.php","abs_path":"\/var\/www\/html\/index.php","module":null,"function":"\/var\/www\/html\/index.php","lineno":42},{"filename":"\/var\/www\/html\/function.php","abs_path":"\/var\/www\/html\/function.php","module":"Function","function":"Function::doStuff","lineno":84}],"samples":[{"stack_id":0,"thread_id":"0","elapsed_since_start_ns":1000000},{"stack_id":1,"thread_id":"0","elapsed_since_start_ns":2000000}],"stacks":[[0],[0,1]]}}
 TEXT
@@ -450,11 +450,11 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"transaction","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"transaction":"POST \/ai\/chat","contexts":{"trace":{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"5dd538dc297544cc"}},"spans":[{"span_id":"b01b9f6349558cd1","trace_id":"21160e9b836d479f81611368b2aa3d2c","start_timestamp":1597790836,"origin":"manual","parent_span_id":"5dd538dc297544cc","timestamp":1597790836.25,"status":"ok","description":"GET https:\/\/api.example.com\/models","op":"http.client","data":{"url":"https:\/\/api.example.com\/models","method":"GET"},"tags":{"http.status_code":"200"}}]}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"transaction":"POST \/ai\/chat","contexts":{"trace":{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"5dd538dc297544cc"}},"spans":[{"span_id":"b01b9f6349558cd1","trace_id":"21160e9b836d479f81611368b2aa3d2c","start_timestamp":1597790836,"origin":"manual","parent_span_id":"5dd538dc297544cc","timestamp":1597790836.25,"status":"ok","description":"GET https:\/\/api.example.com\/models","op":"http.client","data":{"url":"https:\/\/api.example.com\/models","method":"GET"},"tags":{"http.status_code":"200"}}]}
 {"type":"span","item_count":2,"content_type":"application\/vnd.sentry.items.span.v2+json"}
-{"items":[{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"a01b9f6349558cd1","name":"chat.completions create","is_segment":false,"start_timestamp":1597790836.5,"attributes":{"sentry.op":{"type":"string","value":"gen_ai.chat"},"sentry.origin":{"type":"string","value":"auto.ai.openai"},"sentry.segment.name":{"type":"string","value":"POST \/ai\/chat"},"sentry.sdk.name":{"type":"string","value":"sentry.php"},"sentry.sdk.version":{"type":"string","value":"$sdkVersion"},"sentry.segment.id":{"type":"string","value":"5dd538dc297544cc"},"ai.provider":{"type":"string","value":"openai"},"ai.operation":{"type":"string","value":"chat"},"gen_ai.request.model":{"type":"string","value":"gpt-4o-mini"},"gen_ai.response.streaming":{"type":"boolean","value":true},"gen_ai.usage.input_tokens":{"type":"integer","value":12},"gen_ai.request.temperature":{"type":"double","value":0.7}},"status":"ok","end_timestamp":1597790837.25,"parent_span_id":"b01b9f6349558cd1"},{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"a01b9f6349558cd2","name":"embeddings create","is_segment":false,"start_timestamp":1597790837.5,"attributes":{"sentry.op":{"type":"string","value":"gen_ai.embeddings"},"sentry.origin":{"type":"string","value":"manual"},"sentry.segment.name":{"type":"string","value":"POST \/ai\/chat"},"sentry.sdk.name":{"type":"string","value":"sentry.php"},"sentry.sdk.version":{"type":"string","value":"$sdkVersion"},"sentry.segment.id":{"type":"string","value":"5dd538dc297544cc"},"gen_ai.request.model":{"type":"string","value":"text-embedding-3-small"},"gen_ai.usage.input_tokens":{"type":"integer","value":7}},"status":"error","end_timestamp":1597790838,"parent_span_id":"a01b9f6349558cd1"}],"version":2}
+{"items":[{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"a01b9f6349558cd1","name":"chat.completions create","is_segment":false,"start_timestamp":1597790836.5,"attributes":{"sentry.op":{"type":"string","value":"gen_ai.chat"},"sentry.origin":{"type":"string","value":"auto.ai.openai"},"sentry.segment.name":{"type":"string","value":"POST \/ai\/chat"},"sentry.sdk.name":{"type":"string","value":"mytracelight.php"},"sentry.sdk.version":{"type":"string","value":"$sdkVersion"},"sentry.segment.id":{"type":"string","value":"5dd538dc297544cc"},"ai.provider":{"type":"string","value":"openai"},"ai.operation":{"type":"string","value":"chat"},"gen_ai.request.model":{"type":"string","value":"gpt-4o-mini"},"gen_ai.response.streaming":{"type":"boolean","value":true},"gen_ai.usage.input_tokens":{"type":"integer","value":12},"gen_ai.request.temperature":{"type":"double","value":0.7}},"status":"ok","end_timestamp":1597790837.25,"parent_span_id":"b01b9f6349558cd1"},{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"a01b9f6349558cd2","name":"embeddings create","is_segment":false,"start_timestamp":1597790837.5,"attributes":{"sentry.op":{"type":"string","value":"gen_ai.embeddings"},"sentry.origin":{"type":"string","value":"manual"},"sentry.segment.name":{"type":"string","value":"POST \/ai\/chat"},"sentry.sdk.name":{"type":"string","value":"mytracelight.php"},"sentry.sdk.version":{"type":"string","value":"$sdkVersion"},"sentry.segment.id":{"type":"string","value":"5dd538dc297544cc"},"gen_ai.request.model":{"type":"string","value":"text-embedding-3-small"},"gen_ai.usage.input_tokens":{"type":"integer","value":7}},"status":"error","end_timestamp":1597790838,"parent_span_id":"a01b9f6349558cd1"}],"version":2}
 TEXT
             ,
         ];
@@ -466,9 +466,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd","trace":{"public_key":"public","trace_id":"d49d9bf66f13450b81f65bc51cf49c03","sample_rate":"1"}}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd","trace":{"public_key":"public","trace_id":"d49d9bf66f13450b81f65bc51cf49c03","sample_rate":"1"}}
 {"type":"transaction","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"spans":[],"transaction_info":{"source":"custom"}}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"spans":[],"transaction_info":{"source":"custom"}}
 TEXT
             ,
         ];
@@ -479,14 +479,14 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"event","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"stacktrace":{"frames":[{"filename":"","lineno":0,"in_app":true}]}}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"stacktrace":{"frames":[{"filename":"","lineno":0,"in_app":true}]}}
 TEXT
             ,
         ];
 
-        $checkinId = SentryUid::generate();
+        $checkinId = MyTraceLightUid::generate();
         $checkIn = new CheckIn(
             'my-monitor',
             CheckInStatus::ok(),
@@ -502,14 +502,14 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"check_in","content_type":"application\/json"}
 {"check_in_id":"$checkinId","monitor_slug":"my-monitor","status":"ok","duration":10,"release":"1.0.0","environment":"dev"}
 TEXT
             ,
         ];
 
-        $checkinId = SentryUid::generate();
+        $checkinId = MyTraceLightUid::generate();
         $checkIn = new CheckIn(
             'my-monitor',
             CheckInStatus::inProgress(),
@@ -522,14 +522,14 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"check_in","content_type":"application\/json"}
 {"check_in_id":"$checkinId","monitor_slug":"my-monitor","status":"in_progress","duration":null,"release":"","environment":"production"}
 TEXT
             ,
         ];
 
-        $checkinId = SentryUid::generate();
+        $checkinId = MyTraceLightUid::generate();
         $checkIn = new CheckIn(
             'my-monitor',
             CheckInStatus::ok(),
@@ -557,7 +557,7 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"check_in","content_type":"application\/json"}
 {"check_in_id":"$checkinId","monitor_slug":"my-monitor","status":"ok","duration":10,"release":"1.0.0","environment":"dev","monitor_config":{"schedule":{"type":"crontab","value":"0 0 * * *","unit":""},"checkin_margin":10,"max_runtime":12,"timezone":"Europe\/Amsterdam","failure_issue_threshold":5,"recovery_threshold":10},"contexts":{"trace":{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"5dd538dc297544cc"}}}
 TEXT
@@ -573,7 +573,7 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 {"type":"log","item_count":1,"content_type":"application\/vnd.sentry.items.log+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","level":"info","body":"A log message","attributes":{"foo":{"type":"string","value":"bar"}}}]}
 TEXT
@@ -590,7 +590,7 @@ TEXT
         yield 'Log attributes are an object when empty or named 0' => [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 {"type":"log","item_count":2,"content_type":"application\/vnd.sentry.items.log+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","level":"info","body":"A log message","attributes":{}},{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","level":"info","body":"A log message","attributes":{"0":{"type":"string","value":"zero"}}}]}
 TEXT
@@ -605,7 +605,7 @@ TEXT
         yield 'Metric attributes are an object when empty' => [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 {"type":"trace_metric","item_count":1,"content_type":"application\/vnd.sentry.items.trace-metric+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"d051f34163cd45fb","name":"test-counter","value":5,"unit":"bit","type":"counter","attributes":{}}]}
 TEXT
@@ -619,7 +619,7 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 {"type":"trace_metric","item_count":1,"content_type":"application\/vnd.sentry.items.trace-metric+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"d051f34163cd45fb","name":"test-counter","value":5,"unit":"bit","type":"counter","attributes":{"foo":{"type":"string","value":"bar"}}}]}
 TEXT
@@ -633,7 +633,7 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 {"type":"trace_metric","item_count":1,"content_type":"application\/vnd.sentry.items.trace-metric+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"d051f34163cd45fb","name":"test-gauge","value":5,"unit":"second","type":"gauge","attributes":{"foo":{"type":"string","value":"bar"}}}]}
 TEXT
@@ -647,7 +647,7 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 {"type":"trace_metric","item_count":1,"content_type":"application\/vnd.sentry.items.trace-metric+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"d051f34163cd45fb","name":"test-distribution","value":5,"unit":"day","type":"distribution","attributes":{"foo":{"type":"string","value":"bar"}}}]}
 TEXT
@@ -670,9 +670,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 {"type":"profile_chunk","platform":"php","content_type":"application\/json"}
-{"version":"2","profiler_id":"71bba98d90b545c39f2ae73f702d7ef4","chunk_id":"$chunkId","platform":"php","environment":"production","client_sdk":{"name":"sentry.php","version":"$sdkVersion"},"profile":{"frames":[{"filename":"\/var\/www\/html\/index.php","abs_path":"\/var\/www\/html\/index.php","module":null,"function":"\/var\/www\/html\/index.php","lineno":42}],"samples":[{"stack_id":0,"thread_id":"0","timestamp":1677573660.25},{"stack_id":0,"thread_id":"0","timestamp":1677573660.5}],"stacks":[[0]],"thread_metadata":{"0":{"name":"main"}}},"release":"1.0.0"}
+{"version":"2","profiler_id":"71bba98d90b545c39f2ae73f702d7ef4","chunk_id":"$chunkId","platform":"php","environment":"production","client_sdk":{"name":"mytracelight.php","version":"$sdkVersion"},"profile":{"frames":[{"filename":"\/var\/www\/html\/index.php","abs_path":"\/var\/www\/html\/index.php","module":null,"function":"\/var\/www\/html\/index.php","lineno":42}],"samples":[{"stack_id":0,"thread_id":"0","timestamp":1677573660.25},{"stack_id":0,"thread_id":"0","timestamp":1677573660.5}],"stacks":[[0]],"thread_metadata":{"0":{"name":"main"}}},"release":"1.0.0"}
 TEXT
             ,
         ];
@@ -730,9 +730,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"event","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 {"type":"attachment","filename":"test.attachment","content_type":"application\/octet-stream","attachment_type":"event.attachment","length":42}
 This is a test attachment stored in memory
 TEXT
@@ -748,9 +748,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"event","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 {"type":"attachment","filename":"attachment.txt","content_type":"application\/octet-stream","attachment_type":"event.attachment","length":50}
 This is an attachment that is stored on the disk!
 
@@ -767,9 +767,9 @@ TEXT
         yield [
             $event,
             <<<TEXT
-{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/sentry\/1","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
+{"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"event","content_type":"application\/json"}
-{"timestamp":1597790835,"platform":"php","sdk":{"name":"sentry.php","version":"$sdkVersion","packages":[{"name":"composer:sentry\/sentry","version":"$sdkVersion"}]}}
+{"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
 TEXT
             ,
         ];

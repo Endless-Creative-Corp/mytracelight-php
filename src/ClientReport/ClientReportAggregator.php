@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\ClientReport;
+namespace MyTraceLight\ClientReport;
 
-use Sentry\Event;
-use Sentry\EventType;
-use Sentry\State\HubAdapter;
-use Sentry\Transport\DataCategory;
+use MyTraceLight\Event;
+use MyTraceLight\EventType;
+use MyTraceLight\State\HubAdapter;
+use MyTraceLight\Transport\DataCategory;
 
 class ClientReportAggregator
 {

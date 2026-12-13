@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer;
+namespace MyTraceLight\Serializer;
 
 /**
  * Basic serializer for the event data.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Util;
+namespace MyTraceLight\Util;
 
 /**
  * Ring buffer implementation with a fixed size that will overwrite the oldest elements when at capacity.

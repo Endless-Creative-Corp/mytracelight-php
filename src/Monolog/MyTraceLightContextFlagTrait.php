@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Monolog;
+namespace MyTraceLight\Monolog;
 
 use Monolog\LogRecord;
 
 /**
- * Allows a single log record to opt out of being reported as a Sentry issue
- * by setting the `sentry_ignore` key of its context to `true`, e.g.:
+ * Allows a single log record to opt out of being reported as a MyTraceLight issue
+ * by setting the `mytracelight_ignore` key of its context to `true`, e.g.:
  *
- *     $logger->warning('Invalid CSV row', ['sentry_ignore' => true]);
+ *     $logger->warning('Invalid CSV row', ['mytracelight_ignore' => true]);
  *
  * The record is still handled by every other handler (including the
  * {@see BreadcrumbHandler} and the {@see LogsHandler}), so it remains
@@ -18,19 +18,19 @@ use Monolog\LogRecord;
  *
  * @internal
  */
-trait SentryContextFlagTrait
+trait MyTraceLightContextFlagTrait
 {
     /**
      * @param array<string, mixed>|LogRecord $record
      */
-    private static function isSentryIssueDisabled($record): bool
+    private static function isMyTraceLightIssueDisabled($record): bool
     {
         if ($record instanceof LogRecord) {
-            return ($record->context['sentry_ignore'] ?? null) === true;
+            return ($record->context['mytracelight_ignore'] ?? null) === true;
         }
 
         if (isset($record['context']) && \is_array($record['context'])) {
-            return ($record['context']['sentry_ignore'] ?? null) === true;
+            return ($record['context']['mytracelight_ignore'] ?? null) === true;
         }
 
         return false;

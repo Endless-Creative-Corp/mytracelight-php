@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Metrics;
+namespace MyTraceLight\Metrics;
 
-use Sentry\EventId;
-use Sentry\Metrics\Types\CounterMetric;
-use Sentry\Metrics\Types\DistributionMetric;
-use Sentry\Metrics\Types\GaugeMetric;
-use Sentry\SentrySdk;
-use Sentry\Unit;
+use MyTraceLight\EventId;
+use MyTraceLight\Metrics\Types\CounterMetric;
+use MyTraceLight\Metrics\Types\DistributionMetric;
+use MyTraceLight\Metrics\Types\GaugeMetric;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Unit;
 
 class TraceMetrics
 {
@@ -95,6 +95,6 @@ class TraceMetrics
 
     private function aggregator(): MetricsAggregator
     {
-        return SentrySdk::getCurrentRuntimeContext()->getMetricsAggregator();
+        return MyTraceLightSdk::getCurrentRuntimeContext()->getMetricsAggregator();
     }
 }

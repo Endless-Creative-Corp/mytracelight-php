@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\HttpClient;
+namespace MyTraceLight\HttpClient;
 
-use Sentry\Options;
-use Sentry\Util\Http;
+use MyTraceLight\Options;
+use MyTraceLight\Util\Http;
 
 /**
  * @internal
@@ -13,12 +13,12 @@ use Sentry\Util\Http;
 class HttpClient implements HttpClientInterface
 {
     /**
-     * @var string The Sentry SDK identifier
+     * @var string The MyTraceLight SDK identifier
      */
     protected $sdkIdentifier;
 
     /**
-     * @var string The Sentry SDK identifier
+     * @var string The MyTraceLight SDK identifier
      */
     protected $sdkVersion;
 

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\ServerRequest;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ServerRequestInterface;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\HttpSpanDataCollector;
-use Sentry\Options;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\HttpSpanDataCollector;
+use MyTraceLight\Options;
 
 final class HttpSpanDataCollectorTest extends TestCase
 {

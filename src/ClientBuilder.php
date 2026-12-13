@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 use Psr\Log\LoggerInterface;
-use Sentry\HttpClient\HttpClient;
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\Serializer\PayloadSerializer;
-use Sentry\Serializer\RepresentationSerializerInterface;
-use Sentry\Transport\HttpTransport;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\HttpClient\HttpClient;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\Serializer\PayloadSerializer;
+use MyTraceLight\Serializer\RepresentationSerializerInterface;
+use MyTraceLight\Transport\HttpTransport;
+use MyTraceLight\Transport\TransportInterface;
 
 /**
  * A configurable builder for Client objects.
@@ -43,7 +43,7 @@ final class ClientBuilder
     private $logger;
 
     /**
-     * @var string The SDK identifier, to be used in {@see Event} and {@see SentryAuth}
+     * @var string The SDK identifier, to be used in {@see Event} and {@see MyTraceLightAuth}
      */
     private $sdkIdentifier = Client::SDK_IDENTIFIER;
 

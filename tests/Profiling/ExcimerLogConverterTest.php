@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Profiling;
+namespace MyTraceLight\Tests\Profiling;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Options;
-use Sentry\Profiling\ExcimerLogConverter;
-use Sentry\Profiling\ProfileData;
-use Sentry\Profiling\ProfileFrame;
-use Sentry\Profiling\ProfileSample;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\ExcimerLogConverter;
+use MyTraceLight\Profiling\ProfileData;
+use MyTraceLight\Profiling\ProfileFrame;
+use MyTraceLight\Profiling\ProfileSample;
 
 final class ExcimerLogConverterTest extends TestCase
 {

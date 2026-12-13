@@ -2,36 +2,36 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Profiling;
+namespace MyTraceLight\Profiling;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\ClientReport\Reason;
-use Sentry\Context\OsContext;
-use Sentry\Context\RuntimeContext;
-use Sentry\Event;
-use Sentry\EventId;
-use Sentry\Options;
-use Sentry\Transport\DataCategory;
-use Sentry\Util\SentryUid;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\Reason;
+use MyTraceLight\Context\OsContext;
+use MyTraceLight\Context\RuntimeContext;
+use MyTraceLight\Event;
+use MyTraceLight\EventId;
+use MyTraceLight\Options;
+use MyTraceLight\Transport\DataCategory;
+use MyTraceLight\Util\MyTraceLightUid;
 
 /**
- * Type definition of the Sentry profile format.
+ * Type definition of the MyTraceLight profile format.
  * All fields are none otpional.
  *
  * @see https://develop.sentry.dev/sdk/sample-format/
  *
  * @phpstan-import-type ExcimerLogStackEntry from ExcimerLogConverter
  *
- * @phpstan-type SentryProfileFrame array{
+ * @phpstan-type MyTraceLightProfileFrame array{
  *     abs_path: string,
  *     filename: string,
  *     function: string,
  *     module: string|null,
  *     lineno: int|null,
  * }
- * @phpstan-type SentryProfile array{
+ * @phpstan-type MyTraceLightProfile array{
  *    device: array{
  *        architecture: string,
  *    },
@@ -57,7 +57,7 @@ use Sentry\Util\SentryUid;
  *    },
  *    version: string,
  *    profile: array{
- *        frames: array<int, SentryProfileFrame>,
+ *        frames: array<int, MyTraceLightProfileFrame>,
  *        samples: array<int, array{
  *            elapsed_since_start_ns: int,
  *            stack_id: int,
@@ -144,7 +144,7 @@ final class Profile
     }
 
     /**
-     * @return SentryProfile|null
+     * @return MyTraceLightProfile|null
      *
      * @internal
      */
@@ -231,7 +231,7 @@ final class Profile
             'device' => [
                 'architecture' => $osContext->getMachineType(),
             ],
-            'event_id' => $this->eventId ? (string) $this->eventId : SentryUid::generate(),
+            'event_id' => $this->eventId ? (string) $this->eventId : MyTraceLightUid::generate(),
             'os' => [
                 'name' => $osContext->getName(),
                 'version' => $osContext->getVersion(),

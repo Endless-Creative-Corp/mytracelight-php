@@ -5,9 +5,9 @@ Test that only the error handler is registered when configured to do so
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ErrorHandler;
+use MyTraceLight\ErrorHandler;
 
 $vendor = __DIR__;
 

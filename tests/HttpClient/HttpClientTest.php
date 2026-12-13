@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\HttpClient;
+namespace MyTraceLight\Tests\HttpClient;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\HttpClient\HttpClient;
-use Sentry\HttpClient\Request;
-use Sentry\Options;
-use Sentry\Util\Http;
+use MyTraceLight\HttpClient\HttpClient;
+use MyTraceLight\HttpClient\Request;
+use MyTraceLight\Options;
+use MyTraceLight\Util\Http;
 
 class HttpClientTest extends TestCase
 {
@@ -25,7 +25,7 @@ class HttpClientTest extends TestCase
         $request = new Request();
         $request->setStringBody('test');
 
-        $client = new HttpClient($sdkIdentifier = 'sentry.php', $sdkVersion = 'testing');
+        $client = new HttpClient($sdkIdentifier = 'mytracelight.php', $sdkVersion = 'testing');
         $response = $client->sendRequest($request, $options);
 
         $serverOutput = $this->stopTestServer();
@@ -34,7 +34,7 @@ class HttpClientTest extends TestCase
         $this->assertEquals(200, $response->getStatusCode());
 
         // This assertion is here to test that the response headers are correctly parsed
-        $this->assertEquals(200, (int) $response->getHeaderLine('x-sentry-test-server-status-code'));
+        $this->assertEquals(200, (int) $response->getHeaderLine('x-mytracelight-test-server-status-code'));
 
         $this->assertTrue($serverOutput['compressed']);
         $this->assertEquals($response->getStatusCode(), $serverOutput['status']);
@@ -61,7 +61,7 @@ class HttpClientTest extends TestCase
         $request = new Request();
         $request->setStringBody('test');
 
-        $client = new HttpClient('sentry.php', 'testing');
+        $client = new HttpClient('mytracelight.php', 'testing');
         $response = $client->sendRequest($request, $options);
 
         $serverOutput = $this->stopTestServer();
@@ -87,7 +87,7 @@ class HttpClientTest extends TestCase
         $request = new Request();
         $request->setStringBody('test');
 
-        $client = new HttpClient('sentry.php', 'testing');
+        $client = new HttpClient('mytracelight.php', 'testing');
         $response = $client->sendRequest($request, $options);
 
         $serverOutput = $this->stopTestServer();
@@ -111,7 +111,7 @@ class HttpClientTest extends TestCase
         $request = new Request();
         $request->setStringBody('test');
 
-        $client = new HttpClient('sentry.php', 'testing');
+        $client = new HttpClient('mytracelight.php', 'testing');
 
         $firstResponse = $client->sendRequest($request, $options);
         $firstShareHandle = $this->getShareHandleFromClient($client);
@@ -139,7 +139,7 @@ class HttpClientTest extends TestCase
         $request = new Request();
         $request->setStringBody('test');
 
-        $client = new HttpClient('sentry.php', 'testing');
+        $client = new HttpClient('mytracelight.php', 'testing');
         $response = $client->sendRequest($request, $options);
 
         $this->stopTestServer();
@@ -157,7 +157,7 @@ class HttpClientTest extends TestCase
 
         $options = new Options(['dsn' => null]);
 
-        $client = new HttpClient('sentry.php', 'testing');
+        $client = new HttpClient('mytracelight.php', 'testing');
         $client->sendRequest(new Request(), $options);
     }
 
@@ -168,7 +168,7 @@ class HttpClientTest extends TestCase
 
         $options = new Options(['dsn' => 'https://publicKey@example.com/1']);
 
-        $client = new HttpClient('sentry.php', 'testing');
+        $client = new HttpClient('mytracelight.php', 'testing');
         $client->sendRequest(new Request(), $options);
     }
 

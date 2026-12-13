@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Tracing\SamplingContext;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\Tracing\SamplingContext;
+use MyTraceLight\Tracing\TransactionContext;
 
 final class SamplingContextTest extends TestCase
 {

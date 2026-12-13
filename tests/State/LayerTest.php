@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\State;
+namespace MyTraceLight\Tests\State;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\State\Layer;
-use Sentry\State\Scope;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\State\Layer;
+use MyTraceLight\State\Scope;
 
 final class LayerTest extends TestCase
 {

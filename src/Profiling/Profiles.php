@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Profiling;
+namespace MyTraceLight\Profiling;
 
-use Sentry\SentrySdk;
+use MyTraceLight\MyTraceLightSdk;
 
 class Profiles
 {
@@ -48,7 +48,7 @@ class Profiles
 
     /**
      * Stops the continuous profiler if the "profile_lifecycle" option is set to "manual"
-     * and sends the collected profile to Sentry.
+     * and sends the collected profile to MyTraceLight.
      */
     public function stop(): void
     {
@@ -60,7 +60,7 @@ class Profiles
     }
 
     /**
-     * Sends the samples collected so far to Sentry, the profiler keeps running.
+     * Sends the samples collected so far to MyTraceLight, the profiler keeps running.
      */
     public function flush(): void
     {
@@ -111,7 +111,7 @@ class Profiles
      */
     private function isManualLifecycle(): bool
     {
-        $client = SentrySdk::getCurrentHub()->getClient();
+        $client = MyTraceLightSdk::getCurrentHub()->getClient();
 
         return $client === null || $client->getOptions()->getProfileLifecycle() === 'manual';
     }

@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\CheckIn;
-use Sentry\CheckInStatus;
-use Sentry\MonitorConfig;
-use Sentry\MonitorSchedule;
-use Sentry\Util\SentryUid;
+use MyTraceLight\CheckIn;
+use MyTraceLight\CheckInStatus;
+use MyTraceLight\MonitorConfig;
+use MyTraceLight\MonitorSchedule;
+use MyTraceLight\Util\MyTraceLightUid;
 
 final class CheckInTest extends TestCase
 {
     public function testConstructor(): void
     {
-        $checkInId = SentryUid::generate();
+        $checkInId = MyTraceLightUid::generate();
         $checkIn = new CheckIn(
             'my-monitor',
             CheckInStatus::ok(),
@@ -50,7 +50,7 @@ final class CheckInTest extends TestCase
     public static function gettersAndSettersDataProvider(): array
     {
         return [
-            ['getId', 'setId', SentryUid::generate()],
+            ['getId', 'setId', MyTraceLightUid::generate()],
             ['getMonitorSlug', 'setMonitorSlug', 'my-monitor'],
             ['getStatus', 'setStatus', CheckInStatus::ok()],
             ['getRelease', 'setRelease', '1.0.0'],

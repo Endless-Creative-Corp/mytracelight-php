@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\MonitorConfig;
-use Sentry\MonitorSchedule;
+use MyTraceLight\MonitorConfig;
+use MyTraceLight\MonitorSchedule;
 
 final class MonitorConfigTest extends TestCase
 {

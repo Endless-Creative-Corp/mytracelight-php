@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Event;
-use Sentry\Severity;
+use MyTraceLight\Event;
+use MyTraceLight\Severity;
 
 /**
  * @group time-sensitive
@@ -89,7 +89,7 @@ final class EventTest extends TestCase
     public static function gettersAndSettersDataProvider(): array
     {
         return [
-            ['sdkIdentifier', 'sentry.sdk.test-identifier'],
+            ['sdkIdentifier', 'mytracelight.sdk.test-identifier'],
             ['sdkVersion', '1.2.3'],
             ['level', Severity::info()],
             ['logger', 'ruby'],

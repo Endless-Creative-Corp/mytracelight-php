@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 /**
  * This class represents an enum of severity levels an event can be associated
@@ -80,7 +80,7 @@ final class Severity implements \Stringable
     }
 
     /**
-     * Translate a PHP Error constant into a Sentry log level group.
+     * Translate a PHP Error constant into a MyTraceLight log level group.
      *
      * @param int $severity PHP E_* error constant
      */

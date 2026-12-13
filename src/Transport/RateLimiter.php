@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Transport;
+namespace MyTraceLight\Transport;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\EventType;
-use Sentry\HttpClient\Response;
+use MyTraceLight\EventType;
+use MyTraceLight\HttpClient\Response;
 
 final class RateLimiter
 {

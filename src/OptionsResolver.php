@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 use Psr\Log\LoggerInterface;
-use Sentry\Util\Arr;
+use MyTraceLight\Util\Arr;
 
 /**
  * A container that declares defaults and allows validation and normalization in a central place.

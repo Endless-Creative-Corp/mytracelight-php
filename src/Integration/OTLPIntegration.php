@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\Client;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
-use Sentry\Util\Http;
+use MyTraceLight\Client;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Util\Http;
 
 final class OTLPIntegration implements OptionAwareIntegrationInterface
 {
@@ -51,13 +51,13 @@ final class OTLPIntegration implements OptionAwareIntegrationInterface
         }
 
         if ($options->isTracingEnabled()) {
-            $this->logDebug('Skipping OTLPIntegration because Sentry tracing is enabled. Disable "traces_sample_rate", "traces_sampler", and "enable_tracing" before using OTLPIntegration.');
+            $this->logDebug('Skipping OTLPIntegration because MyTraceLight tracing is enabled. Disable "traces_sample_rate", "traces_sampler", and "enable_tracing" before using OTLPIntegration.');
 
             return;
         }
 
         Scope::registerExternalPropagationContext(static function (): ?array {
-            $currentHub = SentrySdk::getCurrentHub();
+            $currentHub = MyTraceLightSdk::getCurrentHub();
             $integration = $currentHub->getIntegration(self::class);
 
             if (!$integration instanceof self) {
@@ -106,7 +106,7 @@ final class OTLPIntegration implements OptionAwareIntegrationInterface
 
         if ($endpoint === null && $dsn !== null) {
             $endpoint = $dsn->getOtlpTracesEndpointUrl();
-            $headers['X-Sentry-Auth'] = Http::getSentryAuthHeader($dsn, Client::SDK_IDENTIFIER, Client::SDK_VERSION);
+            $headers['X-Sentry-Auth'] = Http::getMyTraceLightAuthHeader($dsn, Client::SDK_IDENTIFIER, Client::SDK_VERSION);
         }
 
         if ($endpoint === null) {
@@ -194,7 +194,7 @@ final class OTLPIntegration implements OptionAwareIntegrationInterface
             return $this->options->getLoggerOrNullLogger();
         }
 
-        $currentHub = SentrySdk::getCurrentHub();
+        $currentHub = MyTraceLightSdk::getCurrentHub();
         $client = $currentHub->getClient();
 
         if ($client !== null) {

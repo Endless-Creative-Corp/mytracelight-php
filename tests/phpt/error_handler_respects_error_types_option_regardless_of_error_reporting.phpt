@@ -5,17 +5,17 @@ Test that the error handler reports errors set by the `error_types` option and n
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use GuzzleHttp\Promise\FulfilledPromise;
 use GuzzleHttp\Promise\PromiseInterface;
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
 $vendor = __DIR__;
 
@@ -42,7 +42,7 @@ $transport = new class implements TransportInterface {
 error_reporting(E_ALL & ~E_USER_NOTICE & ~E_USER_WARNING & ~E_USER_ERROR & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 
 $options = [
-    'dsn' => 'http://public@example.com/sentry/1',
+    'dsn' => 'http://public@example.com/mytracelight/1',
     'error_types' => E_ALL & ~E_USER_WARNING,
 ];
 
@@ -50,13 +50,13 @@ $client = ClientBuilder::create($options)
     ->setTransport($transport)
     ->getClient();
 
-SentrySdk::getCurrentHub()->bindClient($client);
+MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
 echo 'Triggering E_USER_NOTICE error' . PHP_EOL;
 
 trigger_error('Error thrown', E_USER_NOTICE);
 
-echo 'Triggering E_USER_WARNING error (it should not be reported to Sentry due to error_types option)' . PHP_EOL;
+echo 'Triggering E_USER_WARNING error (it should not be reported to MyTraceLight due to error_types option)' . PHP_EOL;
 
 trigger_error('Error thrown', E_USER_WARNING);
 
@@ -73,6 +73,6 @@ if (PHP_VERSION_ID >= 80400) {
 --EXPECT--
 Triggering E_USER_NOTICE error
 Transport called
-Triggering E_USER_WARNING error (it should not be reported to Sentry due to error_types option)
+Triggering E_USER_WARNING error (it should not be reported to MyTraceLight due to error_types option)
 Triggering E_USER_ERROR error (unsilenceable on PHP8)
 Transport called

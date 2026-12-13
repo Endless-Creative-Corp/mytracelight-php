@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer\Traits;
+namespace MyTraceLight\Serializer\Traits;
 
-use Sentry\Breadcrumb;
+use MyTraceLight\Breadcrumb;
 
 /**
  * @internal

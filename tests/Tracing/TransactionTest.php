@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Client;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventId;
-use Sentry\EventType;
-use Sentry\Options;
-use Sentry\Profiling\Profile;
-use Sentry\Profiling\ProfilerInterface;
-use Sentry\Profiling\Profiles;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\State\HubInterface;
-use Sentry\Tests\ClientReport\ClientReportAssertions;
-use Sentry\Tests\StubLogger;
-use Sentry\Tests\StubTransport;
-use Sentry\Tests\TestUtil\ClockMock;
-use Sentry\Tracing\SpanContext;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\Client;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventId;
+use MyTraceLight\EventType;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\Profile;
+use MyTraceLight\Profiling\ProfilerInterface;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Tests\ClientReport\ClientReportAssertions;
+use MyTraceLight\Tests\StubLogger;
+use MyTraceLight\Tests\StubTransport;
+use MyTraceLight\Tests\TestUtil\ClockMock;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 
 /**
  * @group time-sensitive
@@ -93,7 +93,7 @@ final class TransactionTest extends TestCase
     {
         StubTransport::$events = [];
 
-        $hub = SentrySdk::init();
+        $hub = MyTraceLightSdk::init();
         $hub->bindClient(new Client(new Options([
             'profile_session_sample_rate' => 1.0,
         ]), StubTransport::getInstance()));
@@ -147,7 +147,7 @@ final class TransactionTest extends TestCase
 
     public function testFinishRecordsClientReportIfNotSampled(): void
     {
-        $hub = SentrySdk::init();
+        $hub = MyTraceLightSdk::init();
         $hub->bindClient(new Client(new Options([
             'traces_sample_rate' => 0,
             'send_client_reports' => true,
@@ -163,7 +163,7 @@ final class TransactionTest extends TestCase
 
     public function testFinishDoesNotRecordClientReportIfTracingIsDisabled(): void
     {
-        $hub = SentrySdk::init();
+        $hub = MyTraceLightSdk::init();
         $hub->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
@@ -236,7 +236,7 @@ final class TransactionTest extends TestCase
     public function testCancellationWhileStoppingTheProfilerEndsTheTransaction(): void
     {
         $cancellation = new \RuntimeException('Request canceled');
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
             return $exception === $cancellation;
         });
         $profiler = $this->createMock(ProfilerInterface::class);

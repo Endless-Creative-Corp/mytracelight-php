@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Logs;
+namespace MyTraceLight\Tests\Logs;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Logs\Log;
-use Sentry\Logs\LogLevel;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\Logs\LogLevel;
 
 final class LogTest extends TestCase
 {

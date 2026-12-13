@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Spotlight;
+namespace MyTraceLight\Spotlight;
 
-use Sentry\HttpClient\Request;
-use Sentry\HttpClient\Response;
+use MyTraceLight\HttpClient\Request;
+use MyTraceLight\HttpClient\Response;
 
 /**
  * @internal

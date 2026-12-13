@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer\EnvelopItems;
+namespace MyTraceLight\Serializer\EnvelopItems;
 
-use Sentry\Attributes\Attribute;
-use Sentry\Attributes\AttributeBag;
-use Sentry\Event;
-use Sentry\EventType;
-use Sentry\Serializer\Traits\BreadcrumbSeralizerTrait;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanStatus;
-use Sentry\Tracing\TransactionMetadata;
-use Sentry\Util\JSON;
+use MyTraceLight\Attributes\Attribute;
+use MyTraceLight\Attributes\AttributeBag;
+use MyTraceLight\Event;
+use MyTraceLight\EventType;
+use MyTraceLight\Serializer\Traits\BreadcrumbSeralizerTrait;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanStatus;
+use MyTraceLight\Tracing\TransactionMetadata;
+use MyTraceLight\Util\JSON;
 
 /**
  * @internal

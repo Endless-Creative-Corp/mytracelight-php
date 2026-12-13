@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Util;
+namespace MyTraceLight\Util;
 
-use Sentry\Frame;
-use Sentry\FrameBuilder;
-use Sentry\Options;
-use Sentry\Serializer\RepresentationSerializerInterface;
+use MyTraceLight\Frame;
+use MyTraceLight\FrameBuilder;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\RepresentationSerializerInterface;
 
 /**
  * Resolves code location metadata from backtraces.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer;
+namespace MyTraceLight\Serializer;
 
 /**
  * This interface can be used to customize how an object is serialized in the
@@ -11,9 +11,9 @@ namespace Sentry\Serializer;
 interface SerializableInterface
 {
     /**
-     * Returns an array representation of the object for Sentry.
+     * Returns an array representation of the object for MyTraceLight.
      *
      * @return mixed[]|null
      */
-    public function toSentry(): ?array;
+    public function toMyTraceLight(): ?array;
 }

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
-use Sentry\Tracing\Traits\TraceHeaderParserTrait;
+use MyTraceLight\Tracing\Traits\TraceHeaderParserTrait;
 
 final class TransactionContext extends SpanContext
 {
@@ -127,29 +127,29 @@ final class TransactionContext extends SpanContext
     /**
      * Returns a context populated with the data of the given environment variables.
      *
-     * @param string $sentryTrace The sentry-trace value from the environment
+     * @param string $mytracelightTrace The sentry-trace value from the environment
      * @param string $baggage     The baggage header value from the environment
      */
-    public static function fromEnvironment(string $sentryTrace, string $baggage): self
+    public static function fromEnvironment(string $mytracelightTrace, string $baggage): self
     {
-        return self::parseTraceAndBaggage($sentryTrace, $baggage);
+        return self::parseTraceAndBaggage($mytracelightTrace, $baggage);
     }
 
     /**
      * Returns a context populated with the data of the given headers.
      *
-     * @param string $sentryTraceHeader The sentry-trace header from an incoming request
+     * @param string $mytracelightTraceHeader The sentry-trace header from an incoming request
      * @param string $baggageHeader     The baggage header from an incoming request
      */
-    public static function fromHeaders(string $sentryTraceHeader, string $baggageHeader): self
+    public static function fromHeaders(string $mytracelightTraceHeader, string $baggageHeader): self
     {
-        return self::parseTraceAndBaggage($sentryTraceHeader, $baggageHeader);
+        return self::parseTraceAndBaggage($mytracelightTraceHeader, $baggageHeader);
     }
 
-    private static function parseTraceAndBaggage(string $sentryTrace, string $baggage): self
+    private static function parseTraceAndBaggage(string $mytracelightTrace, string $baggage): self
     {
         $context = new self();
-        $parsedData = self::parseTraceAndBaggageHeaders($sentryTrace, $baggage);
+        $parsedData = self::parseTraceAndBaggageHeaders($mytracelightTrace, $baggage);
 
         if ($parsedData['traceId'] !== null) {
             $context->traceId = $parsedData['traceId'];

@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\DataCollection\DataCollectionOptions;
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\Integration\ErrorListenerIntegration;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\Logs\Log;
-use Sentry\Metrics\Types\Metric;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\DataCollection\DataCollectionOptions;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\Integration\ErrorListenerIntegration;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\Metrics\Types\Metric;
+use MyTraceLight\Transport\TransportInterface;
 
 /**
- * Configuration container for the Sentry client.
+ * Configuration container for the MyTraceLight client.
  *
  * @author Stefano Arlandini <sarlandini@alice.it>
  */
@@ -607,7 +607,7 @@ final class Options
     }
 
     /**
-     * Gets the release tag to be passed with every event sent to Sentry.
+     * Gets the release tag to be passed with every event sent to MyTraceLight.
      */
     public function getRelease(): ?string
     {
@@ -615,7 +615,7 @@ final class Options
     }
 
     /**
-     * Sets the release tag to be passed with every event sent to Sentry.
+     * Sets the release tag to be passed with every event sent to MyTraceLight.
      *
      * @param string|null $release The release
      */
@@ -625,7 +625,7 @@ final class Options
     }
 
     /**
-     * Gets the DSN of the Sentry server the authenticated user is bound to.
+     * Gets the DSN of the MyTraceLight server the authenticated user is bound to.
      */
     public function getDsn(): ?Dsn
     {
@@ -667,7 +667,7 @@ final class Options
     }
 
     /**
-     * Gets a list of exceptions to be ignored and not sent to Sentry.
+     * Gets a list of exceptions to be ignored and not sent to MyTraceLight.
      *
      * @return string[]
      *
@@ -679,7 +679,7 @@ final class Options
     }
 
     /**
-     * Sets a list of exceptions to be ignored and not sent to Sentry.
+     * Sets a list of exceptions to be ignored and not sent to MyTraceLight.
      *
      * @param string[] $ignoreErrors The list of exceptions to be ignored
      */
@@ -689,7 +689,7 @@ final class Options
     }
 
     /**
-     * Gets a list of transaction names to be ignored and not sent to Sentry.
+     * Gets a list of transaction names to be ignored and not sent to MyTraceLight.
      *
      * @return string[]
      */
@@ -699,7 +699,7 @@ final class Options
     }
 
     /**
-     * Sets a list of transaction names to be ignored and not sent to Sentry.
+     * Sets a list of transaction names to be ignored and not sent to MyTraceLight.
      *
      * @param string[] $ignoreTransaction The list of transaction names to be ignored
      */
@@ -710,7 +710,7 @@ final class Options
 
     /**
      * Gets the HTTP status codes of incoming requests whose transactions are
-     * not sent to Sentry. Each entry is either a single status code or an
+     * not sent to MyTraceLight. Each entry is either a single status code or an
      * inclusive `[min, max]` range.
      *
      * @return array<int|array{int, int}>
@@ -725,7 +725,7 @@ final class Options
 
     /**
      * Sets the HTTP status codes of incoming requests whose transactions are
-     * not sent to Sentry. A transaction is discarded when the value of its
+     * not sent to MyTraceLight. A transaction is discarded when the value of its
      * `http.response.status_code` data matches one of the entries.
      *
      * @param array<int|array{int, int}> $statusCodes A list of status codes or inclusive `[min, max]` ranges, e.g. `[404, [500, 599]]`
@@ -1336,7 +1336,7 @@ final class Options
      *                                    - medium: medium-sized requests and small
      *                                      requests will be captured. (typically 10KB)
      *                                    - always: the SDK will always capture the
-     *                                      request body for as long as sentry can
+     *                                      request body for as long as mytracelight can
      *                                      make sense of it
      */
     public function setMaxRequestBodySize(string $maxRequestBodySize): self
@@ -1439,7 +1439,7 @@ final class Options
         $resolver->setAllowedTypes('error_types', ['null', 'int']);
         $resolver->setAllowedTypes('max_breadcrumbs', 'int');
         $resolver->setAllowedTypes('before_breadcrumb', ['callable']);
-        $resolver->setAllowedTypes('integrations', ['Sentry\\Integration\\IntegrationInterface[]', 'callable']);
+        $resolver->setAllowedTypes('integrations', ['MyTraceLight\\Integration\\IntegrationInterface[]', 'callable']);
         $resolver->setAllowedTypes('send_default_pii', 'bool');
         $resolver->setAllowedTypes('send_client_reports', 'bool');
         $resolver->setAllowedTypes('default_integrations', 'bool');
@@ -1512,15 +1512,15 @@ final class Options
              */
             'attach_metric_code_locations' => false,
             'context_lines' => 5,
-            'environment' => $_SERVER['SENTRY_ENVIRONMENT'] ?? null,
+            'environment' => $_SERVER['MYTRACELIGHT_ENVIRONMENT'] ?? null,
             'logger' => null,
-            'spotlight' => $_SERVER['SENTRY_SPOTLIGHT'] ?? null,
+            'spotlight' => $_SERVER['MYTRACELIGHT_SPOTLIGHT'] ?? null,
             /**
              * @deprecated since version 4.11. To be removed in 5.0. You may use `spotlight` instead.
              */
             'spotlight_url' => 'http://localhost:8969',
-            'release' => $_SERVER['SENTRY_RELEASE'] ?? $_SERVER['AWS_LAMBDA_FUNCTION_VERSION'] ?? null,
-            'dsn' => $_SERVER['SENTRY_DSN'] ?? null,
+            'release' => $_SERVER['MYTRACELIGHT_RELEASE'] ?? $_SERVER['AWS_LAMBDA_FUNCTION_VERSION'] ?? null,
+            'dsn' => $_SERVER['MYTRACELIGHT_DSN'] ?? null,
             'org_id' => null,
             'server_name' => gethostname(),
             'ignore_exceptions' => [],

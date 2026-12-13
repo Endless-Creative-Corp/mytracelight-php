@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Agent\Transport;
+namespace MyTraceLight\Agent\Transport;
 
-use Sentry\Client;
-use Sentry\HttpClient\HttpClient;
-use Sentry\HttpClient\HttpClientInterface;
+use MyTraceLight\Client;
+use MyTraceLight\HttpClient\HttpClient;
+use MyTraceLight\HttpClient\HttpClientInterface;
 
 final class AgentClientBuilder
 {

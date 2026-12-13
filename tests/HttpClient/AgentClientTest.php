@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\HttpClient;
+namespace MyTraceLight\Tests\HttpClient;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Agent\Transport\AgentClient;
-use Sentry\Event;
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\HttpClient\Request;
-use Sentry\HttpClient\Response;
-use Sentry\Options;
-use Sentry\Serializer\PayloadSerializer;
-use Sentry\Tests\StubLogger;
+use MyTraceLight\Agent\Transport\AgentClient;
+use MyTraceLight\Event;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\HttpClient\Request;
+use MyTraceLight\HttpClient\Response;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\PayloadSerializer;
+use MyTraceLight\Tests\StubLogger;
 
 final class AgentClientTest extends TestCase
 {
@@ -81,8 +81,8 @@ final class AgentClientTest extends TestCase
 
         $this->assertSame(502, $response->getStatusCode());
         $this->assertTrue($response->hasError());
-        $this->assertSame('Failed to send envelope to the local Sentry agent and no fallback client is available.', $response->getError());
-        $this->assertTrue($this->hasLogMessage('Failed to hand off envelope to local Sentry agent.'));
+        $this->assertSame('Failed to send envelope to the local MyTraceLight agent and no fallback client is available.', $response->getError());
+        $this->assertTrue($this->hasLogMessage('Failed to hand off envelope to local MyTraceLight agent.'));
     }
 
     public function testClientLazilyInitializesFallbackFactoryOnlyWhenNeeded(): void
@@ -148,8 +148,8 @@ final class AgentClientTest extends TestCase
         $response = $client->sendRequest($request, $options);
 
         $this->assertSame($fallbackResponse, $response);
-        $this->assertTrue($this->hasLogMessage('Failed to hand off envelope to local Sentry agent.'));
-        $this->assertTrue($this->hasLogMessage('Using fallback HTTP client because local Sentry agent handoff failed.'));
+        $this->assertTrue($this->hasLogMessage('Failed to hand off envelope to local MyTraceLight agent.'));
+        $this->assertTrue($this->hasLogMessage('Using fallback HTTP client because local MyTraceLight agent handoff failed.'));
     }
 
     public function testClientReusesFallbackClientWhenLocalAgentRemainsUnavailable(): void

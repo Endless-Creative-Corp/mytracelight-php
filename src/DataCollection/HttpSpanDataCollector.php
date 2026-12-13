@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use Sentry\Exception\JsonException;
-use Sentry\Util\JSON;
+use MyTraceLight\Exception\JsonException;
+use MyTraceLight\Util\JSON;
 
 /**
  * Collects request and response data (cookies, headers, body) and returns them as array

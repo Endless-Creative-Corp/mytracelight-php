@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\HttpClient;
+namespace MyTraceLight\Tests\HttpClient;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Agent\Transport\AgentClientBuilder;
-use Sentry\Event;
-use Sentry\HttpClient\HttpClient;
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\HttpClient\Request;
-use Sentry\HttpClient\Response;
-use Sentry\Options;
-use Sentry\Serializer\PayloadSerializer;
-use Sentry\Tests\StubLogger;
+use MyTraceLight\Agent\Transport\AgentClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\HttpClient\HttpClient;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\HttpClient\Request;
+use MyTraceLight\HttpClient\Response;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\PayloadSerializer;
+use MyTraceLight\Tests\StubLogger;
 
 final class AgentClientBuilderTest extends TestCase
 {
@@ -82,9 +82,9 @@ final class AgentClientBuilderTest extends TestCase
 
         $this->assertSame(502, $response->getStatusCode());
         $this->assertTrue($response->hasError());
-        $this->assertSame('Failed to send envelope to the local Sentry agent and no fallback client is available.', $response->getError());
-        $this->assertTrue($this->hasLogMessage('Failed to hand off envelope to local Sentry agent.'));
-        $this->assertFalse($this->hasLogMessage('Using fallback HTTP client because local Sentry agent handoff failed.'));
+        $this->assertSame('Failed to send envelope to the local MyTraceLight agent and no fallback client is available.', $response->getError());
+        $this->assertTrue($this->hasLogMessage('Failed to hand off envelope to local MyTraceLight agent.'));
+        $this->assertFalse($this->hasLogMessage('Using fallback HTTP client because local MyTraceLight agent handoff failed.'));
     }
 
     public function testBuilderUsesCustomFallbackClientWhenConfigured(): void
@@ -119,7 +119,7 @@ final class AgentClientBuilderTest extends TestCase
         $client = AgentClientBuilder::create()
             ->setHost(self::UNAVAILABLE_AGENT_HOST)
             ->setPort(self::UNAVAILABLE_AGENT_PORT)
-            ->setSdkIdentifier('sentry.test')
+            ->setSdkIdentifier('mytracelight.test')
             ->setSdkVersion('1.2.3-test')
             ->getClient();
 
@@ -142,7 +142,7 @@ final class AgentClientBuilderTest extends TestCase
             $sdkVersionProperty->setAccessible(true);
         }
 
-        $this->assertSame('sentry.test', $sdkIdentifierProperty->getValue($fallbackClient));
+        $this->assertSame('mytracelight.test', $sdkIdentifierProperty->getValue($fallbackClient));
         $this->assertSame('1.2.3-test', $sdkVersionProperty->getValue($fallbackClient));
     }
 

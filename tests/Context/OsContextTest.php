@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Context;
+namespace MyTraceLight\Tests\Context;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Context\OsContext;
+use MyTraceLight\Context\OsContext;
 
 final class OsContextTest extends TestCase
 {

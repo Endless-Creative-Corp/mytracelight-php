@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Serializer;
+namespace MyTraceLight\Tests\Serializer;
 
 enum SerializerTestBackedEnum: string
 {

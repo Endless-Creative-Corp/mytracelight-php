@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Util;
+namespace MyTraceLight\Tests\Util;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Dsn;
-use Sentry\Util\Http;
+use MyTraceLight\Dsn;
+use MyTraceLight\Util\Http;
 
 final class HttpTest extends TestCase
 {
-    public function testGetSentryAuthHeader(): void
+    public function testGetMyTraceLightAuthHeader(): void
     {
         $dsn = Dsn::createFromString('http://public@example.com/1');
 
         $this->assertSame(
-            'Sentry sentry_version=7, sentry_client=sentry.sdk.identifier/1.2.3, sentry_key=public',
-            Http::getSentryAuthHeader($dsn, 'sentry.sdk.identifier', '1.2.3')
+            'Sentry sentry_version=7, sentry_client=mytracelight.sdk.identifier/1.2.3, sentry_key=public',
+            Http::getMyTraceLightAuthHeader($dsn, 'mytracelight.sdk.identifier', '1.2.3')
         );
     }
 
@@ -32,13 +32,13 @@ final class HttpTest extends TestCase
     {
         yield [
             Dsn::createFromString('http://public@example.com/1'),
-            'sentry.sdk.identifier',
+            'mytracelight.sdk.identifier',
             '1.2.3',
             [
                 'Content-Type: application/x-sentry-envelope',
-                'X-Sentry-Auth: ' . Http::getSentryAuthHeader(
+                'X-Sentry-Auth: ' . Http::getMyTraceLightAuthHeader(
                     Dsn::createFromString('http://public@example.com/1'),
-                    'sentry.sdk.identifier',
+                    'mytracelight.sdk.identifier',
                     '1.2.3'
                 ),
             ],

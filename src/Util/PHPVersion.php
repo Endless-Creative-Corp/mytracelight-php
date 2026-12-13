@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Util;
+namespace MyTraceLight\Util;
 
 /**
  * This class is an helper utility to parse the version of PHP and convert it

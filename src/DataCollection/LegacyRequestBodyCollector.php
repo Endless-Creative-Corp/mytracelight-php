@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\UploadedFileInterface;
-use Sentry\Exception\JsonException;
-use Sentry\Util\JSON;
+use MyTraceLight\Exception\JsonException;
+use MyTraceLight\Util\JSON;
 
 /**
  * @internal

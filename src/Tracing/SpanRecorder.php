@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\ClientReport\Reason;
-use Sentry\Transport\DataCategory;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\Reason;
+use MyTraceLight\Transport\DataCategory;
 
 final class SpanRecorder
 {

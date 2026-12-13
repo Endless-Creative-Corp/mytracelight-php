@@ -12,18 +12,18 @@ memory_limit=67108864
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\Breadcrumb;
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Serializer\PayloadSerializer;
-use Sentry\Serializer\PayloadSerializerInterface;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Serializer\PayloadSerializer;
+use MyTraceLight\Serializer\PayloadSerializerInterface;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 
@@ -36,7 +36,7 @@ while (!file_exists($vendor . '/vendor')) {
 require $vendor . '/vendor/autoload.php';
 
 $options = new Options([
-    'dsn' => 'http://public@example.com/sentry/1',
+    'dsn' => 'http://public@example.com/mytracelight/1',
 ]);
 
 $transport = new class(new PayloadSerializer($options)) implements TransportInterface {
@@ -75,11 +75,11 @@ $options->setTransport($transport);
 
 $client = (new ClientBuilder($options))->getClient();
 
-SentrySdk::init()->bindClient($client);
+MyTraceLightSdk::init()->bindClient($client);
 
 // Add 100 breadcrumbs with ~100KB metadata each to simulate the real-world scenario
-$hub = SentrySdk::getCurrentHub();
-$hub->configureScope(function (\Sentry\State\Scope $scope): void {
+$hub = MyTraceLightSdk::getCurrentHub();
+$hub->configureScope(function (\MyTraceLight\State\Scope $scope): void {
     for ($i = 0; $i < 100; ++$i) {
         $scope->addBreadcrumb(new Breadcrumb(
             Breadcrumb::LEVEL_INFO,
@@ -94,7 +94,7 @@ $hub->configureScope(function (\Sentry\State\Scope $scope): void {
 // Trigger OOM - the remaining memory after breadcrumbs is limited
 $array = [];
 for ($i = 0; $i < 100000000; ++$i) {
-    $array[] = 'sentry';
+    $array[] = 'mytracelight';
 }
 --EXPECTF--
 Fatal error: Allowed memory size of %d bytes exhausted (tried to allocate %d bytes) in %s on line %d

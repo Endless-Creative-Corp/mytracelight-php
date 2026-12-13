@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
-use Sentry\Context\OsContext;
-use Sentry\Context\RuntimeContext;
-use Sentry\Event;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
-use Sentry\Util\PHPVersion;
+use MyTraceLight\Context\OsContext;
+use MyTraceLight\Context\RuntimeContext;
+use MyTraceLight\Event;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Util\PHPVersion;
 
 /**
  * This integration fills the event data with runtime and server OS information.
@@ -24,7 +24,7 @@ final class EnvironmentIntegration implements IntegrationInterface
     public function setupOnce(): void
     {
         Scope::addGlobalEventProcessor(static function (Event $event): Event {
-            $integration = SentrySdk::getCurrentHub()->getIntegration(self::class);
+            $integration = MyTraceLightSdk::getCurrentHub()->getIntegration(self::class);
 
             if ($integration !== null) {
                 $event->setRuntimeContext($integration->updateRuntimeContext($event->getRuntimeContext()));

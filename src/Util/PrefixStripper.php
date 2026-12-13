@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Util;
+namespace MyTraceLight\Util;
 
-use Sentry\Options;
+use MyTraceLight\Options;
 
 trait PrefixStripper
 {

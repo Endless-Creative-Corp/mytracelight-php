@@ -1,7 +1,7 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method Sentry\\Client\:\:getIntegration\(\) should return \(T of Sentry\\Integration\\IntegrationInterface\)\|null but returns \(T of Sentry\\Integration\\IntegrationInterface\)\|null\.$#'
+			message: '#^Method MyTraceLight\\Client\:\:getIntegration\(\) should return \(T of MyTraceLight\\Integration\\IntegrationInterface\)\|null but returns \(T of MyTraceLight\\Integration\\IntegrationInterface\)\|null\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Client.php
@@ -19,7 +19,7 @@ parameters:
 			path: src/HttpClient/HttpClient.php
 
 		-
-			message: '#^Method Sentry\\Integration\\IntegrationRegistry\:\:getIntegrationsToSetup\(\) should return array\<Sentry\\Integration\\IntegrationInterface\> but returns array\<object\|string\>\.$#'
+			message: '#^Method MyTraceLight\\Integration\\IntegrationRegistry\:\:getIntegrationsToSetup\(\) should return array\<MyTraceLight\\Integration\\IntegrationInterface\> but returns array\<object\|string\>\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Integration/IntegrationRegistry.php
@@ -55,34 +55,34 @@ parameters:
 			path: src/Monolog/BreadcrumbHandler.php
 
 		-
-			message: '#^Parameter \#1 \$level of method Sentry\\Monolog\\BreadcrumbHandler\:\:getBreadcrumbLevel\(\) expects int\|Monolog\\Level, array\<mixed\>\|DateTimeImmutable\|int\|string\|null given\.$#'
+			message: '#^Parameter \#1 \$level of method MyTraceLight\\Monolog\\BreadcrumbHandler\:\:getBreadcrumbLevel\(\) expects int\|Monolog\\Level, array\<mixed\>\|DateTimeImmutable\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Monolog/BreadcrumbHandler.php
 
 		-
-			message: '#^Parameter \#1 \$level of method Sentry\\Monolog\\BreadcrumbHandler\:\:getBreadcrumbType\(\) expects int, array\<mixed\>\|DateTimeImmutable\|int\|string\|null given\.$#'
+			message: '#^Parameter \#1 \$level of method MyTraceLight\\Monolog\\BreadcrumbHandler\:\:getBreadcrumbType\(\) expects int, array\<mixed\>\|DateTimeImmutable\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Monolog/BreadcrumbHandler.php
 
 		-
-			message: '#^Parameter \#3 \$category of class Sentry\\Breadcrumb constructor expects string, array\<mixed\>\|DateTimeImmutable\|int\|string\|null given\.$#'
+			message: '#^Parameter \#3 \$category of class MyTraceLight\\Breadcrumb constructor expects string, array\<mixed\>\|DateTimeImmutable\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Monolog/BreadcrumbHandler.php
 
 		-
-			message: '#^Parameter \#4 \$message of class Sentry\\Breadcrumb constructor expects string\|null, array\<mixed\>\|DateTimeImmutable\|int\|string\|null given\.$#'
+			message: '#^Parameter \#4 \$message of class MyTraceLight\\Breadcrumb constructor expects string\|null, array\<mixed\>\|DateTimeImmutable\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Monolog/BreadcrumbHandler.php
 
 		-
-			message: '#^Method Sentry\\Monolog\\ExceptionToSentryIssueHandler\:\:getArrayFieldFromRecord\(\) should return array\<string, mixed\> but returns array\<mixed, mixed\>\.$#'
+			message: '#^Method MyTraceLight\\Monolog\\ExceptionToMyTraceLightIssueHandler\:\:getArrayFieldFromRecord\(\) should return array\<string, mixed\> but returns array\<mixed, mixed\>\.$#'
 			identifier: return.type
 			count: 1
-			path: src/Monolog/ExceptionToSentryIssueHandler.php
+			path: src/Monolog/ExceptionToMyTraceLightIssueHandler.php
 
 		-
 			message: '#^Cannot access offset ''exception'' on mixed\.$#'
@@ -91,25 +91,25 @@ parameters:
 			path: src/Monolog/Handler.php
 
 		-
-			message: '#^Parameter \#1 \$context of method Sentry\\Monolog\\Handler\:\:getMonologContextData\(\) expects array\<mixed\>, mixed given\.$#'
+			message: '#^Parameter \#1 \$context of method MyTraceLight\\Monolog\\Handler\:\:getMonologContextData\(\) expects array\<mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Monolog/Handler.php
 
 		-
-			message: '#^Parameter \#1 \$context of method Sentry\\Monolog\\Handler\:\:getMonologExtraData\(\) expects array\<mixed\>, mixed given\.$#'
+			message: '#^Parameter \#1 \$context of method MyTraceLight\\Monolog\\Handler\:\:getMonologExtraData\(\) expects array\<mixed\>, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Monolog/Handler.php
 
 		-
-			message: '#^Parameter \#1 \$level of static method Sentry\\Monolog\\Handler\:\:getSeverityFromLevel\(\) expects int, mixed given\.$#'
+			message: '#^Parameter \#1 \$level of static method MyTraceLight\\Monolog\\Handler\:\:getSeverityFromLevel\(\) expects int, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Monolog/Handler.php
 
 		-
-			message: '#^Parameter \#1 \$message of method Sentry\\Event\:\:setMessage\(\) expects string, mixed given\.$#'
+			message: '#^Parameter \#1 \$message of method MyTraceLight\\Event\:\:setMessage\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Monolog/Handler.php
@@ -121,28 +121,28 @@ parameters:
 			path: src/Monolog/Handler.php
 
 		-
-			message: '#^Method Sentry\\Monolog\\LogToSentryIssueHandler\:\:getArrayFieldFromRecord\(\) should return array\<string, mixed\> but returns array\<mixed, mixed\>\.$#'
+			message: '#^Method MyTraceLight\\Monolog\\LogToMyTraceLightIssueHandler\:\:getArrayFieldFromRecord\(\) should return array\<string, mixed\> but returns array\<mixed, mixed\>\.$#'
 			identifier: return.type
 			count: 1
-			path: src/Monolog/LogToSentryIssueHandler.php
+			path: src/Monolog/LogToMyTraceLightIssueHandler.php
 
 		-
-			message: '#^Parameter \#1 \$level of static method Sentry\\Monolog\\LogToSentryIssueHandler\:\:getSeverityFromLevel\(\) expects int, mixed given\.$#'
+			message: '#^Parameter \#1 \$level of static method MyTraceLight\\Monolog\\LogToMyTraceLightIssueHandler\:\:getSeverityFromLevel\(\) expects int, mixed given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/Monolog/LogToSentryIssueHandler.php
+			path: src/Monolog/LogToMyTraceLightIssueHandler.php
 
 		-
-			message: '#^Parameter \#1 \$message of method Sentry\\Event\:\:setMessage\(\) expects string, mixed given\.$#'
+			message: '#^Parameter \#1 \$message of method MyTraceLight\\Event\:\:setMessage\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/Monolog/LogToSentryIssueHandler.php
+			path: src/Monolog/LogToMyTraceLightIssueHandler.php
 
 		-
 			message: '#^Parameter \#2 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/Monolog/LogToSentryIssueHandler.php
+			path: src/Monolog/LogToMyTraceLightIssueHandler.php
 
 		-
 			message: '#^Cannot access offset ''exception'' on mixed\.$#'
@@ -151,7 +151,7 @@ parameters:
 			path: src/Monolog/LogsHandler.php
 
 		-
-			message: '#^Parameter \#1 \$level of static method Sentry\\Monolog\\LogsHandler\:\:getSentryLogLevelFromMonologLevel\(\) expects int, mixed given\.$#'
+			message: '#^Parameter \#1 \$level of static method MyTraceLight\\Monolog\\LogsHandler\:\:getMyTraceLightLogLevelFromMonologLevel\(\) expects int, mixed given\.$#'
 			identifier: argument.type
 			count: 2
 			path: src/Monolog/LogsHandler.php
@@ -163,7 +163,7 @@ parameters:
 			path: src/Monolog/LogsHandler.php
 
 		-
-			message: '#^Parameter \#2 \$message of method Sentry\\Logs\\LogsAggregator\:\:add\(\) expects string, mixed given\.$#'
+			message: '#^Parameter \#2 \$message of method MyTraceLight\\Logs\\LogsAggregator\:\:add\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Monolog/LogsHandler.php
@@ -175,289 +175,289 @@ parameters:
 			path: src/Monolog/LogsHandler.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getBeforeBreadcrumbCallback\(\) should return callable\(Sentry\\Breadcrumb\)\: \(Sentry\\Breadcrumb\|null\) but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getBeforeBreadcrumbCallback\(\) should return callable\(MyTraceLight\\Breadcrumb\)\: \(MyTraceLight\\Breadcrumb\|null\) but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getBeforeSendCallback\(\) should return callable\(Sentry\\Event, Sentry\\EventHint\|null\)\: \(Sentry\\Event\|null\) but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getBeforeSendCallback\(\) should return callable\(MyTraceLight\\Event, MyTraceLight\\EventHint\|null\)\: \(MyTraceLight\\Event\|null\) but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getBeforeSendCheckInCallback\(\) should return callable\(Sentry\\Event, Sentry\\EventHint\|null\)\: \(Sentry\\Event\|null\) but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getBeforeSendCheckInCallback\(\) should return callable\(MyTraceLight\\Event, MyTraceLight\\EventHint\|null\)\: \(MyTraceLight\\Event\|null\) but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getBeforeSendLogCallback\(\) should return callable\(Sentry\\Logs\\Log\)\: \(Sentry\\Logs\\Log\|null\) but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getBeforeSendLogCallback\(\) should return callable\(MyTraceLight\\Logs\\Log\)\: \(MyTraceLight\\Logs\\Log\|null\) but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getBeforeSendMetricsCallback\(\) should return callable\(Sentry\\Event, Sentry\\EventHint\|null\)\: \(Sentry\\Event\|null\) but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getBeforeSendMetricsCallback\(\) should return callable\(MyTraceLight\\Event, MyTraceLight\\EventHint\|null\)\: \(MyTraceLight\\Event\|null\) but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getBeforeSendTransactionCallback\(\) should return callable\(Sentry\\Event, Sentry\\EventHint\|null\)\: \(Sentry\\Event\|null\) but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getBeforeSendTransactionCallback\(\) should return callable\(MyTraceLight\\Event, MyTraceLight\\EventHint\|null\)\: \(MyTraceLight\\Event\|null\) but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getClassSerializers\(\) should return array\<string, callable\(\)\: mixed\> but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getClassSerializers\(\) should return array\<string, callable\(\)\: mixed\> but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getContextLines\(\) should return int\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getContextLines\(\) should return int\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getDsn\(\) should return Sentry\\Dsn\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getDsn\(\) should return MyTraceLight\\Dsn\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getEnableLogs\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getEnableLogs\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getEnableTracing\(\) should return bool\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getEnableTracing\(\) should return bool\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getEnvironment\(\) should return string\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getEnvironment\(\) should return string\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getErrorTypes\(\) should return int but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getErrorTypes\(\) should return int but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getHttpClient\(\) should return Sentry\\HttpClient\\HttpClientInterface\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getHttpClient\(\) should return MyTraceLight\\HttpClient\\HttpClientInterface\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getHttpConnectTimeout\(\) should return float but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getHttpConnectTimeout\(\) should return float but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getHttpProxy\(\) should return string\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getHttpProxy\(\) should return string\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getHttpProxyAuthentication\(\) should return string\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getHttpProxyAuthentication\(\) should return string\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getHttpSslNativeCa\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getHttpSslNativeCa\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getHttpSslVerifyPeer\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getHttpSslVerifyPeer\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getHttpTimeout\(\) should return float but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getHttpTimeout\(\) should return float but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getIgnoreExceptions\(\) should return list\<class\-string\<Throwable\>\> but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getIgnoreExceptions\(\) should return list\<class\-string\<Throwable\>\> but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getIgnoreTransactions\(\) should return array\<string\> but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getIgnoreTransactions\(\) should return array\<string\> but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getInAppExcludedPaths\(\) should return array\<string\> but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getInAppExcludedPaths\(\) should return array\<string\> but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getInAppIncludedPaths\(\) should return array\<string\> but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getInAppIncludedPaths\(\) should return array\<string\> but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getIntegrations\(\) should return array\<Sentry\\Integration\\IntegrationInterface\>\|\(callable\(array\<Sentry\\Integration\\IntegrationInterface\>\)\: array\<Sentry\\Integration\\IntegrationInterface\>\) but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getIntegrations\(\) should return array\<MyTraceLight\\Integration\\IntegrationInterface\>\|\(callable\(array\<MyTraceLight\\Integration\\IntegrationInterface\>\)\: array\<MyTraceLight\\Integration\\IntegrationInterface\>\) but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getLogger\(\) should return Psr\\Log\\LoggerInterface\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getLogger\(\) should return Psr\\Log\\LoggerInterface\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getMaxBreadcrumbs\(\) should return int but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getMaxBreadcrumbs\(\) should return int but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getMaxBreadth\(\) should return int\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getMaxBreadth\(\) should return int\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getMaxRequestBodySize\(\) should return string but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getMaxRequestBodySize\(\) should return string but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getMaxValueLength\(\) should return int but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getMaxValueLength\(\) should return int but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getOrgId\(\) should return int\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getOrgId\(\) should return int\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getPrefixes\(\) should return array\<string\> but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getPrefixes\(\) should return array\<string\> but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getRelease\(\) should return string\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getRelease\(\) should return string\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getSampleRate\(\) should return float but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getSampleRate\(\) should return float but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getServerName\(\) should return string but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getServerName\(\) should return string but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getSpotlightUrl\(\) should return string but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getSpotlightUrl\(\) should return string but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getTags\(\) should return array\<string, string\> but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getTags\(\) should return array\<string, string\> but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getTracePropagationTargets\(\) should return array\<string\>\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getTracePropagationTargets\(\) should return array\<string\>\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getTracesSampleRate\(\) should return float\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getTracesSampleRate\(\) should return float\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getTracesSampler\(\) should return \(callable\(Sentry\\Tracing\\SamplingContext\)\: float\)\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getTracesSampler\(\) should return \(callable\(MyTraceLight\\Tracing\\SamplingContext\)\: float\)\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:getTransport\(\) should return Sentry\\Transport\\TransportInterface\|null but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:getTransport\(\) should return MyTraceLight\\Transport\\TransportInterface\|null but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:hasDefaultIntegrations\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:hasDefaultIntegrations\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:isHttpCompressionEnabled\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:isHttpCompressionEnabled\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:shouldAttachMetricCodeLocations\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:shouldAttachMetricCodeLocations\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:shouldAttachStacktrace\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:shouldAttachStacktrace\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:shouldCaptureSilencedErrors\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:shouldCaptureSilencedErrors\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:shouldSendClientReports\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:shouldSendClientReports\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
 
 		-
-			message: '#^Method Sentry\\Options\:\:shouldSendDefaultPii\(\) should return bool but returns mixed\.$#'
+			message: '#^Method MyTraceLight\\Options\:\:shouldSendDefaultPii\(\) should return bool but returns mixed\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Options.php
@@ -469,37 +469,37 @@ parameters:
 			path: src/Serializer/AbstractSerializer.php
 
 		-
-			message: '#^Property Sentry\\Tracing\\PropagationContext\:\:\$parentSampled is never read, only written\.$#'
+			message: '#^Property MyTraceLight\\Tracing\\PropagationContext\:\:\$parentSampled is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
 			path: src/Tracing/PropagationContext.php
 
 		-
-			message: '#^Parameter \#1 \$email of method Sentry\\UserDataBag\:\:setEmail\(\) expects string\|null, mixed given\.$#'
+			message: '#^Parameter \#1 \$email of method MyTraceLight\\UserDataBag\:\:setEmail\(\) expects string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/UserDataBag.php
 
 		-
-			message: '#^Parameter \#1 \$id of method Sentry\\UserDataBag\:\:setId\(\) expects int\|string\|null, mixed given\.$#'
+			message: '#^Parameter \#1 \$id of method MyTraceLight\\UserDataBag\:\:setId\(\) expects int\|string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/UserDataBag.php
 
 		-
-			message: '#^Parameter \#1 \$ipAddress of method Sentry\\UserDataBag\:\:setIpAddress\(\) expects string\|null, mixed given\.$#'
+			message: '#^Parameter \#1 \$ipAddress of method MyTraceLight\\UserDataBag\:\:setIpAddress\(\) expects string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/UserDataBag.php
 
 		-
-			message: '#^Parameter \#1 \$segment of method Sentry\\UserDataBag\:\:setSegment\(\) expects string\|null, mixed given\.$#'
+			message: '#^Parameter \#1 \$segment of method MyTraceLight\\UserDataBag\:\:setSegment\(\) expects string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/UserDataBag.php
 
 		-
-			message: '#^Parameter \#1 \$username of method Sentry\\UserDataBag\:\:setUsername\(\) expects string\|null, mixed given\.$#'
+			message: '#^Parameter \#1 \$username of method MyTraceLight\\UserDataBag\:\:setUsername\(\) expects string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/UserDataBag.php

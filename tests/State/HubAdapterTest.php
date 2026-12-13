@@ -2,30 +2,30 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\State;
+namespace MyTraceLight\Tests\State;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\Breadcrumb;
-use Sentry\CheckInStatus;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\EventId;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\MonitorConfig;
-use Sentry\MonitorSchedule;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Severity;
-use Sentry\State\Hub;
-use Sentry\State\HubAdapter;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
-use Sentry\Util\SentryUid;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\CheckInStatus;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\EventId;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\MonitorConfig;
+use MyTraceLight\MonitorSchedule;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Severity;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\HubAdapter;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
+use MyTraceLight\Util\MyTraceLightUid;
 
 final class HubAdapterTest extends TestCase
 {
@@ -55,14 +55,14 @@ final class HubAdapterTest extends TestCase
         $this->expectException(\BadMethodCallException::class);
         $this->expectExceptionMessage('Unserializing instances of this class is forbidden.');
 
-        unserialize('O:23:"Sentry\State\HubAdapter":0:{}');
+        unserialize('O:29:"MyTraceLight\State\HubAdapter":0:{}');
     }
 
     public function testGetClient(): void
     {
         $client = $this->createMock(ClientInterface::class);
 
-        SentrySdk::getCurrentHub()->bindClient($client);
+        MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
         $this->assertSame($client, HubAdapter::getInstance()->getClient());
     }
@@ -76,7 +76,7 @@ final class HubAdapterTest extends TestCase
             ->method('getLastEventId')
             ->willReturn($eventId);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($eventId, HubAdapter::getInstance()->getLastEventId());
     }
@@ -90,7 +90,7 @@ final class HubAdapterTest extends TestCase
             ->method('pushScope')
             ->willReturn($scope);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($scope, HubAdapter::getInstance()->pushScope());
     }
@@ -102,7 +102,7 @@ final class HubAdapterTest extends TestCase
             ->method('popScope')
             ->willReturn(true);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertTrue(HubAdapter::getInstance()->popScope());
     }
@@ -119,7 +119,7 @@ final class HubAdapterTest extends TestCase
             ->with($callback)
             ->willReturnCallback($callback);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $returnValue = HubAdapter::getInstance()->withScope($callback);
 
@@ -135,7 +135,7 @@ final class HubAdapterTest extends TestCase
             ->method('configureScope')
             ->with($callback);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
         HubAdapter::getInstance()->configureScope($callback);
     }
 
@@ -148,7 +148,7 @@ final class HubAdapterTest extends TestCase
             ->method('bindClient')
             ->with($client);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
         HubAdapter::getInstance()->bindClient($client);
     }
 
@@ -165,7 +165,7 @@ final class HubAdapterTest extends TestCase
             ->with(...$expectedFunctionCallArgs)
             ->willReturn($eventId);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($eventId, HubAdapter::getInstance()->captureMessage(...$expectedFunctionCallArgs));
     }
@@ -202,7 +202,7 @@ final class HubAdapterTest extends TestCase
             ->with(...$expectedFunctionCallArgs)
             ->willReturn($eventId);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($eventId, HubAdapter::getInstance()->captureException(...$expectedFunctionCallArgs));
     }
@@ -234,7 +234,7 @@ final class HubAdapterTest extends TestCase
             ->with($event, $hint)
             ->willReturn($event->getId());
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($event->getId(), HubAdapter::getInstance()->captureEvent($event, $hint));
     }
@@ -252,7 +252,7 @@ final class HubAdapterTest extends TestCase
             ->with(...$expectedFunctionCallArgs)
             ->willReturn($eventId);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($eventId, HubAdapter::getInstance()->captureLastError(...$expectedFunctionCallArgs));
     }
@@ -285,9 +285,9 @@ final class HubAdapterTest extends TestCase
             ->willReturn($options);
 
         $hub->bindClient($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
-        $checkInId = SentryUid::generate();
+        $checkInId = MyTraceLightUid::generate();
 
         $this->assertSame($checkInId, HubAdapter::getInstance()->captureCheckIn(
             'test-crontab',
@@ -312,7 +312,7 @@ final class HubAdapterTest extends TestCase
             ->method('addBreadcrumb')
             ->willReturn(true);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertTrue(HubAdapter::getInstance()->addBreadcrumb($breadcrumb));
     }
@@ -327,7 +327,7 @@ final class HubAdapterTest extends TestCase
             ->with(\get_class($integration))
             ->willReturn($integration);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($integration, HubAdapter::getInstance()->getIntegration(\get_class($integration)));
     }
@@ -343,7 +343,7 @@ final class HubAdapterTest extends TestCase
             ->with($transactionContext)
             ->willReturn($transaction);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($transaction, HubAdapter::getInstance()->startTransaction($transactionContext));
     }
@@ -357,7 +357,7 @@ final class HubAdapterTest extends TestCase
             ->method('getTransaction')
             ->willReturn($transaction);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($transaction, HubAdapter::getInstance()->getTransaction());
     }
@@ -371,7 +371,7 @@ final class HubAdapterTest extends TestCase
             ->method('getSpan')
             ->willReturn($span);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($span, HubAdapter::getInstance()->getSpan());
     }
@@ -386,7 +386,7 @@ final class HubAdapterTest extends TestCase
             ->with($span)
             ->willReturn($hub);
 
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->assertSame($hub, HubAdapter::getInstance()->setSpan($span));
     }

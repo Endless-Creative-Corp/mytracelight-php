@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\ClientReport;
+namespace MyTraceLight\Tests\ClientReport;
 
-use Sentry\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\ClientReportAggregator;
 
 trait ClientReportAssertions
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\HttpClient;
+namespace MyTraceLight\HttpClient;
 
 final class Response
 {

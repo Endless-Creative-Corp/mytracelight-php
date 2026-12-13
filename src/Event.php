@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
-use Sentry\Attachment\Attachment;
-use Sentry\ClientReport\DiscardedEvent;
-use Sentry\Context\OsContext;
-use Sentry\Context\RuntimeContext;
-use Sentry\Logs\Log;
-use Sentry\Metrics\Types\Metric;
-use Sentry\Profiling\Profile;
-use Sentry\Profiling\ProfileChunk;
-use Sentry\Tracing\Span;
+use MyTraceLight\Attachment\Attachment;
+use MyTraceLight\ClientReport\DiscardedEvent;
+use MyTraceLight\Context\OsContext;
+use MyTraceLight\Context\RuntimeContext;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\Metrics\Types\Metric;
+use MyTraceLight\Profiling\Profile;
+use MyTraceLight\Profiling\ProfileChunk;
+use MyTraceLight\Tracing\Span;
 
 /**
  * This is the base class for classes containing event data.
@@ -177,28 +177,28 @@ final class Event
 
     /**
      * A place to stash data which is needed at some point in the SDK's
-     * event processing pipeline but which shouldn't get sent to Sentry.
+     * event processing pipeline but which shouldn't get sent to MyTraceLight.
      *
      * @var array<string, mixed>
      */
     private $sdkMetadata = [];
 
     /**
-     * @var string The Sentry SDK identifier
+     * @var string The MyTraceLight SDK identifier
      */
     private $sdkIdentifier = Client::SDK_IDENTIFIER;
 
     /**
-     * @var string The Sentry SDK version
+     * @var string The MyTraceLight SDK version
      */
     private $sdkVersion = Client::SDK_VERSION;
 
     /**
-     * @var SdkPackageEntry[] The Sentry SDK packages
+     * @var SdkPackageEntry[] The MyTraceLight SDK packages
      */
     private $sdkPackages = [
         [
-            'name' => 'composer:sentry/sentry',
+            'name' => 'composer:mytracelight/mytracelight',
             'version' => Client::SDK_VERSION,
         ],
     ];
@@ -349,7 +349,7 @@ final class Event
     }
 
     /**
-     * Gets the SDK playload that will be sent to Sentry.
+     * Gets the SDK playload that will be sent to MyTraceLight.
      *
      * @see https://develop.sentry.dev/sdk/data-model/event-payloads/sdk/
      *

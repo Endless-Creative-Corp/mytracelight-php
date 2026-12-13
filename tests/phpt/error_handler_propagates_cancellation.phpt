@@ -5,10 +5,10 @@ Test that cancellation thrown from an error listener propagates out of handleErr
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ErrorHandler;
-use Sentry\SentrySdk;
+use MyTraceLight\ErrorHandler;
+use MyTraceLight\MyTraceLightSdk;
 
 $vendor = __DIR__;
 
@@ -21,7 +21,7 @@ require $vendor . '/vendor/autoload.php';
 $cancellation = new \RuntimeException('Request canceled');
 $throwCancellation = false;
 
-SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
     return $exception === $cancellation;
 });
 

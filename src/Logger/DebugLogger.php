@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Logger;
+namespace MyTraceLight\Logger;
 
 use Psr\Log\AbstractLogger;
 
@@ -18,7 +18,7 @@ abstract class DebugLogger extends AbstractLogger
         $formattedMessageAndContext = implode(' ', array_filter([(string) $message, json_encode($context)]));
 
         $this->write(
-            \sprintf("sentry/sentry: [%s] %s\n", $level, $formattedMessageAndContext)
+            \sprintf("mytracelight/mytracelight: [%s] %s\n", $level, $formattedMessageAndContext)
         );
     }
 

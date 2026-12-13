@@ -18,10 +18,10 @@ declare(strict_types=1);
  * limitations under the License.
 */
 
-namespace Sentry\Serializer;
+namespace MyTraceLight\Serializer;
 
-use Sentry\Options;
-use Sentry\SentrySdk;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
 
 /**
  * This helper is based on code from Facebook's Phabricator project.
@@ -70,7 +70,7 @@ abstract class AbstractSerializer
     protected $serializeAllObjects = false;
 
     /**
-     * @var Options The Sentry options
+     * @var Options The MyTraceLight options
      */
     protected $options;
 
@@ -210,7 +210,7 @@ abstract class AbstractSerializer
 
         if ($object instanceof SerializableInterface) {
             $serializers[] = static function (SerializableInterface $object): ?array {
-                return $object->toSentry();
+                return $object->toMyTraceLight();
             };
         }
 
@@ -486,6 +486,6 @@ abstract class AbstractSerializer
     private function isCancellation(\Throwable $exception): bool
     {
         // Catch blocks here handle throwing autoloaders (#1112); an unloaded SDK has no detector.
-        return class_exists(SentrySdk::class, false) && SentrySdk::isCancellation($exception);
+        return class_exists(MyTraceLightSdk::class, false) && MyTraceLightSdk::isCancellation($exception);
     }
 }

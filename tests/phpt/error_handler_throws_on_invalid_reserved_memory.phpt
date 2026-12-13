@@ -5,9 +5,9 @@ Test that the error handler throws an error when trying to reserve a negative am
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ErrorHandler;
+use MyTraceLight\ErrorHandler;
 
 $vendor = __DIR__;
 

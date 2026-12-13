@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Monolog;
+namespace MyTraceLight\Monolog;
 
 use Monolog\Level;
 use Monolog\Logger;
-use Sentry\Logs\LogLevel;
+use MyTraceLight\Logs\LogLevel;
 
 if (Logger::API >= 3) {
     /**
@@ -17,9 +17,9 @@ if (Logger::API >= 3) {
     trait CompatibilityLogLevelTrait
     {
         /**
-         * Translates the Monolog level into the Sentry LogLevel.
+         * Translates the Monolog level into the MyTraceLight LogLevel.
          */
-        private static function getSentryLogLevelFromMonologLevel(int $level): LogLevel
+        private static function getMyTraceLightLogLevelFromMonologLevel(int $level): LogLevel
         {
             $level = Level::from($level);
 
@@ -50,11 +50,11 @@ if (Logger::API >= 3) {
     trait CompatibilityLogLevelTrait
     {
         /**
-         * Translates the Monolog level into the Sentry LogLevel.
+         * Translates the Monolog level into the MyTraceLight LogLevel.
          *
          * @param Logger::DEBUG|Logger::INFO|Logger::NOTICE|Logger::WARNING|Logger::ERROR|Logger::CRITICAL|Logger::ALERT|Logger::EMERGENCY $level The Monolog log level
          */
-        private static function getSentryLogLevelFromMonologLevel(int $level): LogLevel
+        private static function getMyTraceLightLogLevelFromMonologLevel(int $level): LogLevel
         {
             switch ($level) {
                 case Logger::DEBUG:

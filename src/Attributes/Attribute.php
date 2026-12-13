@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Attributes;
+namespace MyTraceLight\Attributes;
 
-use Sentry\SentrySdk;
-use Sentry\Serializer\SerializableInterface;
-use Sentry\Util\JSON;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Serializer\SerializableInterface;
+use MyTraceLight\Util\JSON;
 
 /**
  * @phpstan-type AttributeType 'string'|'boolean'|'integer'|'double'
@@ -90,9 +90,9 @@ class Attribute
 
         if ($value instanceof SerializableInterface) {
             try {
-                return new self(JSON::encode($value->toSentry()), 'string');
+                return new self(JSON::encode($value->toMyTraceLight()), 'string');
             } catch (\Throwable $e) {
-                if (SentrySdk::isCancellation($e)) {
+                if (MyTraceLightSdk::isCancellation($e)) {
                     throw $e;
                 }
 
@@ -107,7 +107,7 @@ class Attribute
         try {
             return new self(JSON::encode($value), 'string');
         } catch (\Throwable $e) {
-            if (SentrySdk::isCancellation($e)) {
+            if (MyTraceLightSdk::isCancellation($e)) {
                 throw $e;
             }
 

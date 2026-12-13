@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Breadcrumb;
-use Sentry\Tests\TestUtil\ClockMock;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\Tests\TestUtil\ClockMock;
 
 final class BreadcrumbTest extends TestCase
 {

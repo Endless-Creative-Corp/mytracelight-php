@@ -5,9 +5,9 @@ Test that an exception thrown from the previous handler is captured
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ErrorHandler;
+use MyTraceLight\ErrorHandler;
 
 $vendor = __DIR__;
 

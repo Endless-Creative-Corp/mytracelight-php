@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Attributes;
+namespace MyTraceLight\Tests\Attributes;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Attributes\Attribute;
-use Sentry\Attributes\AttributeBag;
+use MyTraceLight\Attributes\Attribute;
+use MyTraceLight\Attributes\AttributeBag;
 
 final class AttributeBagTest extends TestCase
 {

@@ -5,9 +5,9 @@ Test that the error handler is registered only once regardless of how many times
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ErrorHandler;
+use MyTraceLight\ErrorHandler;
 
 $vendor = __DIR__;
 

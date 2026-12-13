@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer\EnvelopItems;
+namespace MyTraceLight\Serializer\EnvelopItems;
 
-use Sentry\Event;
-use Sentry\ExceptionDataBag;
-use Sentry\Serializer\Traits\BreadcrumbSeralizerTrait;
-use Sentry\Serializer\Traits\StacktraceFrameSeralizerTrait;
-use Sentry\Util\JSON;
-use Sentry\Util\Str;
+use MyTraceLight\Event;
+use MyTraceLight\ExceptionDataBag;
+use MyTraceLight\Serializer\Traits\BreadcrumbSeralizerTrait;
+use MyTraceLight\Serializer\Traits\StacktraceFrameSeralizerTrait;
+use MyTraceLight\Util\JSON;
+use MyTraceLight\Util\Str;
 
 /**
  * @internal

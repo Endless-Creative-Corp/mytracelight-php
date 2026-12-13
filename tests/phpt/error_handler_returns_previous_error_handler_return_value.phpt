@@ -5,9 +5,9 @@ Test that the value returned by a previous error handler is used to decide wheth
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ErrorHandler;
+use MyTraceLight\ErrorHandler;
 
 $vendor = __DIR__;
 

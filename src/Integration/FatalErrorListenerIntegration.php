@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
-use Sentry\Breadcrumb;
-use Sentry\ErrorHandler;
-use Sentry\Exception\FatalErrorException;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\ErrorHandler;
+use MyTraceLight\Exception\FatalErrorException;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
 
 /**
  * This integration hooks into the error handler and captures fatal errors.
@@ -30,7 +30,7 @@ final class FatalErrorListenerIntegration extends AbstractErrorListenerIntegrati
     {
         $errorHandler = ErrorHandler::registerOnceFatalErrorHandler();
         $errorHandler->addFatalErrorHandlerListener(static function (FatalErrorException $exception): void {
-            $currentHub = SentrySdk::getCurrentHub();
+            $currentHub = MyTraceLightSdk::getCurrentHub();
             $integration = $currentHub->getIntegration(self::class);
             $client = $currentHub->getClient();
 

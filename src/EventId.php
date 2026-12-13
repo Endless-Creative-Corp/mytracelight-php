@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
-use Sentry\Util\SentryUid;
+use MyTraceLight\Util\MyTraceLightUid;
 
 /**
  * This class represents an event ID.
@@ -39,7 +39,7 @@ final class EventId implements \Stringable
      */
     public static function generate(): self
     {
-        return new self(SentryUid::generate());
+        return new self(MyTraceLightUid::generate());
     }
 
     public function __toString(): string

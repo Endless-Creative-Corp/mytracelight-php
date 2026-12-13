@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Tracing\TraceId;
+use MyTraceLight\Tracing\TraceId;
 
 final class TraceIdTest extends TestCase
 {

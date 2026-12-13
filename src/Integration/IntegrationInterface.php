@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
 /**
  * This interface defines a contract that must be implemented by integrations,

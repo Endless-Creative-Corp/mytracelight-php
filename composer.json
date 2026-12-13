@@ -1,9 +1,9 @@
 {
-    "name": "sentry/sentry",
+    "name": "mytracelight/mytracelight",
     "type": "library",
-    "description": "PHP SDK for Sentry (http://sentry.io)",
+    "description": "PHP SDK for MyTraceLight (https://mytracelight.my.id)",
     "keywords": [
-        "sentry",
+        "mytracelight",
         "log",
         "logging",
         "error-monitoring",
@@ -13,12 +13,12 @@
         "profiling",
         "tracing"
     ],
-    "homepage": "http://sentry.io",
+    "homepage": "https://mytracelight.my.id",
     "license": "MIT",
     "authors": [
         {
-            "name": "Sentry",
-            "email": "accounts@sentry.io"
+            "name": "MyTraceLight",
+            "email": "support@mytracelight.my.id"
         }
     ],
     "require": {
@@ -50,8 +50,8 @@
         "spiral/roadrunner-worker": "^3.6"
     },
     "suggest": {
-        "ext-excimer": "Enable Sentry profiling with the Excimer PHP extension.",
-        "monolog/monolog": "Allow sending log messages to Sentry by using the included Monolog handler."
+        "ext-excimer": "Enable MyTraceLight profiling with the Excimer PHP extension.",
+        "monolog/monolog": "Allow sending log messages to MyTraceLight by using the included Monolog handler."
     },
     "conflict": {
         "raven/raven": "*"
@@ -61,12 +61,12 @@
             "src/functions.php"
         ],
         "psr-4": {
-            "Sentry\\": "src/"
+            "MyTraceLight\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Sentry\\Tests\\": "tests/"
+            "MyTraceLight\\Tests\\": "tests/"
         }
     },
     "scripts": {

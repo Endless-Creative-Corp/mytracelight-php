@@ -7,15 +7,15 @@ error_reporting=E_ALL
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
 $vendor = __DIR__;
 
@@ -42,7 +42,7 @@ $transport = new class implements TransportInterface {
 };
 
 $options = [
-    'dsn' => 'http://public@example.com/sentry/1',
+    'dsn' => 'http://public@example.com/mytracelight/1',
     'capture_silenced_errors' => true
 ];
 
@@ -50,7 +50,7 @@ $client = ClientBuilder::create($options)
     ->setTransport($transport)
     ->getClient();
 
-SentrySdk::getCurrentHub()->bindClient($client);
+MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
 echo 'Triggering silenced error' . PHP_EOL;
 

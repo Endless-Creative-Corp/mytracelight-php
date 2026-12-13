@@ -8,17 +8,17 @@ display_errors=Off
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use GuzzleHttp\Promise\FulfilledPromise;
 use GuzzleHttp\Promise\PromiseInterface;
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
 $vendor = __DIR__;
 
@@ -43,7 +43,7 @@ $transport = new class implements TransportInterface {
 };
 
 $options = [
-    'dsn' => 'http://public@example.com/sentry/1',
+    'dsn' => 'http://public@example.com/mytracelight/1',
     'error_types' => null,
     'before_send' => static function () {
         echo 'Before send callback called' . PHP_EOL;
@@ -56,7 +56,7 @@ $client = ClientBuilder::create($options)
     ->setTransport($transport)
     ->getClient();
 
-SentrySdk::getCurrentHub()->bindClient($client);
+MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
 echo 'Triggering E_USER_NOTICE with error reporting on E_ALL' . PHP_EOL;
 

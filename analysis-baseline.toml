@@ -15,7 +15,7 @@ count = 1
 [[issues]]
 file = "src/Client.php"
 code = "implicit-to-string-cast"
-message = 'Implicit conversion to `string` for left operand via `Sentry\Severity::__toString()`.'
+message = 'Implicit conversion to `string` for left operand via `MyTraceLight\Severity::__toString()`.'
 count = 1
 
 [[issues]]
@@ -27,19 +27,19 @@ count = 2
 [[issues]]
 file = "src/Client.php"
 code = "possibly-invalid-argument"
-message = '''Possible argument type mismatch for argument #1 of `Sentry\StacktraceBuilder::buildFromBacktrace`: expected `list<array{'args'?: array<array-key, mixed>, 'class'?: class-string, 'file'?: string, 'function'?: string, 'line'?: int, 'type'?: string}>`, but possibly received `array<array-key, mixed>`.'''
+message = '''Possible argument type mismatch for argument #1 of `MyTraceLight\StacktraceBuilder::buildFromBacktrace`: expected `list<array{'args'?: array<array-key, mixed>, 'class'?: class-string, 'file'?: string, 'function'?: string, 'line'?: int, 'type'?: string}>`, but possibly received `array<array-key, mixed>`.'''
 count = 1
 
 [[issues]]
 file = "src/Client.php"
 code = "possibly-null-operand"
-message = 'Possibly null left operand used in string concatenation (type `Sentry\Severity|null`).'
+message = 'Possibly null left operand used in string concatenation (type `MyTraceLight\Severity|null`).'
 count = 1
 
 [[issues]]
 file = "src/Client.php"
 code = "unused-template-parameter"
-message = 'Template parameter `T` is never used in method `Sentry\Client::getIntegration`.'
+message = 'Template parameter `T` is never used in method `MyTraceLight\Client::getIntegration`.'
 count = 1
 
 [[issues]]
@@ -93,19 +93,19 @@ count = 1
 [[issues]]
 file = "src/Dsn.php"
 code = "possibly-null-argument"
-message = 'Argument #2 of method `Sentry\Dsn::__construct` is possibly `null`, but parameter type `string` does not accept it.'
+message = 'Argument #2 of method `MyTraceLight\Dsn::__construct` is possibly `null`, but parameter type `string` does not accept it.'
 count = 1
 
 [[issues]]
 file = "src/Dsn.php"
 code = "possibly-null-argument"
-message = 'Argument #5 of method `Sentry\Dsn::__construct` is possibly `null`, but parameter type `string` does not accept it.'
+message = 'Argument #5 of method `MyTraceLight\Dsn::__construct` is possibly `null`, but parameter type `string` does not accept it.'
 count = 1
 
 [[issues]]
 file = "src/Dsn.php"
 code = "possibly-null-argument"
-message = 'Argument #6 of method `Sentry\Dsn::__construct` is possibly `null`, but parameter type `string` does not accept it.'
+message = 'Argument #6 of method `MyTraceLight\Dsn::__construct` is possibly `null`, but parameter type `string` does not accept it.'
 count = 1
 
 [[issues]]
@@ -153,19 +153,19 @@ count = 1
 [[issues]]
 file = "src/ErrorHandler.php"
 code = "less-specific-nested-argument-type"
-message = '''Argument type mismatch for argument #1 of `Closure::fromCallable`: expected `(callable(...mixed=): mixed)`, but provided type `list{Sentry\ErrorHandler&static|sentry\errorhandler, string('handleError')}` is less specific.'''
+message = '''Argument type mismatch for argument #1 of `Closure::fromCallable`: expected `(callable(...mixed=): mixed)`, but provided type `list{MyTraceLight\ErrorHandler&static|mytracelight\errorhandler, string('handleError')}` is less specific.'''
 count = 1
 
 [[issues]]
 file = "src/ErrorHandler.php"
 code = "less-specific-nested-argument-type"
-message = '''Argument type mismatch for argument #1 of `Closure::fromCallable`: expected `(callable(...mixed=): mixed)`, but provided type `list{Sentry\ErrorHandler&static|sentry\errorhandler, string('handleException')}` is less specific.'''
+message = '''Argument type mismatch for argument #1 of `Closure::fromCallable`: expected `(callable(...mixed=): mixed)`, but provided type `list{MyTraceLight\ErrorHandler&static|mytracelight\errorhandler, string('handleException')}` is less specific.'''
 count = 1
 
 [[issues]]
 file = "src/ErrorHandler.php"
 code = "less-specific-nested-argument-type"
-message = '''Argument type mismatch for argument #1 of `Closure::fromCallable`: expected `(callable(...mixed=): mixed)`, but provided type `list{Sentry\ErrorHandler&static|sentry\errorhandler, string('handleFatalError')}` is less specific.'''
+message = '''Argument type mismatch for argument #1 of `Closure::fromCallable`: expected `(callable(...mixed=): mixed)`, but provided type `list{MyTraceLight\ErrorHandler&static|mytracelight\errorhandler, string('handleFatalError')}` is less specific.'''
 count = 1
 
 [[issues]]
@@ -237,13 +237,13 @@ count = 2
 [[issues]]
 file = "src/HttpClient/HttpClient.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\HttpClient\Response::__construct`: expected `int`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\HttpClient\Response::__construct`: expected `int`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/HttpClient/HttpClient.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\Util\Http::parseResponseHeaders`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Util\Http::parseResponseHeaders`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
@@ -291,7 +291,7 @@ count = 1
 [[issues]]
 file = "src/Integration/IntegrationRegistry.php"
 code = "less-specific-return-statement"
-message = 'Returned type `array<array-key, Sentry\Integration\IntegrationInterface>|list<class-string|non-empty-string|object>` is less specific than the declared return type `array<array-key, Sentry\Integration\IntegrationInterface>` for function `Sentry\Integration\IntegrationRegistry::getIntegrationsToSetup`.'
+message = 'Returned type `array<array-key, MyTraceLight\Integration\IntegrationInterface>|list<class-string|non-empty-string|object>` is less specific than the declared return type `array<array-key, MyTraceLight\Integration\IntegrationInterface>` for function `MyTraceLight\Integration\IntegrationRegistry::getIntegrationsToSetup`.'
 count = 1
 
 [[issues]]
@@ -315,7 +315,7 @@ count = 1
 [[issues]]
 file = "src/Integration/IntegrationRegistry.php"
 code = "redundant-type-comparison"
-message = 'Redundant type assertion: `$integrations` is already `array<array-key, Sentry\Integration\IntegrationInterface>`.'
+message = 'Redundant type assertion: `$integrations` is already `array<array-key, MyTraceLight\Integration\IntegrationInterface>`.'
 count = 1
 
 [[issues]]
@@ -375,25 +375,25 @@ count = 1
 [[issues]]
 file = "src/Metrics/MetricsAggregator.php"
 code = "less-specific-argument"
-message = 'Argument type mismatch for argument #5 of `Sentry\Metrics\Types\CounterMetric::__construct`: expected `array<string, bool|float|int|null|string>`, but provided type `array<array-key, mixed>` is less specific.'
+message = 'Argument type mismatch for argument #5 of `MyTraceLight\Metrics\Types\CounterMetric::__construct`: expected `array<string, bool|float|int|null|string>`, but provided type `array<array-key, mixed>` is less specific.'
 count = 1
 
 [[issues]]
 file = "src/Metrics/MetricsAggregator.php"
 code = "less-specific-argument"
-message = 'Argument type mismatch for argument #5 of `Sentry\Metrics\Types\DistributionMetric::__construct`: expected `array<string, bool|float|int|null|string>`, but provided type `array<array-key, mixed>` is less specific.'
+message = 'Argument type mismatch for argument #5 of `MyTraceLight\Metrics\Types\DistributionMetric::__construct`: expected `array<string, bool|float|int|null|string>`, but provided type `array<array-key, mixed>` is less specific.'
 count = 1
 
 [[issues]]
 file = "src/Metrics/MetricsAggregator.php"
 code = "less-specific-argument"
-message = 'Argument type mismatch for argument #5 of `Sentry\Metrics\Types\GaugeMetric::__construct`: expected `array<string, bool|float|int|null|string>`, but provided type `array<array-key, mixed>` is less specific.'
+message = 'Argument type mismatch for argument #5 of `MyTraceLight\Metrics\Types\GaugeMetric::__construct`: expected `array<string, bool|float|int|null|string>`, but provided type `array<array-key, mixed>` is less specific.'
 count = 1
 
 [[issues]]
 file = "src/Metrics/MetricsAggregator.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\Util\TelemetryStorage::push`: expected `Sentry\Metrics\Types\Metric`, but found `nonnull`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Util\TelemetryStorage::push`: expected `MyTraceLight\Metrics\Types\Metric`, but found `nonnull`.'
 count = 1
 
 [[issues]]
@@ -453,7 +453,7 @@ count = 1
 [[issues]]
 file = "src/Monolog/BreadcrumbHandler.php"
 code = "less-specific-argument"
-message = 'Argument type mismatch for argument #5 of `Sentry\Breadcrumb::__construct`: expected `array<string, mixed>`, but provided type `array<array-key, mixed>|int` is less specific.'
+message = 'Argument type mismatch for argument #5 of `MyTraceLight\Breadcrumb::__construct`: expected `array<string, mixed>`, but provided type `array<array-key, mixed>|int` is less specific.'
 count = 1
 
 [[issues]]
@@ -465,25 +465,25 @@ count = 1
 [[issues]]
 file = "src/Monolog/BreadcrumbHandler.php"
 code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `Sentry\Monolog\BreadcrumbHandler::getBreadcrumbLevel`: expected `enum(Monolog\Level)|int`, but possibly received `DateTimeImmutable|array<array-key, mixed>|int|string`.'
+message = 'Possible argument type mismatch for argument #1 of `MyTraceLight\Monolog\BreadcrumbHandler::getBreadcrumbLevel`: expected `enum(Monolog\Level)|int`, but possibly received `DateTimeImmutable|array<array-key, mixed>|int|string`.'
 count = 1
 
 [[issues]]
 file = "src/Monolog/BreadcrumbHandler.php"
 code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `Sentry\Monolog\BreadcrumbHandler::getBreadcrumbType`: expected `int`, but possibly received `DateTimeImmutable|array<array-key, mixed>|int|string`.'
+message = 'Possible argument type mismatch for argument #1 of `MyTraceLight\Monolog\BreadcrumbHandler::getBreadcrumbType`: expected `int`, but possibly received `DateTimeImmutable|array<array-key, mixed>|int|string`.'
 count = 1
 
 [[issues]]
 file = "src/Monolog/BreadcrumbHandler.php"
 code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #3 of `Sentry\Breadcrumb::__construct`: expected `string`, but possibly received `DateTimeImmutable|array<array-key, mixed>|int|string`.'
+message = 'Possible argument type mismatch for argument #3 of `MyTraceLight\Breadcrumb::__construct`: expected `string`, but possibly received `DateTimeImmutable|array<array-key, mixed>|int|string`.'
 count = 1
 
 [[issues]]
 file = "src/Monolog/BreadcrumbHandler.php"
 code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #4 of `Sentry\Breadcrumb::__construct`: expected `null|string`, but possibly received `DateTimeImmutable|array<array-key, mixed>|int|string`.'
+message = 'Possible argument type mismatch for argument #4 of `MyTraceLight\Breadcrumb::__construct`: expected `null|string`, but possibly received `DateTimeImmutable|array<array-key, mixed>|int|string`.'
 count = 1
 
 [[issues]]
@@ -535,31 +535,31 @@ message = "Unreachable else clause"
 count = 1
 
 [[issues]]
-file = "src/Monolog/ExceptionToSentryIssueHandler.php"
+file = "src/Monolog/ExceptionToMyTraceLightIssueHandler.php"
 code = "deprecated-class-constant"
 message = 'Use of deprecated class constant `Monolog\Logger::DEBUG`.'
 count = 1
 
 [[issues]]
-file = "src/Monolog/ExceptionToSentryIssueHandler.php"
+file = "src/Monolog/ExceptionToMyTraceLightIssueHandler.php"
 code = "less-specific-return-statement"
-message = 'Returned type `array<array-key, mixed>` is less specific than the declared return type `array<string, mixed>` for function `Sentry\Monolog\ExceptionToSentryIssueHandler::getArrayFieldFromRecord`.'
+message = 'Returned type `array<array-key, mixed>` is less specific than the declared return type `array<string, mixed>` for function `MyTraceLight\Monolog\ExceptionToMyTraceLightIssueHandler::getArrayFieldFromRecord`.'
 count = 1
 
 [[issues]]
-file = "src/Monolog/ExceptionToSentryIssueHandler.php"
+file = "src/Monolog/ExceptionToMyTraceLightIssueHandler.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 1
 
 [[issues]]
-file = "src/Monolog/ExceptionToSentryIssueHandler.php"
+file = "src/Monolog/ExceptionToMyTraceLightIssueHandler.php"
 code = "possibly-invalid-argument"
 message = 'Possible argument type mismatch for argument #1 of `Monolog\Handler\AbstractHandler::isHandling`: expected `Monolog\LogRecord`, but possibly received `Monolog\LogRecord|array<string, mixed>`.'
 count = 1
 
 [[issues]]
-file = "src/Monolog/ExceptionToSentryIssueHandler.php"
+file = "src/Monolog/ExceptionToMyTraceLightIssueHandler.php"
 code = "possibly-invalid-argument"
 message = 'Possible argument type mismatch for argument #1 of `Monolog\Handler\AbstractProcessingHandler::handle`: expected `Monolog\LogRecord`, but possibly received `Monolog\LogRecord|array<string, mixed>`.'
 count = 1
@@ -573,25 +573,25 @@ count = 1
 [[issues]]
 file = "src/Monolog/Handler.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\Event::setMessage`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Event::setMessage`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Monolog/Handler.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\Monolog\CompatibilityProcessingHandlerTrait::getSeverityFromLevel`: expected `int`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Monolog\CompatibilityProcessingHandlerTrait::getSeverityFromLevel`: expected `int`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Monolog/Handler.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\Monolog\Handler::getMonologContextData`: expected `array<array-key, mixed>`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Monolog\Handler::getMonologContextData`: expected `array<array-key, mixed>`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Monolog/Handler.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\Monolog\Handler::getMonologExtraData`: expected `array<array-key, mixed>`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Monolog\Handler::getMonologExtraData`: expected `array<array-key, mixed>`, but found `mixed`.'
 count = 1
 
 [[issues]]
@@ -619,49 +619,49 @@ message = 'Possible argument type mismatch for argument #1 of `Monolog\Handler\A
 count = 1
 
 [[issues]]
-file = "src/Monolog/LogToSentryIssueHandler.php"
+file = "src/Monolog/LogToMyTraceLightIssueHandler.php"
 code = "deprecated-class-constant"
 message = 'Use of deprecated class constant `Monolog\Logger::DEBUG`.'
 count = 1
 
 [[issues]]
-file = "src/Monolog/LogToSentryIssueHandler.php"
+file = "src/Monolog/LogToMyTraceLightIssueHandler.php"
 code = "less-specific-return-statement"
-message = 'Returned type `array<array-key, mixed>` is less specific than the declared return type `array<string, mixed>` for function `Sentry\Monolog\LogToSentryIssueHandler::getArrayFieldFromRecord`.'
+message = 'Returned type `array<array-key, mixed>` is less specific than the declared return type `array<string, mixed>` for function `MyTraceLight\Monolog\LogToMyTraceLightIssueHandler::getArrayFieldFromRecord`.'
 count = 1
 
 [[issues]]
-file = "src/Monolog/LogToSentryIssueHandler.php"
+file = "src/Monolog/LogToMyTraceLightIssueHandler.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\Event::setMessage`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Event::setMessage`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "src/Monolog/LogToSentryIssueHandler.php"
+file = "src/Monolog/LogToMyTraceLightIssueHandler.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\Monolog\CompatibilityProcessingHandlerTrait::getSeverityFromLevel`: expected `int`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Monolog\CompatibilityProcessingHandlerTrait::getSeverityFromLevel`: expected `int`, but found `mixed`.'
 count = 1
 
 [[issues]]
-file = "src/Monolog/LogToSentryIssueHandler.php"
+file = "src/Monolog/LogToMyTraceLightIssueHandler.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #2 of `sprintf`: expected `Stringable|null|scalar`, but found `mixed`."
 count = 1
 
 [[issues]]
-file = "src/Monolog/LogToSentryIssueHandler.php"
+file = "src/Monolog/LogToMyTraceLightIssueHandler.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 1
 
 [[issues]]
-file = "src/Monolog/LogToSentryIssueHandler.php"
+file = "src/Monolog/LogToMyTraceLightIssueHandler.php"
 code = "possibly-invalid-argument"
 message = 'Possible argument type mismatch for argument #1 of `Monolog\Handler\AbstractHandler::isHandling`: expected `Monolog\LogRecord`, but possibly received `Monolog\LogRecord|array<string, mixed>`.'
 count = 1
 
 [[issues]]
-file = "src/Monolog/LogToSentryIssueHandler.php"
+file = "src/Monolog/LogToMyTraceLightIssueHandler.php"
 code = "possibly-invalid-argument"
 message = 'Possible argument type mismatch for argument #1 of `Monolog\Handler\AbstractProcessingHandler::handle`: expected `Monolog\LogRecord`, but possibly received `Monolog\LogRecord|array<string, mixed>`.'
 count = 1
@@ -669,7 +669,7 @@ count = 1
 [[issues]]
 file = "src/Monolog/LogsHandler.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\Monolog\CompatibilityLogLevelTrait::getSentryLogLevelFromMonologLevel`: expected `int`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Monolog\CompatibilityLogLevelTrait::getMyTraceLightLogLevelFromMonologLevel`: expected `int`, but found `mixed`.'
 count = 2
 
 [[issues]]
@@ -681,7 +681,7 @@ count = 1
 [[issues]]
 file = "src/Monolog/LogsHandler.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `Sentry\Logs\LogsAggregator::add`: expected `string`, but found `mixed`.'
+message = 'Invalid argument type for argument #2 of `MyTraceLight\Logs\LogsAggregator::add`: expected `string`, but found `mixed`.'
 count = 1
 
 [[issues]]
@@ -697,7 +697,7 @@ message = "Left operand in `>=` comparison has `mixed` type."
 count = 2
 
 [[issues]]
-file = "src/OpenTelemetry/Propagation/SentryPropagator.php"
+file = "src/OpenTelemetry/Propagation/MyTraceLightPropagator.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 2
@@ -705,301 +705,301 @@ count = 2
 [[issues]]
 file = "src/Options.php"
 code = "deprecated-method"
-message = 'Call to deprecated method: `Sentry\Options::getEnableTracing`.'
+message = 'Call to deprecated method: `MyTraceLight\Options::getEnableTracing`.'
 count = 2
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getBeforeBreadcrumbCallback`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getBeforeBreadcrumbCallback`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getBeforeSendCallback`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getBeforeSendCallback`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getBeforeSendCheckInCallback`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getBeforeSendCheckInCallback`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getBeforeSendLogCallback`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getBeforeSendLogCallback`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getBeforeSendMetricsCallback`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getBeforeSendMetricsCallback`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getBeforeSendTransactionCallback`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getBeforeSendTransactionCallback`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getClassSerializers`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getClassSerializers`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getContextLines`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getContextLines`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getDsn`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getDsn`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getEnableLogs`. Saw type `nonnull`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getEnableLogs`. Saw type `nonnull`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getEnableTracing`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getEnableTracing`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getEnvironment`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getEnvironment`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getErrorTypes`. Saw type `nonnull`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getErrorTypes`. Saw type `nonnull`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getHttpClient`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getHttpClient`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getHttpConnectTimeout`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getHttpConnectTimeout`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getHttpProxyAuthentication`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getHttpProxyAuthentication`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getHttpProxy`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getHttpProxy`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getHttpSslNativeCa`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getHttpSslNativeCa`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getHttpSslVerifyPeer`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getHttpSslVerifyPeer`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getHttpTimeout`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getHttpTimeout`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getIgnoreExceptions`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getIgnoreExceptions`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getIgnoreTransactions`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getIgnoreTransactions`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getInAppExcludedPaths`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getInAppExcludedPaths`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getInAppIncludedPaths`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getInAppIncludedPaths`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getIntegrations`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getIntegrations`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getLogger`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getLogger`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getMaxBreadcrumbs`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getMaxBreadcrumbs`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getMaxBreadth`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getMaxBreadth`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getMaxRequestBodySize`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getMaxRequestBodySize`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getMaxValueLength`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getMaxValueLength`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getOrgId`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getOrgId`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getPrefixes`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getPrefixes`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getRelease`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getRelease`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getSampleRate`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getSampleRate`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getServerName`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getServerName`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getSpotlightUrl`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getSpotlightUrl`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getTags`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getTags`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getTracePropagationTargets`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getTracePropagationTargets`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getTracesSampleRate`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getTracesSampleRate`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getTracesSampler`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getTracesSampler`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::getTransport`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::getTransport`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::hasDefaultIntegrations`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::hasDefaultIntegrations`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::isHttpCompressionEnabled`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::isHttpCompressionEnabled`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::shouldAttachMetricCodeLocations`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::shouldAttachMetricCodeLocations`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::shouldAttachStacktrace`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::shouldAttachStacktrace`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::shouldCaptureSilencedErrors`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::shouldCaptureSilencedErrors`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::shouldSendClientReports`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::shouldSendClientReports`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Options.php"
 code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `Sentry\Options::shouldSendDefaultPii`. Saw type `mixed`.'
+message = 'Could not infer a precise return type for function `MyTraceLight\Options::shouldSendDefaultPii`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/Profiling/Profile.php"
 code = "invalid-return-statement"
-message = '''Invalid return type for function `Sentry\Profiling\Profile::getFormattedData`: expected `array{'device': array{'architecture': string}, 'environment': string, 'event_id': string, 'os': array{'build_number': string, 'name': string, 'version': string}, 'platform': string('php'), 'profile': array{'frames': array<int, array{'abs_path': string, 'filename': string, 'function': string, 'lineno': int|null, 'module': null|string}>, 'samples': array<int, array{'elapsed_since_start_ns': int, 'stack_id': int, 'thread_id': string}>, 'stacks': array<int, array<int, int>>}, 'release': string, 'runtime': array{'name': string, 'version': string}, 'timestamp': string, 'transaction': array{'active_thread_id': string, 'id': string, 'name': string, 'trace_id': string}, 'version': string}|null`, but found `array{'device': array{'architecture': null|string}, 'environment': string, 'event_id': string, 'os': array{'build_number': string, 'name': string, 'version': null|string}, 'platform': string('php'), 'profile': array{'frames': list<array{'abs_path': string, 'filename': string, 'function': string, 'lineno': int|null, 'module': null|string}>, 'samples': list<array{'elapsed_since_start_ns': int, 'stack_id': int, 'thread_id': string}>, 'stacks': array<int, array<int, int>>}, 'release': string, 'runtime': array{'name': string, 'sapi': null|string, 'version': null|string}, 'timestamp': non-empty-string, 'transaction': array{'active_thread_id': string, 'id': string, 'name': null|string, 'trace_id': null|string}, 'version': string}`.'''
+message = '''Invalid return type for function `MyTraceLight\Profiling\Profile::getFormattedData`: expected `array{'device': array{'architecture': string}, 'environment': string, 'event_id': string, 'os': array{'build_number': string, 'name': string, 'version': string}, 'platform': string('php'), 'profile': array{'frames': array<int, array{'abs_path': string, 'filename': string, 'function': string, 'lineno': int|null, 'module': null|string}>, 'samples': array<int, array{'elapsed_since_start_ns': int, 'stack_id': int, 'thread_id': string}>, 'stacks': array<int, array<int, int>>}, 'release': string, 'runtime': array{'name': string, 'version': string}, 'timestamp': string, 'transaction': array{'active_thread_id': string, 'id': string, 'name': string, 'trace_id': string}, 'version': string}|null`, but found `array{'device': array{'architecture': null|string}, 'environment': string, 'event_id': string, 'os': array{'build_number': string, 'name': string, 'version': null|string}, 'platform': string('php'), 'profile': array{'frames': list<array{'abs_path': string, 'filename': string, 'function': string, 'lineno': int|null, 'module': null|string}>, 'samples': list<array{'elapsed_since_start_ns': int, 'stack_id': int, 'thread_id': string}>, 'stacks': array<int, array<int, int>>}, 'release': string, 'runtime': array{'name': string, 'sapi': null|string, 'version': null|string}, 'timestamp': non-empty-string, 'transaction': array{'active_thread_id': string, 'id': string, 'name': null|string, 'trace_id': null|string}, 'version': string}`.'''
 count = 1
 
 [[issues]]
@@ -1059,13 +1059,13 @@ count = 1
 [[issues]]
 file = "src/Serializer/EnvelopItems/EventItem.php"
 code = "deprecated-method"
-message = 'Call to deprecated method: `Sentry\UserDataBag::getSegment`.'
+message = 'Call to deprecated method: `MyTraceLight\UserDataBag::getSegment`.'
 count = 1
 
 [[issues]]
 file = "src/Serializer/EnvelopItems/TransactionItem.php"
 code = "deprecated-method"
-message = 'Call to deprecated method: `Sentry\UserDataBag::getSegment`.'
+message = 'Call to deprecated method: `MyTraceLight\UserDataBag::getSegment`.'
 count = 1
 
 [[issues]]
@@ -1083,7 +1083,7 @@ count = 2
 [[issues]]
 file = "src/Spotlight/SpotlightClient.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\HttpClient\Response::__construct`: expected `int`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\HttpClient\Response::__construct`: expected `int`, but found `mixed`.'
 count = 1
 
 [[issues]]
@@ -1119,13 +1119,13 @@ count = 1
 [[issues]]
 file = "src/State/Scope.php"
 code = "deprecated-method"
-message = 'Call to deprecated method: `Sentry\UserDataBag::getSegment`.'
+message = 'Call to deprecated method: `MyTraceLight\UserDataBag::getSegment`.'
 count = 2
 
 [[issues]]
 file = "src/State/Scope.php"
 code = "deprecated-method"
-message = 'Call to deprecated method: `Sentry\UserDataBag::setSegment`.'
+message = 'Call to deprecated method: `MyTraceLight\UserDataBag::setSegment`.'
 count = 1
 
 [[issues]]
@@ -1143,7 +1143,7 @@ count = 3
 [[issues]]
 file = "src/State/Scope.php"
 code = "mixed-property-type-coercion"
-message = 'A value with a less specific type `non-empty-array<array-key, (callable(Sentry\Event, Sentry\EventHint): Sentry\Event|null)>|non-empty-list<(callable(...mixed): mixed)>` is being assigned to property `$eventProcessors` (array<array-key, (callable(Sentry\Event, Sentry\EventHint): Sentry\Event|null)>).'
+message = 'A value with a less specific type `non-empty-array<array-key, (callable(MyTraceLight\Event, MyTraceLight\EventHint): MyTraceLight\Event|null)>|non-empty-list<(callable(...mixed): mixed)>` is being assigned to property `$eventProcessors` (array<array-key, (callable(MyTraceLight\Event, MyTraceLight\EventHint): MyTraceLight\Event|null)>).'
 count = 1
 
 [[issues]]
@@ -1191,7 +1191,7 @@ count = 4
 [[issues]]
 file = "src/Tracing/Transaction.php"
 code = "invalid-return-statement"
-message = 'Invalid return type for function `Sentry\Tracing\Transaction::getDynamicSamplingContext`: expected `Sentry\Tracing\DynamicSamplingContext`, but found `Sentry\Tracing\DynamicSamplingContext|null`.'
+message = 'Invalid return type for function `MyTraceLight\Tracing\Transaction::getDynamicSamplingContext`: expected `MyTraceLight\Tracing\DynamicSamplingContext`, but found `MyTraceLight\Tracing\DynamicSamplingContext|null`.'
 count = 1
 
 [[issues]]
@@ -1203,13 +1203,13 @@ count = 1
 [[issues]]
 file = "src/Tracing/Transaction.php"
 code = "nullable-return-statement"
-message = 'Function `Sentry\Tracing\Transaction::getDynamicSamplingContext` is declared to return `Sentry\Tracing\DynamicSamplingContext` but possibly returns a nullable value (inferred as `Sentry\Tracing\DynamicSamplingContext|null`).'
+message = 'Function `MyTraceLight\Tracing\Transaction::getDynamicSamplingContext` is declared to return `MyTraceLight\Tracing\DynamicSamplingContext` but possibly returns a nullable value (inferred as `MyTraceLight\Tracing\DynamicSamplingContext|null`).'
 count = 1
 
 [[issues]]
 file = "src/Transport/HttpTransport.php"
 code = "implicit-to-string-cast"
-message = 'Implicit conversion to `string` for left operand via `Sentry\Severity::__toString()`.'
+message = 'Implicit conversion to `string` for left operand via `MyTraceLight\Severity::__toString()`.'
 count = 2
 
 [[issues]]
@@ -1221,13 +1221,13 @@ count = 2
 [[issues]]
 file = "src/Transport/HttpTransport.php"
 code = "possibly-null-operand"
-message = 'Possibly null left operand used in string concatenation (type `Sentry\Severity|null`).'
+message = 'Possibly null left operand used in string concatenation (type `MyTraceLight\Severity|null`).'
 count = 2
 
 [[issues]]
 file = "src/UserDataBag.php"
 code = "deprecated-method"
-message = 'Call to deprecated method: `Sentry\UserDataBag::setSegment`.'
+message = 'Call to deprecated method: `MyTraceLight\UserDataBag::setSegment`.'
 count = 2
 
 [[issues]]
@@ -1239,31 +1239,31 @@ count = 1
 [[issues]]
 file = "src/UserDataBag.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\UserDataBag::setEmail`: expected `null|string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\UserDataBag::setEmail`: expected `null|string`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/UserDataBag.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\UserDataBag::setId`: expected `int|null|string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\UserDataBag::setId`: expected `int|null|string`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/UserDataBag.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\UserDataBag::setIpAddress`: expected `null|string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\UserDataBag::setIpAddress`: expected `null|string`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/UserDataBag.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\UserDataBag::setSegment`: expected `null|string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\UserDataBag::setSegment`: expected `null|string`, but found `mixed`.'
 count = 1
 
 [[issues]]
 file = "src/UserDataBag.php"
 code = "mixed-argument"
-message = 'Invalid argument type for argument #1 of `Sentry\UserDataBag::setUsername`: expected `null|string`, but found `mixed`.'
+message = 'Invalid argument type for argument #1 of `MyTraceLight\UserDataBag::setUsername`: expected `null|string`, but found `mixed`.'
 count = 1
 
 [[issues]]

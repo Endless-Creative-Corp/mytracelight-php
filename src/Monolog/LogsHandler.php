@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Monolog;
+namespace MyTraceLight\Monolog;
 
 use Monolog\Formatter\FormatterInterface;
 use Monolog\Formatter\LineFormatter;
 use Monolog\Handler\HandlerInterface;
 use Monolog\LogRecord;
-use Sentry\Logs\LogLevel;
-use Sentry\Logs\Logs;
+use MyTraceLight\Logs\LogLevel;
+use MyTraceLight\Logs\Logs;
 
 class LogsHandler implements HandlerInterface
 {
@@ -30,18 +30,18 @@ class LogsHandler implements HandlerInterface
     private $bubble;
 
     /**
-     * Whether to include the channel name as an attribute in the Sentry logs.
+     * Whether to include the channel name as an attribute in the MyTraceLight logs.
      *
      * @var bool
      */
     private $includeChannel;
 
     /**
-     * Creates a new Monolog handler that converts Monolog logs to Sentry logs.
+     * Creates a new Monolog handler that converts Monolog logs to MyTraceLight logs.
      *
      * @param LogLevel|\Monolog\Level|int|null $logLevel       the minimum logging level at which this handler will be triggered and collects the logs
      * @param bool                             $bubble         whether the messages that are handled can bubble up the stack or not
-     * @param bool                             $includeChannel whether to include the channel name as an attribute in the Sentry logs
+     * @param bool                             $includeChannel whether to include the channel name as an attribute in the MyTraceLight logs
      */
     public function __construct($logLevel = null, bool $bubble = true, bool $includeChannel = false)
     {
@@ -56,7 +56,7 @@ class LogsHandler implements HandlerInterface
     public function isHandling($record): bool
     {
         if ($this->logLevel instanceof LogLevel) {
-            return self::getSentryLogLevelFromMonologLevel($record['level'])->getPriority() >= $this->logLevel->getPriority();
+            return self::getMyTraceLightLogLevelFromMonologLevel($record['level'])->getPriority() >= $this->logLevel->getPriority();
         } elseif ($this->logLevel instanceof \Monolog\Level) {
             return $record['level'] >= $this->logLevel->value;
         }
@@ -72,13 +72,13 @@ class LogsHandler implements HandlerInterface
         if (!$this->isHandling($record)) {
             return false;
         }
-        // Do not collect logs for exceptions, they should be handled separately by `ExceptionToSentryIssueHandler` or `captureException`
+        // Do not collect logs for exceptions, they should be handled separately by `ExceptionToMyTraceLightIssueHandler` or `captureException`
         if (isset($record['context']['exception']) && $record['context']['exception'] instanceof \Throwable) {
             return false;
         }
 
         Logs::getInstance()->aggregator()->add(
-            self::getSentryLogLevelFromMonologLevel($record['level']),
+            self::getMyTraceLightLogLevelFromMonologLevel($record['level']),
             $record['message'],
             [],
             $this->compileAttributes($record)

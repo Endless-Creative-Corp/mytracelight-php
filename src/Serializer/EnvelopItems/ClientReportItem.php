@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer\EnvelopItems;
+namespace MyTraceLight\Serializer\EnvelopItems;
 
-use Sentry\ClientReport\DiscardedEvent;
-use Sentry\Event;
-use Sentry\Util\JSON;
+use MyTraceLight\ClientReport\DiscardedEvent;
+use MyTraceLight\Event;
+use MyTraceLight\Util\JSON;
 
 class ClientReportItem implements EnvelopeItemInterface
 {

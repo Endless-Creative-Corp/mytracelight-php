@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use GuzzleHttp\Psr7\ServerRequest;
 use GuzzleHttp\Psr7\UploadedFile;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\UploadedFileInterface;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\LegacyRequestBodyCollector;
-use Sentry\Options;
-use Sentry\Util\JSON;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\LegacyRequestBodyCollector;
+use MyTraceLight\Options;
+use MyTraceLight\Util\JSON;
 
 final class LegacyRequestBodyCollectorTest extends TestCase
 {

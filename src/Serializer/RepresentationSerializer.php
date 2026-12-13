@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer;
+namespace MyTraceLight\Serializer;
 
 /**
  * Serializes a value into a representation that should reasonably suggest

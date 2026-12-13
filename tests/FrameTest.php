@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Frame;
+use MyTraceLight\Frame;
 
 final class FrameTest extends TestCase
 {

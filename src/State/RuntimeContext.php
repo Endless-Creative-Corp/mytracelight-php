@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\State;
+namespace MyTraceLight\State;
 
-use Sentry\Logs\LogsAggregator;
-use Sentry\Metrics\MetricsAggregator;
+use MyTraceLight\Logs\LogsAggregator;
+use MyTraceLight\Metrics\MetricsAggregator;
 
 /**
  * Holds runtime-local state for a single unit of work.

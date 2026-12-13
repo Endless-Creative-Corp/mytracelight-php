@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
 use Psr\Http\Message\ServerRequestInterface;
 

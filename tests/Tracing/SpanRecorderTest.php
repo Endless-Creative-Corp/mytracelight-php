@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Client;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Tests\ClientReport\ClientReportAssertions;
-use Sentry\Tests\StubTransport;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanContext;
-use Sentry\Tracing\SpanRecorder;
+use MyTraceLight\Client;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Tests\ClientReport\ClientReportAssertions;
+use MyTraceLight\Tests\StubTransport;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\SpanRecorder;
 
 final class SpanRecorderTest extends TestCase
 {
@@ -20,7 +20,7 @@ final class SpanRecorderTest extends TestCase
 
     public function testAdd(): void
     {
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
 

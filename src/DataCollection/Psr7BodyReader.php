@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
 use Psr\Http\Message\StreamInterface;
-use Sentry\SentrySdk;
+use MyTraceLight\MyTraceLightSdk;
 
 /**
  * Reads a PSR-7 body and restores it's original position after reading finished.
@@ -57,7 +57,7 @@ final class Psr7BodyReader
                     $body .= $buffer;
                 }
             } catch (\Throwable $exception) {
-                if (SentrySdk::isCancellation($exception)) {
+                if (MyTraceLightSdk::isCancellation($exception)) {
                     $cancellation = $exception;
                 } else {
                     throw $exception;
@@ -72,7 +72,7 @@ final class Psr7BodyReader
                 }
             }
         } catch (\RuntimeException $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 

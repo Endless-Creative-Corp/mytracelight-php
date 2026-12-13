@@ -12,16 +12,16 @@ fatal_error_backtraces=1
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\Integration\FatalErrorListenerIntegration;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\Integration\FatalErrorListenerIntegration;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
 $vendor = __DIR__;
 
@@ -62,7 +62,7 @@ $client = (new ClientBuilder($options))
     ->setTransport($transport)
     ->getClient();
 
-SentrySdk::getCurrentHub()->bindClient($client);
+MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
 function inner(): void
 {
@@ -79,9 +79,9 @@ function outer(): void
 outer();
 ?>
 --EXPECTF--
-Fatal error: Class Sentry\Tests\TestClass contains 1 abstract method and must therefore be declared abstract or implement the remaining method (JsonSerializable::jsonSerialize) in %s on line %d
+Fatal error: Class MyTraceLight\Tests\TestClass contains 1 abstract method and must therefore be declared abstract or implement the remaining method (JsonSerializable::jsonSerialize) in %s on line %d
 Stack trace:
 %A
 Transport called
-Sentry\Tests\outer
-Sentry\Tests\inner
+MyTraceLight\Tests\outer
+MyTraceLight\Tests\inner

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 /**
- * This enum represents all the possible types of events that a Sentry server
+ * This enum represents all the possible types of events that a MyTraceLight server
  * supports.
  *
  * @author Stefano Arlandini <sarlandini@alice.it>

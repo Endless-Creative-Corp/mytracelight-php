@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpBodyCollector;
-use Sentry\DataCollection\HttpCookieCollector;
-use Sentry\DataCollection\HttpHeaderCollector;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\HttpUrlCollector;
-use Sentry\Event;
-use Sentry\EventType;
-use Sentry\Options;
-use Sentry\OptionsResolver;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
-use Sentry\UserDataBag;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpBodyCollector;
+use MyTraceLight\DataCollection\HttpCookieCollector;
+use MyTraceLight\DataCollection\HttpHeaderCollector;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\HttpUrlCollector;
+use MyTraceLight\Event;
+use MyTraceLight\EventType;
+use MyTraceLight\Options;
+use MyTraceLight\OptionsResolver;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
+use MyTraceLight\UserDataBag;
 
 /**
  * This integration collects information from the request and attaches them to
@@ -69,7 +69,7 @@ final class RequestIntegration implements IntegrationInterface
     public function setupOnce(): void
     {
         Scope::addGlobalEventProcessor(function (Event $event): Event {
-            $currentHub = SentrySdk::getCurrentHub();
+            $currentHub = MyTraceLightSdk::getCurrentHub();
             $integration = $currentHub->getIntegration(self::class);
             $client = $currentHub->getClient();
 

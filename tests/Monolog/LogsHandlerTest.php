@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Monolog;
+namespace MyTraceLight\Tests\Monolog;
 
 use Monolog\Level;
 use Monolog\Logger;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientBuilder;
-use Sentry\Logs\Log;
-use Sentry\Logs\LogLevel;
-use Sentry\Logs\Logs;
-use Sentry\Monolog\LogsHandler;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\Tests\StubTransport;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\Logs\LogLevel;
+use MyTraceLight\Logs\Logs;
+use MyTraceLight\Monolog\LogsHandler;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\Tests\StubTransport;
 
 final class LogsHandlerTest extends TestCase
 {
@@ -29,7 +29,7 @@ final class LogsHandlerTest extends TestCase
         ])->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
     }
 
     /**
@@ -53,7 +53,7 @@ final class LogsHandlerTest extends TestCase
             array_filter(
                 $log->attributes()->toSimpleArray(),
                 static function (string $key) {
-                    // We are not testing Sentry's own attributes here, only the ones the user supplied so filter them out of the expected attributes
+                    // We are not testing MyTraceLight's own attributes here, only the ones the user supplied so filter them out of the expected attributes
                     return !str_starts_with($key, 'sentry.') && $key !== 'server.address';
                 },
                 \ARRAY_FILTER_USE_KEY
@@ -109,7 +109,7 @@ final class LogsHandlerTest extends TestCase
             ->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $this->handleLogAndDrop();
 
@@ -160,7 +160,7 @@ final class LogsHandlerTest extends TestCase
 
     public function testOriginTagNotAppliedWhenUsingDirectly(): void
     {
-        \Sentry\logger()->info('No origin attribute');
+        \MyTraceLight\logger()->info('No origin attribute');
 
         $logs = Logs::getInstance()->aggregator()->all();
         $this->assertCount(1, $logs);
@@ -311,56 +311,56 @@ final class LogsHandlerTest extends TestCase
 
     public static function monologLegacyLevelDataProvider(): iterable
     {
-        yield 'NOTICE threshold drops INFO (both map to sentry info)' => [
+        yield 'NOTICE threshold drops INFO (both map to mytracelight info)' => [
             Logger::NOTICE,
             Logger::INFO,
             0,
             null,
         ];
 
-        yield 'NOTICE threshold keeps NOTICE (mapped to sentry info)' => [
+        yield 'NOTICE threshold keeps NOTICE (mapped to mytracelight info)' => [
             Logger::NOTICE,
             Logger::NOTICE,
             1,
             LogLevel::info(),
         ];
 
-        yield 'NOTICE threshold keeps WARNING (mapped to sentry warn)' => [
+        yield 'NOTICE threshold keeps WARNING (mapped to mytracelight warn)' => [
             Logger::NOTICE,
             Logger::WARNING,
             1,
             LogLevel::warn(),
         ];
 
-        yield 'ALERT threshold drops CRITICAL (both map to sentry fatal)' => [
+        yield 'ALERT threshold drops CRITICAL (both map to mytracelight fatal)' => [
             Logger::ALERT,
             Logger::CRITICAL,
             0,
             null,
         ];
 
-        yield 'ALERT threshold keeps ALERT (mapped to sentry fatal)' => [
+        yield 'ALERT threshold keeps ALERT (mapped to mytracelight fatal)' => [
             Logger::ALERT,
             Logger::ALERT,
             1,
             LogLevel::fatal(),
         ];
 
-        yield 'ALERT threshold keeps EMERGENCY (mapped to sentry fatal)' => [
+        yield 'ALERT threshold keeps EMERGENCY (mapped to mytracelight fatal)' => [
             Logger::ALERT,
             Logger::EMERGENCY,
             1,
             LogLevel::fatal(),
         ];
 
-        yield 'EMERGENCY threshold drops ALERT (both map to sentry fatal)' => [
+        yield 'EMERGENCY threshold drops ALERT (both map to mytracelight fatal)' => [
             Logger::EMERGENCY,
             Logger::ALERT,
             0,
             null,
         ];
 
-        yield 'EMERGENCY threshold keeps EMERGENCY (mapped to sentry fatal)' => [
+        yield 'EMERGENCY threshold keeps EMERGENCY (mapped to mytracelight fatal)' => [
             Logger::EMERGENCY,
             Logger::EMERGENCY,
             1,
@@ -376,56 +376,56 @@ final class LogsHandlerTest extends TestCase
             return;
         }
 
-        yield 'NOTICE threshold drops INFO (both map to sentry info)' => [
+        yield 'NOTICE threshold drops INFO (both map to mytracelight info)' => [
             Level::Notice,
             Level::Info,
             0,
             null,
         ];
 
-        yield 'NOTICE threshold keeps NOTICE (mapped to sentry info)' => [
+        yield 'NOTICE threshold keeps NOTICE (mapped to mytracelight info)' => [
             Level::Notice,
             Level::Notice,
             1,
             LogLevel::info(),
         ];
 
-        yield 'NOTICE threshold keeps WARNING (mapped to sentry warn)' => [
+        yield 'NOTICE threshold keeps WARNING (mapped to mytracelight warn)' => [
             Level::Notice,
             Level::Warning,
             1,
             LogLevel::warn(),
         ];
 
-        yield 'ALERT threshold drops CRITICAL (both map to sentry fatal)' => [
+        yield 'ALERT threshold drops CRITICAL (both map to mytracelight fatal)' => [
             Level::Alert,
             Level::Critical,
             0,
             null,
         ];
 
-        yield 'ALERT threshold keeps ALERT (mapped to sentry fatal)' => [
+        yield 'ALERT threshold keeps ALERT (mapped to mytracelight fatal)' => [
             Level::Alert,
             Level::Alert,
             1,
             LogLevel::fatal(),
         ];
 
-        yield 'ALERT threshold keeps EMERGENCY (mapped to sentry fatal)' => [
+        yield 'ALERT threshold keeps EMERGENCY (mapped to mytracelight fatal)' => [
             Level::Alert,
             Level::Emergency,
             1,
             LogLevel::fatal(),
         ];
 
-        yield 'EMERGENCY threshold drops ALERT (both map to sentry fatal)' => [
+        yield 'EMERGENCY threshold drops ALERT (both map to mytracelight fatal)' => [
             Level::Emergency,
             Level::Alert,
             0,
             null,
         ];
 
-        yield 'EMERGENCY threshold keeps EMERGENCY (mapped to sentry fatal)' => [
+        yield 'EMERGENCY threshold keeps EMERGENCY (mapped to mytracelight fatal)' => [
             Level::Emergency,
             Level::Emergency,
             1,

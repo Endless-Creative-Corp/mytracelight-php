@@ -10,9 +10,9 @@ if (PHP_VERSION_ID < 80100) {
 <?php
 declare(strict_types=1);
 
-use Sentry\ClientBuilder;
-use Sentry\Event;
-use Sentry\SentrySdk;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\Event;
+use MyTraceLight\MyTraceLightSdk;
 
 $vendor = __DIR__;
 while (!file_exists($vendor . '/vendor')) {
@@ -21,7 +21,7 @@ while (!file_exists($vendor . '/vendor')) {
 require $vendor . '/vendor/autoload.php';
 
 $cancellation = new RuntimeException('Request canceled');
-SentrySdk::setCancellationDetector(static function (Throwable $exception) use ($cancellation): bool {
+MyTraceLightSdk::setCancellationDetector(static function (Throwable $exception) use ($cancellation): bool {
     return $exception === $cancellation;
 });
 $client = ClientBuilder::create([

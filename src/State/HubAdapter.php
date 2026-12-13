@@ -2,30 +2,30 @@
 
 declare(strict_types=1);
 
-namespace Sentry\State;
+namespace MyTraceLight\State;
 
-use Sentry\Breadcrumb;
-use Sentry\CheckInStatus;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\EventId;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\MonitorConfig;
-use Sentry\SentrySdk;
-use Sentry\Severity;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\CheckInStatus;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\EventId;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\MonitorConfig;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Severity;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 
 /**
- * An implementation of {@see HubInterface} that uses {@see SentrySdk} internally
+ * An implementation of {@see HubInterface} that uses {@see MyTraceLightSdk} internally
  * to manage the current hub.
  */
 final class HubAdapter implements HubInterface
 {
     /**
-     * @var self|null The single instance which forwards all calls to {@see SentrySdk}
+     * @var self|null The single instance which forwards all calls to {@see MyTraceLightSdk}
      */
     private static $instance;
 
@@ -54,7 +54,7 @@ final class HubAdapter implements HubInterface
      */
     public function getClient(): ?ClientInterface
     {
-        return SentrySdk::getCurrentHub()->getClient();
+        return MyTraceLightSdk::getCurrentHub()->getClient();
     }
 
     /**
@@ -62,7 +62,7 @@ final class HubAdapter implements HubInterface
      */
     public function getLastEventId(): ?EventId
     {
-        return SentrySdk::getCurrentHub()->getLastEventId();
+        return MyTraceLightSdk::getCurrentHub()->getLastEventId();
     }
 
     /**
@@ -70,7 +70,7 @@ final class HubAdapter implements HubInterface
      */
     public function pushScope(): Scope
     {
-        return SentrySdk::getCurrentHub()->pushScope();
+        return MyTraceLightSdk::getCurrentHub()->pushScope();
     }
 
     /**
@@ -78,7 +78,7 @@ final class HubAdapter implements HubInterface
      */
     public function popScope(): bool
     {
-        return SentrySdk::getCurrentHub()->popScope();
+        return MyTraceLightSdk::getCurrentHub()->popScope();
     }
 
     /**
@@ -86,7 +86,7 @@ final class HubAdapter implements HubInterface
      */
     public function withScope(callable $callback)
     {
-        return SentrySdk::getCurrentHub()->withScope($callback);
+        return MyTraceLightSdk::getCurrentHub()->withScope($callback);
     }
 
     /**
@@ -94,7 +94,7 @@ final class HubAdapter implements HubInterface
      */
     public function configureScope(callable $callback): void
     {
-        SentrySdk::getCurrentHub()->configureScope($callback);
+        MyTraceLightSdk::getCurrentHub()->configureScope($callback);
     }
 
     /**
@@ -102,7 +102,7 @@ final class HubAdapter implements HubInterface
      */
     public function bindClient(ClientInterface $client): void
     {
-        SentrySdk::getCurrentHub()->bindClient($client);
+        MyTraceLightSdk::getCurrentHub()->bindClient($client);
     }
 
     /**
@@ -110,7 +110,7 @@ final class HubAdapter implements HubInterface
      */
     public function captureMessage(string $message, ?Severity $level = null, ?EventHint $hint = null): ?EventId
     {
-        return SentrySdk::getCurrentHub()->captureMessage($message, $level, $hint);
+        return MyTraceLightSdk::getCurrentHub()->captureMessage($message, $level, $hint);
     }
 
     /**
@@ -118,7 +118,7 @@ final class HubAdapter implements HubInterface
      */
     public function captureException(\Throwable $exception, ?EventHint $hint = null): ?EventId
     {
-        return SentrySdk::getCurrentHub()->captureException($exception, $hint);
+        return MyTraceLightSdk::getCurrentHub()->captureException($exception, $hint);
     }
 
     /**
@@ -126,7 +126,7 @@ final class HubAdapter implements HubInterface
      */
     public function captureEvent(Event $event, ?EventHint $hint = null): ?EventId
     {
-        return SentrySdk::getCurrentHub()->captureEvent($event, $hint);
+        return MyTraceLightSdk::getCurrentHub()->captureEvent($event, $hint);
     }
 
     /**
@@ -134,7 +134,7 @@ final class HubAdapter implements HubInterface
      */
     public function captureLastError(?EventHint $hint = null): ?EventId
     {
-        return SentrySdk::getCurrentHub()->captureLastError($hint);
+        return MyTraceLightSdk::getCurrentHub()->captureLastError($hint);
     }
 
     /**
@@ -144,7 +144,7 @@ final class HubAdapter implements HubInterface
      */
     public function captureCheckIn(string $slug, CheckInStatus $status, $duration = null, ?MonitorConfig $monitorConfig = null, ?string $checkInId = null): ?string
     {
-        return SentrySdk::getCurrentHub()->captureCheckIn($slug, $status, $duration, $monitorConfig, $checkInId);
+        return MyTraceLightSdk::getCurrentHub()->captureCheckIn($slug, $status, $duration, $monitorConfig, $checkInId);
     }
 
     /**
@@ -152,7 +152,7 @@ final class HubAdapter implements HubInterface
      */
     public function addBreadcrumb(Breadcrumb $breadcrumb): bool
     {
-        return SentrySdk::getCurrentHub()->addBreadcrumb($breadcrumb);
+        return MyTraceLightSdk::getCurrentHub()->addBreadcrumb($breadcrumb);
     }
 
     /**
@@ -160,7 +160,7 @@ final class HubAdapter implements HubInterface
      */
     public function getIntegration(string $className): ?IntegrationInterface
     {
-        return SentrySdk::getCurrentHub()->getIntegration($className);
+        return MyTraceLightSdk::getCurrentHub()->getIntegration($className);
     }
 
     /**
@@ -168,7 +168,7 @@ final class HubAdapter implements HubInterface
      */
     public function startTransaction(TransactionContext $context, array $customSamplingContext = []): Transaction
     {
-        return SentrySdk::getCurrentHub()->startTransaction($context, $customSamplingContext);
+        return MyTraceLightSdk::getCurrentHub()->startTransaction($context, $customSamplingContext);
     }
 
     /**
@@ -176,7 +176,7 @@ final class HubAdapter implements HubInterface
      */
     public function getTransaction(): ?Transaction
     {
-        return SentrySdk::getCurrentHub()->getTransaction();
+        return MyTraceLightSdk::getCurrentHub()->getTransaction();
     }
 
     /**
@@ -184,7 +184,7 @@ final class HubAdapter implements HubInterface
      */
     public function getSpan(): ?Span
     {
-        return SentrySdk::getCurrentHub()->getSpan();
+        return MyTraceLightSdk::getCurrentHub()->getSpan();
     }
 
     /**
@@ -192,7 +192,7 @@ final class HubAdapter implements HubInterface
      */
     public function setSpan(?Span $span): HubInterface
     {
-        return SentrySdk::getCurrentHub()->setSpan($span);
+        return MyTraceLightSdk::getCurrentHub()->setSpan($span);
     }
 
     /**

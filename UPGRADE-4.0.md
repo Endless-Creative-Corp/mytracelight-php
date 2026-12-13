@@ -1,16 +1,16 @@
 # Upgrade 3.x to 4.0
 
-- This version exclusively uses the [envelope endpoint](https://develop.sentry.dev/sdk/envelopes/) to send event data to Sentry.
+- This version exclusively uses the [envelope endpoint](https://develop.sentry.dev/sdk/envelopes/) to send event data to MyTraceLight.
 
-  If you are using [sentry.io](https://sentry.io), no action is needed.
-  If you are using an on-premise/self-hosted installation of Sentry, the minimum requirement is now version `>= v20.6.0`.
+  If you are using [mytracelight.my.id](https://mytracelight.my.id), no action is needed.
+  If you are using an on-premise/self-hosted installation of MyTraceLight, the minimum requirement is now version `>= v20.6.0`.
 
 - Added `ext-curl` as a composer requirement.
 
 - The `IgnoreErrorsIntegration` integration was removed. Use the `ignore_exceptions` option instead.
 
   ```php
-  Sentry\init([
+  MyTraceLight\init([
       'ignore_exceptions' => [BadThingsHappenedException::class],
   ]);
   ```
@@ -43,10 +43,10 @@
 
 - Removed `Options::getSendAttempts/setSendAttempts()`.
 - Removed `Options::isCompressionEnabled/setEnableCompression()`. Use `Options::isHttpCompressionEnabled/setEnableHttpCompression()` instead.
-- Removed `SpanContext::fromTraceparent()`. Use `Sentry\continueTrace()` instead.
-- Removed `TransactionContext::fromSentryTrace()`. Use `Sentry\continueTrace()` instead.
-- Removed `Sentry\Exception\InvalidArgumentException`. Use `\InvalidArgumentException` instead.
-- Removed `Sentry\Exception/ExceptionInterface`.
+- Removed `SpanContext::fromTraceparent()`. Use `MyTraceLight\continueTrace()` instead.
+- Removed `TransactionContext::fromMyTraceLightTrace()`. Use `MyTraceLight\continueTrace()` instead.
+- Removed `MyTraceLight\Exception\InvalidArgumentException`. Use `\InvalidArgumentException` instead.
+- Removed `MyTraceLight\Exception/ExceptionInterface`.
 - Removed `ClientBuilderInterface()`.
 - Removed `ClientBuilder::setSerializer()`.
 - Removed `ClientBuilder::setTransportFactory()`. You can set a custom transport via the `transport` option.

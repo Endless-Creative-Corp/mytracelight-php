@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Sentry\State;
+namespace MyTraceLight\State;
 
 use Psr\Log\NullLogger;
-use Sentry\Attachment\Attachment;
-use Sentry\Breadcrumb;
-use Sentry\CheckIn;
-use Sentry\CheckInStatus;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\EventId;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\MonitorConfig;
-use Sentry\Profiling\ProfileChunk;
-use Sentry\Profiling\Profiles;
-use Sentry\SentrySdk;
-use Sentry\Severity;
-use Sentry\Tracing\SamplingContext;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\Attachment\Attachment;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\CheckIn;
+use MyTraceLight\CheckInStatus;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\EventId;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\MonitorConfig;
+use MyTraceLight\Profiling\ProfileChunk;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Severity;
+use MyTraceLight\Tracing\SamplingContext;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 
 /**
  * This class is a basic implementation of the {@see HubInterface} interface.
@@ -235,7 +235,7 @@ class Hub implements HubInterface
         try {
             $breadcrumb = $beforeBreadcrumbCallback($breadcrumb);
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
@@ -316,7 +316,7 @@ class Hub implements HubInterface
                     $sampleRate = $tracesSampler($samplingContext);
                     $sampleSource = 'config:traces_sampler';
                 } catch (\Throwable $exception) {
-                    if (SentrySdk::isCancellation($exception)) {
+                    if (MyTraceLightSdk::isCancellation($exception)) {
                         throw $exception;
                     }
 
@@ -400,7 +400,7 @@ class Hub implements HubInterface
                     $profilesSampleRate = $profilesSampler($samplingContext);
                     $profilesSampleSource = 'config:profiles_sampler';
                 } catch (\Throwable $exception) {
-                    if (SentrySdk::isCancellation($exception)) {
+                    if (MyTraceLightSdk::isCancellation($exception)) {
                         throw $exception;
                     }
 
@@ -423,7 +423,7 @@ class Hub implements HubInterface
                     $transaction->initProfiler()->start();
                 } catch (\Throwable $exception) {
                     $transaction->detachProfiler();
-                    if (SentrySdk::isCancellation($exception)) {
+                    if (MyTraceLightSdk::isCancellation($exception)) {
                         throw $exception;
                     }
 

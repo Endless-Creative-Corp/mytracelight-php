@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Integration;
+namespace MyTraceLight\Tests\Integration;
 
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Sentry\Integration\EnvironmentIntegration;
-use Sentry\Integration\ErrorListenerIntegration;
-use Sentry\Integration\ExceptionListenerIntegration;
-use Sentry\Integration\FatalErrorListenerIntegration;
-use Sentry\Integration\FrameContextifierIntegration;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\Integration\IntegrationRegistry;
-use Sentry\Integration\ModulesIntegration;
-use Sentry\Integration\RequestIntegration;
-use Sentry\Integration\TransactionIntegration;
-use Sentry\Options;
+use MyTraceLight\Integration\EnvironmentIntegration;
+use MyTraceLight\Integration\ErrorListenerIntegration;
+use MyTraceLight\Integration\ExceptionListenerIntegration;
+use MyTraceLight\Integration\FatalErrorListenerIntegration;
+use MyTraceLight\Integration\FrameContextifierIntegration;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\Integration\IntegrationRegistry;
+use MyTraceLight\Integration\ModulesIntegration;
+use MyTraceLight\Integration\RequestIntegration;
+use MyTraceLight\Integration\TransactionIntegration;
+use MyTraceLight\Options;
 
 final class IntegrationRegistryTest extends TestCase
 {
@@ -66,7 +66,7 @@ final class IntegrationRegistryTest extends TestCase
 
         yield 'No default integrations and no user integrations' => [
             new Options([
-                'dsn' => 'http://public@example.com/sentry/1',
+                'dsn' => 'http://public@example.com/mytracelight/1',
                 'default_integrations' => false,
             ]),
             [],
@@ -74,7 +74,7 @@ final class IntegrationRegistryTest extends TestCase
 
         yield 'Default integrations and no user integrations' => [
             $options = new Options([
-                'dsn' => 'http://public@example.com/sentry/1',
+                'dsn' => 'http://public@example.com/mytracelight/1',
                 'default_integrations' => true,
             ]),
             [
@@ -105,7 +105,7 @@ final class IntegrationRegistryTest extends TestCase
 
         yield 'Default integrations and some user integrations' => [
             $options = new Options([
-                'dsn' => 'http://public@example.com/sentry/1',
+                'dsn' => 'http://public@example.com/mytracelight/1',
                 'default_integrations' => true,
                 'integrations' => [
                     $integration1,
@@ -128,7 +128,7 @@ final class IntegrationRegistryTest extends TestCase
 
         yield 'Default integrations and some user integrations, one of which is also a default integration' => [
             $options = new Options([
-                'dsn' => 'http://public@example.com/sentry/1',
+                'dsn' => 'http://public@example.com/mytracelight/1',
                 'default_integrations' => true,
                 'integrations' => [
                     new TransactionIntegration(),
@@ -150,7 +150,7 @@ final class IntegrationRegistryTest extends TestCase
 
         yield 'Default integrations and one user integration, the ModulesIntegration is also a default integration' => [
             $options = new Options([
-                'dsn' => 'http://public@example.com/sentry/1',
+                'dsn' => 'http://public@example.com/mytracelight/1',
                 'default_integrations' => true,
                 'integrations' => [
                     new ModulesIntegration(),
@@ -193,7 +193,7 @@ final class IntegrationRegistryTest extends TestCase
 
         yield 'Default integrations and a callable as user integrations' => [
             $options = new Options([
-                'dsn' => 'http://public@example.com/sentry/1',
+                'dsn' => 'http://public@example.com/mytracelight/1',
                 'default_integrations' => true,
                 'integrations' => static function (array $defaultIntegrations): array {
                     return $defaultIntegrations;

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Util;
+namespace MyTraceLight\Tests\Util;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Exception\JsonException;
-use Sentry\Tests\Util\Fixtures\JsonSerializableClass;
-use Sentry\Tests\Util\Fixtures\NonBackedEnum;
-use Sentry\Tests\Util\Fixtures\SimpleClass;
-use Sentry\Util\JSON;
+use MyTraceLight\Exception\JsonException;
+use MyTraceLight\Tests\Util\Fixtures\JsonSerializableClass;
+use MyTraceLight\Tests\Util\Fixtures\NonBackedEnum;
+use MyTraceLight\Tests\Util\Fixtures\SimpleClass;
+use MyTraceLight\Util\JSON;
 
 final class JSONTest extends TestCase
 {

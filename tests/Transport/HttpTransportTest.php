@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Transport;
+namespace MyTraceLight\Tests\Transport;
 
 use PHPUnit\Framework\Constraint\StringMatchesFormatDescription;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Sentry\Attachment\Attachment;
-use Sentry\Client;
-use Sentry\Event;
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\HttpClient\Response;
-use Sentry\Options;
-use Sentry\Profiling\Profile;
-use Sentry\SentrySdk;
-use Sentry\Serializer\PayloadSerializerInterface;
-use Sentry\Tests\ClientReport\ClientReportAssertions;
-use Sentry\Tests\StubTransport;
-use Sentry\Tests\TestUtil\ClockMock;
-use Sentry\Transport\HttpTransport;
-use Sentry\Transport\ResultStatus;
+use MyTraceLight\Attachment\Attachment;
+use MyTraceLight\Client;
+use MyTraceLight\Event;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\HttpClient\Response;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\Profile;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Serializer\PayloadSerializerInterface;
+use MyTraceLight\Tests\ClientReport\ClientReportAssertions;
+use MyTraceLight\Tests\StubTransport;
+use MyTraceLight\Tests\TestUtil\ClockMock;
+use MyTraceLight\Transport\HttpTransport;
+use MyTraceLight\Transport\ResultStatus;
 
 final class HttpTransportTest extends TestCase
 {
@@ -165,7 +165,7 @@ final class HttpTransportTest extends TestCase
 
     public function testSendFailsDueToHttpClientException(): void
     {
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
 
@@ -207,7 +207,7 @@ final class HttpTransportTest extends TestCase
 
     public function testRecordsClientReportWhenSerializationFails(): void
     {
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
 
@@ -248,7 +248,7 @@ final class HttpTransportTest extends TestCase
 
     public function testSendFailsDueToCurlError(): void
     {
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
 
@@ -292,7 +292,7 @@ final class HttpTransportTest extends TestCase
      */
     public function testRecordsClientReportForErrorResponse(Response $response): void
     {
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
 
@@ -381,7 +381,7 @@ final class HttpTransportTest extends TestCase
     {
         ClockMock::withClockMock(1644105600);
 
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
 
@@ -427,7 +427,7 @@ final class HttpTransportTest extends TestCase
             ->with($event)
             ->willReturn('{"foo":"bar"}');
 
-        // Sentry replies to rate limited envelopes with a JSON body, which the
+        // MyTraceLight replies to rate limited envelopes with a JSON body, which the
         // default HTTP client exposes as the response error.
         $this->httpClient->expects($this->once())
             ->method('sendRequest')
@@ -464,7 +464,7 @@ final class HttpTransportTest extends TestCase
     {
         ClockMock::withClockMock(1644105600);
 
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
 

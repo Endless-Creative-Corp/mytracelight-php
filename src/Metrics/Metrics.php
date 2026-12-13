@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Metrics;
+namespace MyTraceLight\Metrics;
 
-use Sentry\EventId;
-use Sentry\Tracing\SpanContext;
-use Sentry\Unit;
+use MyTraceLight\EventId;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Unit;
 
-use function Sentry\trace;
+use function MyTraceLight\trace;
 
-class_alias(Unit::class, '\Sentry\Metrics\MetricsUnit');
+class_alias(Unit::class, '\MyTraceLight\Metrics\MetricsUnit');
 
 /**
  * @deprecated use TraceMetrics instead

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Exception;
+namespace MyTraceLight\Exception;
 
 /**
  * This exception is thrown when an issue is preventing the creation of an {@see Event}.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Util;
+namespace MyTraceLight\Util;
 
 /**
  * Creates a new data container for Telemetry data such as Logs or Metrics.

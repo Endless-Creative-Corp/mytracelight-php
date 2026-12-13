@@ -1,6 +1,6 @@
 <?php
 
-namespace Sentry\Tests\Fixtures\code;
+namespace MyTraceLight\Tests\Fixtures\code;
 
 class BrokenClass
 {

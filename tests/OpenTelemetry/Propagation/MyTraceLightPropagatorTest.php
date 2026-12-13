@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\OpenTelemetry\Propagation;
+namespace MyTraceLight\Tests\OpenTelemetry\Propagation;
 
 use OpenTelemetry\API\Instrumentation\ContextKeys;
 use OpenTelemetry\API\Trace\Propagation\TraceContextPropagator;
@@ -14,15 +14,15 @@ use OpenTelemetry\Context\ContextInterface;
 use OpenTelemetry\Context\Propagation\MultiTextMapPropagator;
 use OpenTelemetry\SDK\Trace\Span;
 use PHPUnit\Framework\TestCase;
-use Sentry\OpenTelemetry\Propagation\SentryPropagator;
+use MyTraceLight\OpenTelemetry\Propagation\MyTraceLightPropagator;
 
-class SentryPropagatorTest extends TestCase
+class MyTraceLightPropagatorTest extends TestCase
 {
     private const TRACE_ID_BASE16 = 'ff000000000000000000000000000041';
     private const SPAN_ID_BASE16 = 'ff00000000000041';
-    private const SENTRY_TRACE_HEADER_SAMPLED = self::TRACE_ID_BASE16 . '-' . self::SPAN_ID_BASE16 . '-1';
-    private const SENTRY_TRACE_HEADER_NOT_SAMPLED = self::TRACE_ID_BASE16 . '-' . self::SPAN_ID_BASE16 . '-0';
-    private const SENTRY_TRACE_HEADER_OPTIONAL_SAMPLING = self::TRACE_ID_BASE16 . '-' . self::SPAN_ID_BASE16;
+    private const MYTRACELIGHT_TRACE_HEADER_SAMPLED = self::TRACE_ID_BASE16 . '-' . self::SPAN_ID_BASE16 . '-1';
+    private const MYTRACELIGHT_TRACE_HEADER_NOT_SAMPLED = self::TRACE_ID_BASE16 . '-' . self::SPAN_ID_BASE16 . '-0';
+    private const MYTRACELIGHT_TRACE_HEADER_OPTIONAL_SAMPLING = self::TRACE_ID_BASE16 . '-' . self::SPAN_ID_BASE16;
 
     private const TRACE_PARENT_SAMPLED = '00-' . self::TRACE_ID_BASE16 . '-' . self::SPAN_ID_BASE16 . '-01';
 
@@ -32,14 +32,14 @@ class SentryPropagatorTest extends TestCase
 
     public function testFields(): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
 
         $this->assertSame(['sentry-trace'], $propagator->fields());
     }
 
     public function testInjectEmpty(): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
         $carrier = [];
         $propagator->inject($carrier);
 
@@ -48,7 +48,7 @@ class SentryPropagatorTest extends TestCase
 
     public function testInjectInvalidContext(): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
         $carrier = [];
         $propagator->inject($carrier, null, $this->withSpanContext(SpanContext::getInvalid(), Context::getCurrent()));
 
@@ -60,7 +60,7 @@ class SentryPropagatorTest extends TestCase
      */
     public function testInject(string $traceId, string $spanId, bool $sampled, string $expected): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
         $carrier = [];
         $propagator->inject(
             $carrier,
@@ -80,14 +80,14 @@ class SentryPropagatorTest extends TestCase
     public function injectDataProvider(): array
     {
         return [
-            [self::TRACE_ID_BASE16, self::SPAN_ID_BASE16, true, self::SENTRY_TRACE_HEADER_SAMPLED],
-            [self::TRACE_ID_BASE16, self::SPAN_ID_BASE16, false, self::SENTRY_TRACE_HEADER_NOT_SAMPLED],
+            [self::TRACE_ID_BASE16, self::SPAN_ID_BASE16, true, self::MYTRACELIGHT_TRACE_HEADER_SAMPLED],
+            [self::TRACE_ID_BASE16, self::SPAN_ID_BASE16, false, self::MYTRACELIGHT_TRACE_HEADER_NOT_SAMPLED],
         ];
     }
 
     public function testExtractEmpty(): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
 
         $this->assertEquals(
             Context::getCurrent(),
@@ -100,12 +100,12 @@ class SentryPropagatorTest extends TestCase
      */
     public function testExtractInvalidHeader(string $headerValue): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
 
         $this->assertEquals(
             Context::getCurrent(),
             $propagator->extract([
-                SentryPropagator::SENTRY_TRACE => $headerValue,
+                MyTraceLightPropagator::MYTRACELIGHT_TRACE => $headerValue,
             ])
         );
     }
@@ -125,11 +125,11 @@ class SentryPropagatorTest extends TestCase
     /**
      * @dataProvider extractDataProvider
      */
-    public function testExtract(string $sentryTraceHeader, int $expectedTraceFlags): void
+    public function testExtract(string $mytracelightTraceHeader, int $expectedTraceFlags): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
         $carrier = [
-            SentryPropagator::SENTRY_TRACE => $sentryTraceHeader,
+            MyTraceLightPropagator::MYTRACELIGHT_TRACE => $mytracelightTraceHeader,
         ];
 
         $this->assertEquals(
@@ -143,15 +143,15 @@ class SentryPropagatorTest extends TestCase
         $this->requireOpenTelemetry();
 
         return [
-            [self::SENTRY_TRACE_HEADER_SAMPLED, TraceFlags::SAMPLED],
-            [self::SENTRY_TRACE_HEADER_NOT_SAMPLED, TraceFlags::DEFAULT],
-            [self::SENTRY_TRACE_HEADER_OPTIONAL_SAMPLING, TraceFlags::DEFAULT],
+            [self::MYTRACELIGHT_TRACE_HEADER_SAMPLED, TraceFlags::SAMPLED],
+            [self::MYTRACELIGHT_TRACE_HEADER_NOT_SAMPLED, TraceFlags::DEFAULT],
+            [self::MYTRACELIGHT_TRACE_HEADER_OPTIONAL_SAMPLING, TraceFlags::DEFAULT],
         ];
     }
 
     public function testExtractInvalidOnlyTraceparent(): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
 
         $this->assertEquals(
             Context::getCurrent(),
@@ -163,9 +163,9 @@ class SentryPropagatorTest extends TestCase
 
     public function testExtractWithTraceparentIgnored(): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
         $carrier = [
-            SentryPropagator::SENTRY_TRACE => self::SENTRY_TRACE_HEADER_SAMPLED,
+            MyTraceLightPropagator::MYTRACELIGHT_TRACE => self::MYTRACELIGHT_TRACE_HEADER_SAMPLED,
             TraceContextPropagator::TRACEPARENT => self::TRACE_PARENT_OTHER_SAMPLED,
         ];
 
@@ -175,10 +175,10 @@ class SentryPropagatorTest extends TestCase
         );
     }
 
-    public function testExtractWithSentryTraceIgnored(): void
+    public function testExtractWithMyTraceLightTraceIgnored(): void
     {
         $propagator = new MultiTextMapPropagator([
-            new SentryPropagator(),
+            new MyTraceLightPropagator(),
             new TraceContextPropagator(),
         ]);
 
@@ -186,7 +186,7 @@ class SentryPropagatorTest extends TestCase
         $context = $context->with(ContextKeys::propagator(), $propagator);
 
         $carrier = [
-            SentryPropagator::SENTRY_TRACE => self::SENTRY_TRACE_HEADER_SAMPLED,
+            MyTraceLightPropagator::MYTRACELIGHT_TRACE => self::MYTRACELIGHT_TRACE_HEADER_SAMPLED,
             TraceContextPropagator::TRACEPARENT => self::TRACE_PARENT_OTHER_SAMPLED,
         ];
 
@@ -198,9 +198,9 @@ class SentryPropagatorTest extends TestCase
 
     public function testExtractAndInject(): void
     {
-        $propagator = new SentryPropagator();
+        $propagator = new MyTraceLightPropagator();
         $extractCarrier = [
-            SentryPropagator::SENTRY_TRACE => self::SENTRY_TRACE_HEADER_SAMPLED,
+            MyTraceLightPropagator::MYTRACELIGHT_TRACE => self::MYTRACELIGHT_TRACE_HEADER_SAMPLED,
         ];
 
         $context = $propagator->extract($extractCarrier);

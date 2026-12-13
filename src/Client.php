@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\ClientReport\Reason;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\Integration\IntegrationRegistry;
-use Sentry\Serializer\RepresentationSerializer;
-use Sentry\Serializer\RepresentationSerializerInterface;
-use Sentry\State\Scope;
-use Sentry\Transport\DataCategory;
-use Sentry\Transport\Result;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\Reason;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\Integration\IntegrationRegistry;
+use MyTraceLight\Serializer\RepresentationSerializer;
+use MyTraceLight\Serializer\RepresentationSerializerInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Transport\DataCategory;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\TransportInterface;
 
 /**
  * Default implementation of the {@see ClientInterface} interface.
@@ -23,14 +23,14 @@ use Sentry\Transport\TransportInterface;
 class Client implements ClientInterface
 {
     /**
-     * The version of the protocol to communicate with the Sentry server.
+     * The version of the protocol to communicate with the MyTraceLight server.
      */
     public const PROTOCOL_VERSION = '7';
 
     /**
      * The identifier of the SDK.
      */
-    public const SDK_IDENTIFIER = 'sentry.php';
+    public const SDK_IDENTIFIER = 'mytracelight.php';
 
     /**
      * The version of the SDK.
@@ -71,7 +71,7 @@ class Client implements ClientInterface
     private $stacktraceBuilder;
 
     /**
-     * @var string The Sentry SDK identifier
+     * @var string The MyTraceLight SDK identifier
      */
     private $sdkIdentifier;
 
@@ -85,8 +85,8 @@ class Client implements ClientInterface
      *
      * @param Options                                $options                  The client configuration
      * @param TransportInterface                     $transport                The transport
-     * @param string|null                            $sdkIdentifier            The Sentry SDK identifier
-     * @param string|null                            $sdkVersion               The Sentry SDK version
+     * @param string|null                            $sdkIdentifier            The MyTraceLight SDK identifier
+     * @param string|null                            $sdkVersion               The MyTraceLight SDK version
      * @param RepresentationSerializerInterface|null $representationSerializer The serializer for function arguments
      * @param LoggerInterface|null                   $logger                   The PSR-3 logger
      */
@@ -200,12 +200,12 @@ class Client implements ClientInterface
                 return $event->getId();
             }
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
             $this->logger->error(
-                \sprintf('Failed to send the event to Sentry. Reason: "%s".', $exception->getMessage()),
+                \sprintf('Failed to send the event to MyTraceLight. Reason: "%s".', $exception->getMessage()),
                 ['exception' => $exception, 'event' => $event]
             );
         }
@@ -283,7 +283,7 @@ class Client implements ClientInterface
     }
 
     /**
-     * Assembles an event and prepares it to be sent of to Sentry.
+     * Assembles an event and prepares it to be sent of to MyTraceLight.
      *
      * @param Event          $event The payload that will be converted to an Event
      * @param EventHint|null $hint  May contain additional information about the event
@@ -563,7 +563,7 @@ class Client implements ClientInterface
                 try {
                     return ($this->options->getBeforeSendCallback())($event, $hint);
                 } catch (\Throwable $exception) {
-                    if (SentrySdk::isCancellation($exception)) {
+                    if (MyTraceLightSdk::isCancellation($exception)) {
                         throw $exception;
                     }
 
@@ -575,7 +575,7 @@ class Client implements ClientInterface
                 try {
                     return ($this->options->getBeforeSendTransactionCallback())($event, $hint);
                 } catch (\Throwable $exception) {
-                    if (SentrySdk::isCancellation($exception)) {
+                    if (MyTraceLightSdk::isCancellation($exception)) {
                         throw $exception;
                     }
 
@@ -587,7 +587,7 @@ class Client implements ClientInterface
                 try {
                     return ($this->options->getBeforeSendCheckInCallback())($event, $hint);
                 } catch (\Throwable $exception) {
-                    if (SentrySdk::isCancellation($exception)) {
+                    if (MyTraceLightSdk::isCancellation($exception)) {
                         throw $exception;
                     }
 

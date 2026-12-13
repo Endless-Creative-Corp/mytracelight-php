@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Exception;
+namespace MyTraceLight\Exception;
 
 /**
  * Error that has been captured by the {@see ErrorHandler}, but that was silenced

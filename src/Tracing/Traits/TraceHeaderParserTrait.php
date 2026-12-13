@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing\Traits;
+namespace MyTraceLight\Tracing\Traits;
 
-use Sentry\SentrySdk;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\TraceId;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\TraceId;
 
 /**
  * @internal
@@ -17,12 +17,12 @@ trait TraceHeaderParserTrait
     /**
      * @var string The regex for parsing the sentry-trace header
      */
-    private static $sentryTraceparentHeaderRegex = '/^[ \\t]*(?<trace_id>[0-9a-f]{32})?-?(?<span_id>[0-9a-f]{16})?-?(?<sampled>[01])?[ \\t]*$/i';
+    private static $mytracelightTraceparentHeaderRegex = '/^[ \\t]*(?<trace_id>[0-9a-f]{32})?-?(?<span_id>[0-9a-f]{16})?-?(?<sampled>[01])?[ \\t]*$/i';
 
     /**
      * Parses the sentry-trace and baggage headers and returns the extracted data.
      *
-     * @param string $sentryTrace The sentry-trace header value
+     * @param string $mytracelightTrace The sentry-trace header value
      * @param string $baggage     The baggage header value
      *
      * @return array{
@@ -34,7 +34,7 @@ trait TraceHeaderParserTrait
      *     parentSamplingRate: float|null
      * }
      */
-    protected static function parseTraceAndBaggageHeaders(string $sentryTrace, string $baggage): array
+    protected static function parseTraceAndBaggageHeaders(string $mytracelightTrace, string $baggage): array
     {
         $result = [
             'traceId' => null,
@@ -45,29 +45,29 @@ trait TraceHeaderParserTrait
             'parentSamplingRate' => null,
         ];
 
-        $hasSentryTrace = false;
+        $hasMyTraceLightTrace = false;
         $matches = [];
 
-        if (preg_match(self::$sentryTraceparentHeaderRegex, $sentryTrace, $matches)) {
+        if (preg_match(self::$mytracelightTraceparentHeaderRegex, $mytracelightTrace, $matches)) {
             if (!empty($matches['trace_id'])) {
                 $result['traceId'] = new TraceId($matches['trace_id']);
-                $hasSentryTrace = true;
+                $hasMyTraceLightTrace = true;
             }
 
             if (!empty($matches['span_id'])) {
                 $result['parentSpanId'] = new SpanId($matches['span_id']);
-                $hasSentryTrace = true;
+                $hasMyTraceLightTrace = true;
             }
 
             if (isset($matches['sampled'])) {
                 $result['parentSampled'] = $matches['sampled'] === '1';
-                $hasSentryTrace = true;
+                $hasMyTraceLightTrace = true;
             }
         }
 
         $samplingContext = DynamicSamplingContext::fromHeader($baggage);
 
-        if ($hasSentryTrace && !self::shouldContinueTrace($samplingContext)) {
+        if ($hasMyTraceLightTrace && !self::shouldContinueTrace($samplingContext)) {
             $result['traceId'] = null;
             $result['parentSpanId'] = null;
             $result['parentSampled'] = null;
@@ -75,9 +75,9 @@ trait TraceHeaderParserTrait
             return $result;
         }
 
-        if ($hasSentryTrace) {
+        if ($hasMyTraceLightTrace) {
             // The request comes from an old SDK which does not support Dynamic Sampling.
-            // Propagate the Dynamic Sampling Context as is, but frozen, even without sentry-* entries.
+            // Propagate the Dynamic Sampling Context as is, but frozen, even without mytracelight-* entries.
             if (!$samplingContext->hasEntries()) {
                 $samplingContext->freeze();
             }
@@ -93,7 +93,7 @@ trait TraceHeaderParserTrait
         }
 
         // Store the propagated trace sample rand or generate a new one
-        if ($hasSentryTrace) {
+        if ($hasMyTraceLightTrace) {
             $incomingSampleRand = self::parseSampleRand($samplingContext);
             if ($incomingSampleRand !== null) {
                 $result['sampleRand'] = $incomingSampleRand;
@@ -128,7 +128,7 @@ trait TraceHeaderParserTrait
             }
         }
 
-        $hub = SentrySdk::getCurrentHub();
+        $hub = MyTraceLightSdk::getCurrentHub();
         $client = $hub->getClient();
         if ($client !== null) {
             $client->getOptions()->getLoggerOrNullLogger()->debug(
@@ -142,7 +142,7 @@ trait TraceHeaderParserTrait
 
     private static function shouldContinueTrace(DynamicSamplingContext $samplingContext): bool
     {
-        $hub = SentrySdk::getCurrentHub();
+        $hub = MyTraceLightSdk::getCurrentHub();
         $client = $hub->getClient();
 
         if ($client === null) {

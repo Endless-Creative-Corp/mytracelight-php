@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Fixtures\OpenTelemetry;
+namespace MyTraceLight\Tests\Fixtures\OpenTelemetry;
 
 use GuzzleHttp\Psr7\HttpFactory;
 use Nyholm\Psr7\Factory\Psr17Factory;

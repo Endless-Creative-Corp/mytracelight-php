@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Transport;
+namespace MyTraceLight\Tests\Transport;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\EventType;
-use Sentry\HttpClient\Response;
-use Sentry\Tests\TestUtil\ClockMock;
-use Sentry\Transport\RateLimiter;
+use MyTraceLight\EventType;
+use MyTraceLight\HttpClient\Response;
+use MyTraceLight\Tests\TestUtil\ClockMock;
+use MyTraceLight\Transport\RateLimiter;
 
 /**
  * @group time-sensitive

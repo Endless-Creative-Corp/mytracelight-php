@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Dsn;
+use MyTraceLight\Dsn;
 
 final class DsnTest extends TestCase
 {
@@ -36,13 +36,13 @@ final class DsnTest extends TestCase
     public static function createFromStringDataProvider(): \Generator
     {
         yield [
-            'http://public@example.com/sentry/1',
+            'http://public@example.com/mytracelight/1',
             'http',
             'example.com',
             80,
             'public',
             '1',
-            '/sentry',
+            '/mytracelight',
             null,
         ];
 
@@ -154,18 +154,18 @@ final class DsnTest extends TestCase
         ];
 
         yield 'missing scheme' => [
-            '://public@example.com/sentry/1',
-            'The "://public@example.com/sentry/1" DSN must contain a scheme, a host, a user and a path component.',
+            '://public@example.com/mytracelight/1',
+            'The "://public@example.com/mytracelight/1" DSN must contain a scheme, a host, a user and a path component.',
         ];
 
         yield 'missing public key' => [
-            'http://:secret@example.com/sentry/1',
-            'The "http://:secret@example.com/sentry/1" DSN must contain a scheme, a host, a user and a path component.',
+            'http://:secret@example.com/mytracelight/1',
+            'The "http://:secret@example.com/mytracelight/1" DSN must contain a scheme, a host, a user and a path component.',
         ];
 
         yield 'missing host' => [
-            '/sentry/1',
-            'The "/sentry/1" DSN must contain a scheme, a host, a user and a path component.',
+            '/mytracelight/1',
+            'The "/mytracelight/1" DSN must contain a scheme, a host, a user and a path component.',
         ];
 
         yield 'missing path' => [
@@ -182,8 +182,8 @@ final class DsnTest extends TestCase
     public static function getStoreApiEndpointUrlDataProvider(): \Generator
     {
         yield [
-            'http://public@example.com/sentry/1',
-            'http://example.com/sentry/api/1/store/',
+            'http://public@example.com/mytracelight/1',
+            'http://example.com/mytracelight/api/1/store/',
         ];
 
         yield [
@@ -192,18 +192,18 @@ final class DsnTest extends TestCase
         ];
 
         yield [
-            'http://public@example.com:8080/sentry/1',
-            'http://example.com:8080/sentry/api/1/store/',
+            'http://public@example.com:8080/mytracelight/1',
+            'http://example.com:8080/mytracelight/api/1/store/',
         ];
 
         yield [
-            'https://public@example.com/sentry/1',
-            'https://example.com/sentry/api/1/store/',
+            'https://public@example.com/mytracelight/1',
+            'https://example.com/mytracelight/api/1/store/',
         ];
 
         yield [
-            'https://public@example.com:4343/sentry/1',
-            'https://example.com:4343/sentry/api/1/store/',
+            'https://public@example.com:4343/mytracelight/1',
+            'https://example.com:4343/mytracelight/api/1/store/',
         ];
     }
 
@@ -220,8 +220,8 @@ final class DsnTest extends TestCase
     public static function getCspReportEndpointUrlDataProvider(): \Generator
     {
         yield [
-            'http://public@example.com/sentry/1',
-            'http://example.com/sentry/api/1/security/?sentry_key=public',
+            'http://public@example.com/mytracelight/1',
+            'http://example.com/mytracelight/api/1/security/?sentry_key=public',
         ];
 
         yield [
@@ -230,18 +230,18 @@ final class DsnTest extends TestCase
         ];
 
         yield [
-            'http://public@example.com:8080/sentry/1',
-            'http://example.com:8080/sentry/api/1/security/?sentry_key=public',
+            'http://public@example.com:8080/mytracelight/1',
+            'http://example.com:8080/mytracelight/api/1/security/?sentry_key=public',
         ];
 
         yield [
-            'https://public@example.com/sentry/1',
-            'https://example.com/sentry/api/1/security/?sentry_key=public',
+            'https://public@example.com/mytracelight/1',
+            'https://example.com/mytracelight/api/1/security/?sentry_key=public',
         ];
 
         yield [
-            'https://public@example.com:4343/sentry/1',
-            'https://example.com:4343/sentry/api/1/security/?sentry_key=public',
+            'https://public@example.com:4343/mytracelight/1',
+            'https://example.com:4343/mytracelight/api/1/security/?sentry_key=public',
         ];
     }
 
@@ -258,8 +258,8 @@ final class DsnTest extends TestCase
     public static function getOtlpTracesEndpointUrlDataProvider(): \Generator
     {
         yield [
-            'http://public@example.com/sentry/1',
-            'http://example.com/sentry/api/1/integration/otlp/v1/traces/',
+            'http://public@example.com/mytracelight/1',
+            'http://example.com/mytracelight/api/1/integration/otlp/v1/traces/',
         ];
 
         yield [
@@ -268,18 +268,18 @@ final class DsnTest extends TestCase
         ];
 
         yield [
-            'http://public@example.com:8080/sentry/1',
-            'http://example.com:8080/sentry/api/1/integration/otlp/v1/traces/',
+            'http://public@example.com:8080/mytracelight/1',
+            'http://example.com:8080/mytracelight/api/1/integration/otlp/v1/traces/',
         ];
 
         yield [
-            'https://public@example.com/sentry/1',
-            'https://example.com/sentry/api/1/integration/otlp/v1/traces/',
+            'https://public@example.com/mytracelight/1',
+            'https://example.com/mytracelight/api/1/integration/otlp/v1/traces/',
         ];
 
         yield [
-            'https://public@example.com:4343/sentry/1',
-            'https://example.com:4343/sentry/api/1/integration/otlp/v1/traces/',
+            'https://public@example.com:4343/mytracelight/1',
+            'https://example.com:4343/mytracelight/api/1/integration/otlp/v1/traces/',
         ];
     }
 
@@ -294,12 +294,12 @@ final class DsnTest extends TestCase
     public static function toStringDataProvider(): array
     {
         return [
-            ['http://public@example.com/sentry/1'],
+            ['http://public@example.com/mytracelight/1'],
             ['http://public@example.com/1'],
             ['http://public@o1.example.com/1'],
-            ['http://public@example.com:8080/sentry/1'],
-            ['https://public@example.com/sentry/1'],
-            ['https://public@example.com:4343/sentry/1'],
+            ['http://public@example.com:8080/mytracelight/1'],
+            ['https://public@example.com/mytracelight/1'],
+            ['https://public@example.com:4343/mytracelight/1'],
         ];
     }
 }

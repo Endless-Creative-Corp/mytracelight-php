@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Logs;
+namespace MyTraceLight\Logs;
 
-use Sentry\Attributes\AttributeBag;
+use MyTraceLight\Attributes\AttributeBag;
 
 class Log
 {

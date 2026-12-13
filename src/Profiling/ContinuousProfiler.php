@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Profiling;
+namespace MyTraceLight\Profiling;
 
-use Sentry\ClientInterface;
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\ClientReport\Reason;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Transport\DataCategory;
-use Sentry\Util\SentryUid;
-use Sentry\Util\TelemetryStorage;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\Reason;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Transport\DataCategory;
+use MyTraceLight\Util\MyTraceLightUid;
+use MyTraceLight\Util\TelemetryStorage;
 
 /**
  * @phpstan-import-type ExcimerLogStackEntry from ExcimerLogConverter
@@ -158,7 +158,7 @@ final class ContinuousProfiler
             return;
         }
 
-        $client = SentrySdk::getCurrentHub()->getClient();
+        $client = MyTraceLightSdk::getCurrentHub()->getClient();
         $options = $client !== null ? $client->getOptions() : null;
 
         if ($options !== null && !$this->isSessionEnabled($options)) {
@@ -179,7 +179,7 @@ final class ContinuousProfiler
         // Excimer measures sample timestamps from the construction of the profiler
         $startTimestamp = microtime(true);
         $profiler = new \ExcimerProfiler();
-        $profilerId = SentryUid::generate();
+        $profilerId = MyTraceLightUid::generate();
 
         $profiler->setEventType(\EXCIMER_REAL);
         $profiler->setPeriod(self::SAMPLE_RATE);
@@ -192,7 +192,7 @@ final class ContinuousProfiler
                 /** @var \ExcimerLog $excimerLog */
                 $this->completeChunks($excimerLog);
             } catch (\Throwable $exception) {
-                $client = SentrySdk::getCurrentHub()->getClient();
+                $client = MyTraceLightSdk::getCurrentHub()->getClient();
 
                 if ($client !== null) {
                     $client->getOptions()->getLoggerOrNullLogger()->error('Failed to complete the profile chunks.', ['exception' => $exception]);
@@ -217,7 +217,7 @@ final class ContinuousProfiler
         $this->start();
 
         if ($this->profiler !== null) {
-            $this->activeRootSpans[$spanId] = SentrySdk::getCurrentRuntimeContext()->getId();
+            $this->activeRootSpans[$spanId] = MyTraceLightSdk::getCurrentRuntimeContext()->getId();
         }
     }
 
@@ -292,7 +292,7 @@ final class ContinuousProfiler
         $chunks = $this->clearProfiler();
         $this->activeRootSpans = [];
 
-        $client = SentrySdk::getCurrentHub()->getClient();
+        $client = MyTraceLightSdk::getCurrentHub()->getClient();
         if ($client !== null) {
             $this->sendChunks($client, $chunks);
         }
@@ -362,7 +362,7 @@ final class ContinuousProfiler
             $this->profiler->flush();
         }
 
-        $client = SentrySdk::getCurrentHub()->getClient();
+        $client = MyTraceLightSdk::getCurrentHub()->getClient();
 
         // Without a client the chunks stay pending until they can be sent
         if ($client === null || $this->pendingChunks->isEmpty()) {
@@ -481,7 +481,7 @@ final class ContinuousProfiler
             return;
         }
 
-        $client = SentrySdk::getCurrentHub()->getClient();
+        $client = MyTraceLightSdk::getCurrentHub()->getClient();
         if ($client === null) {
             return;
         }
@@ -510,7 +510,7 @@ final class ContinuousProfiler
                 $client->captureEvent(Event::createProfileChunk()->setProfileChunk($profileChunk));
             }
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 

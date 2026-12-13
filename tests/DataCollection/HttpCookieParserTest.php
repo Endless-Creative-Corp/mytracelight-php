@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\DataCollection\HttpCookieParser;
+use MyTraceLight\DataCollection\HttpCookieParser;
 
 final class HttpCookieParserTest extends TestCase
 {

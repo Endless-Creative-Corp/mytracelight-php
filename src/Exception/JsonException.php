@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Exception;
+namespace MyTraceLight\Exception;
 
 final class JsonException extends \Exception
 {

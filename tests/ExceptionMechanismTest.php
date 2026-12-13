@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\ExceptionMechanism;
+use MyTraceLight\ExceptionMechanism;
 
 final class ExceptionMechanismTest extends TestCase
 {

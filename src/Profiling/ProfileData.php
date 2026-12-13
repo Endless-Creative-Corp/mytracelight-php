@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Profiling;
+namespace MyTraceLight\Profiling;
 
 /**
- * The deduplicated frames, stacks and samples shared by all Sentry profile
+ * The deduplicated frames, stacks and samples shared by all MyTraceLight profile
  * formats.
  *
  * @internal

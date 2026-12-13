@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\State;
+namespace MyTraceLight\Tests\State;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Attachment\Attachment;
-use Sentry\Breadcrumb;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\Options;
-use Sentry\Severity;
-use Sentry\State\Scope;
-use Sentry\Tests\StubLogger;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanContext;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\TraceId;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
-use Sentry\UserDataBag;
+use MyTraceLight\Attachment\Attachment;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\Options;
+use MyTraceLight\Severity;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tests\StubLogger;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
+use MyTraceLight\UserDataBag;
 
 final class ScopeTest extends TestCase
 {
@@ -320,7 +320,7 @@ final class ScopeTest extends TestCase
     public function testSetUserThrowsOnInvalidArgument(): void
     {
         $this->expectException(\TypeError::class);
-        $this->expectExceptionMessage('The $user argument must be either an array or an instance of the "Sentry\UserDataBag" class. Got: "string".');
+        $this->expectExceptionMessage('The $user argument must be either an array or an instance of the "MyTraceLight\UserDataBag" class. Got: "string".');
 
         $scope = new Scope();
         $scope->setUser('foo');

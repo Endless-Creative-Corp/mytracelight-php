@@ -49,7 +49,7 @@ $output = [
 
 file_put_contents(__DIR__ . '/output.json', json_encode($output, \JSON_PRETTY_PRINT));
 
-header('X-Sentry-Test-Server-Status-Code: ' . $status);
+header('X-MyTraceLight-Test-Server-Status-Code: ' . $status);
 
 http_response_code($status);
 

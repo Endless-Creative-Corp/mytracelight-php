@@ -2,31 +2,31 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Monolog;
+namespace MyTraceLight\Monolog;
 
 use Monolog\Handler\AbstractProcessingHandler;
 use Monolog\Logger;
 use Monolog\LogRecord;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 
 /**
- * This Monolog handler logs every message to a Sentry's server using the given
+ * This Monolog handler logs every message to a MyTraceLight's server using the given
  * hub instance.
  *
  * @deprecated since version 4.24. To be removed in version 5.0. Use {@see LogsHandler}
- *             for Sentry logs, {@see ExceptionToSentryIssueHandler} to send Monolog exceptions
- *             to Sentry issues, and {@see LogToSentryIssueHandler}
- *             to send Monolog log messages to Sentry issues.
+ *             for MyTraceLight logs, {@see ExceptionToMyTraceLightIssueHandler} to send Monolog exceptions
+ *             to MyTraceLight issues, and {@see LogToMyTraceLightIssueHandler}
+ *             to send Monolog log messages to MyTraceLight issues.
  *
  * @author Stefano Arlandini <sarlandini@alice.it>
  */
 final class Handler extends AbstractProcessingHandler
 {
     use CompatibilityProcessingHandlerTrait;
-    use SentryContextFlagTrait;
+    use MyTraceLightContextFlagTrait;
 
     private const CONTEXT_EXCEPTION_KEY = 'exception';
 
@@ -59,7 +59,7 @@ final class Handler extends AbstractProcessingHandler
     public function handle($record): bool
     {
         /** @phpstan-ignore-next-line */
-        if (!$this->isHandling($record) || self::isSentryIssueDisabled($record)) {
+        if (!$this->isHandling($record) || self::isMyTraceLightIssueDisabled($record)) {
             return false;
         }
 

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\Event;
-use Sentry\Frame;
-use Sentry\SentrySdk;
-use Sentry\Stacktrace;
-use Sentry\State\Scope;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\Event;
+use MyTraceLight\Frame;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Stacktrace;
+use MyTraceLight\State\Scope;
 
 /**
  * This integration reads excerpts of code around the line that originated an
@@ -51,7 +51,7 @@ final class FrameContextifierIntegration implements IntegrationInterface
     public function setupOnce(): void
     {
         Scope::addGlobalEventProcessor(static function (Event $event): Event {
-            $client = SentrySdk::getCurrentHub()->getClient();
+            $client = MyTraceLightSdk::getCurrentHub()->getClient();
 
             if ($client === null) {
                 return $event;
@@ -188,7 +188,7 @@ final class FrameContextifierIntegration implements IntegrationInterface
 
             $this->excerptCache[$cacheKey] = $frame;
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 

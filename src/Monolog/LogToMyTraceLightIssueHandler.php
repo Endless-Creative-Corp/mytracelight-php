@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Monolog;
+namespace MyTraceLight\Monolog;
 
 use Monolog\Handler\AbstractProcessingHandler;
 use Monolog\Level;
 use Monolog\Logger;
 use Monolog\LogRecord;
 use Psr\Log\LogLevel;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 
 /**
- * This Monolog handler captures log messages as Sentry issues.
+ * This Monolog handler captures log messages as MyTraceLight issues.
  */
-class LogToSentryIssueHandler extends AbstractProcessingHandler
+class LogToMyTraceLightIssueHandler extends AbstractProcessingHandler
 {
     use CompatibilityProcessingHandlerTrait;
-    use SentryContextFlagTrait;
+    use MyTraceLightContextFlagTrait;
 
     private const CONTEXT_EXCEPTION_KEY = 'exception';
 
@@ -51,7 +51,7 @@ class LogToSentryIssueHandler extends AbstractProcessingHandler
     public function handle($record): bool
     {
         /** @phpstan-ignore-next-line */
-        if (!$this->isHandling($record) || self::isSentryIssueDisabled($record) || $this->hasThrowable($record)) {
+        if (!$this->isHandling($record) || self::isMyTraceLightIssueDisabled($record) || $this->hasThrowable($record)) {
             return false;
         }
 

@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\ClientReport\Reason;
-use Sentry\Event;
-use Sentry\EventId;
-use Sentry\Profiling\Profile;
-use Sentry\Profiling\Profiler;
-use Sentry\Profiling\ProfilerInterface;
-use Sentry\Profiling\Profiles;
-use Sentry\SentrySdk;
-use Sentry\State\HubInterface;
-use Sentry\Transport\DataCategory;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\Reason;
+use MyTraceLight\Event;
+use MyTraceLight\EventId;
+use MyTraceLight\Profiling\Profile;
+use MyTraceLight\Profiling\Profiler;
+use MyTraceLight\Profiling\ProfilerInterface;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\Transport\DataCategory;
 
 /**
  * This class stores all the information about a Transaction.
@@ -53,7 +53,7 @@ final class Transaction extends Span
     {
         parent::__construct($context);
 
-        $this->hub = $hub ?? SentrySdk::getCurrentHub();
+        $this->hub = $hub ?? MyTraceLightSdk::getCurrentHub();
         $this->name = $context->getName();
         $this->metadata = $context->getMetadata();
         $this->transaction = $this;
@@ -220,7 +220,7 @@ final class Transaction extends Span
 
             return $this->sampled === true ? $profiler->getProfile() : null;
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 

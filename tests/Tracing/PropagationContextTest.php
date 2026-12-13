@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Options;
-use Sentry\State\Scope;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\TraceId;
+use MyTraceLight\Options;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\TraceId;
 
 final class PropagationContextTest extends TestCase
 {
@@ -27,9 +27,9 @@ final class PropagationContextTest extends TestCase
     /**
      * @dataProvider tracingDataProvider
      */
-    public function testFromHeaders(string $sentryTraceHeader, string $baggageHeader, ?TraceId $expectedTraceId, ?SpanId $expectedParentSpanId, ?bool $expectedDynamicSamplingContextFrozen): void
+    public function testFromHeaders(string $mytracelightTraceHeader, string $baggageHeader, ?TraceId $expectedTraceId, ?SpanId $expectedParentSpanId, ?bool $expectedDynamicSamplingContextFrozen): void
     {
-        $propagationContext = PropagationContext::fromHeaders($sentryTraceHeader, $baggageHeader);
+        $propagationContext = PropagationContext::fromHeaders($mytracelightTraceHeader, $baggageHeader);
 
         $this->assertInstanceOf(TraceId::class, $propagationContext->getTraceId());
         if ($expectedTraceId !== null) {
@@ -49,9 +49,9 @@ final class PropagationContextTest extends TestCase
     /**
      * @dataProvider tracingDataProvider
      */
-    public function testFromEnvironment(string $sentryTrace, string $baggage, ?TraceId $expectedTraceId, ?SpanId $expectedParentSpanId, ?bool $expectedDynamicSamplingContextFrozen): void
+    public function testFromEnvironment(string $mytracelightTrace, string $baggage, ?TraceId $expectedTraceId, ?SpanId $expectedParentSpanId, ?bool $expectedDynamicSamplingContextFrozen): void
     {
-        $propagationContext = PropagationContext::fromEnvironment($sentryTrace, $baggage);
+        $propagationContext = PropagationContext::fromEnvironment($mytracelightTrace, $baggage);
 
         $this->assertInstanceOf(TraceId::class, $propagationContext->getTraceId());
         if ($expectedTraceId !== null) {
@@ -153,7 +153,7 @@ final class PropagationContextTest extends TestCase
         $this->assertLessThan(0.4, $generatedSampleRand);
     }
 
-    public function testSampleRandIsIgnoredWithoutSentryTraceHeader(): void
+    public function testSampleRandIsIgnoredWithoutMyTraceLightTraceHeader(): void
     {
         $propagationContext = PropagationContext::fromHeaders('', 'sentry-sample_rand=-1.0');
         $sampleRand = $propagationContext->getSampleRand();
@@ -201,7 +201,7 @@ final class PropagationContextTest extends TestCase
     {
         $scope = new Scope();
         $options = new Options([
-            'dsn' => 'http://public@example.com/sentry/1',
+            'dsn' => 'http://public@example.com/mytracelight/1',
             'release' => '1.0.0',
             'environment' => 'test',
         ]);

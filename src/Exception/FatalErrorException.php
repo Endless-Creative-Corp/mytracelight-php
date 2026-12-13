@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Exception;
+namespace MyTraceLight\Exception;
 
 /**
  * This exception is thrown when a fatal error occurs.

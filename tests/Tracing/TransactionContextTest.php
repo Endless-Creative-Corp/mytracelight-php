@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Sentry\ClientInterface;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\TraceId;
-use Sentry\Tracing\TransactionContext;
-use Sentry\Tracing\TransactionMetadata;
-use Sentry\Tracing\TransactionSource;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Tracing\TransactionContext;
+use MyTraceLight\Tracing\TransactionMetadata;
+use MyTraceLight\Tracing\TransactionSource;
 
 final class TransactionContextTest extends TestCase
 {
@@ -42,9 +42,9 @@ final class TransactionContextTest extends TestCase
     /**
      * @dataProvider tracingDataProvider
      */
-    public function testFromHeaders(string $sentryTraceHeader, string $baggageHeader, ?SpanId $expectedSpanId, ?TraceId $expectedTraceId, ?bool $expectedParentSampled, ?string $expectedDynamicSamplingContextClass, ?bool $expectedDynamicSamplingContextFrozen): void
+    public function testFromHeaders(string $mytracelightTraceHeader, string $baggageHeader, ?SpanId $expectedSpanId, ?TraceId $expectedTraceId, ?bool $expectedParentSampled, ?string $expectedDynamicSamplingContextClass, ?bool $expectedDynamicSamplingContextFrozen): void
     {
-        $spanContext = TransactionContext::fromHeaders($sentryTraceHeader, $baggageHeader);
+        $spanContext = TransactionContext::fromHeaders($mytracelightTraceHeader, $baggageHeader);
 
         $this->assertEquals($expectedSpanId, $spanContext->getParentSpanId());
         $this->assertEquals($expectedTraceId, $spanContext->getTraceId());
@@ -56,9 +56,9 @@ final class TransactionContextTest extends TestCase
     /**
      * @dataProvider tracingDataProvider
      */
-    public function testFromEnvironment(string $sentryTrace, string $baggage, ?SpanId $expectedSpanId, ?TraceId $expectedTraceId, ?bool $expectedParentSampled, ?string $expectedDynamicSamplingContextClass, ?bool $expectedDynamicSamplingContextFrozen): void
+    public function testFromEnvironment(string $mytracelightTrace, string $baggage, ?SpanId $expectedSpanId, ?TraceId $expectedTraceId, ?bool $expectedParentSampled, ?string $expectedDynamicSamplingContextClass, ?bool $expectedDynamicSamplingContextFrozen): void
     {
-        $spanContext = TransactionContext::fromEnvironment($sentryTrace, $baggage);
+        $spanContext = TransactionContext::fromEnvironment($mytracelightTrace, $baggage);
 
         $this->assertEquals($expectedSpanId, $spanContext->getParentSpanId());
         $this->assertEquals($expectedTraceId, $spanContext->getTraceId());
@@ -157,7 +157,7 @@ final class TransactionContextTest extends TestCase
         $this->assertLessThan(0.4, $generatedSampleRand);
     }
 
-    public function testSampleRandIsIgnoredWithoutSentryTraceHeader(): void
+    public function testSampleRandIsIgnoredWithoutMyTraceLightTraceHeader(): void
     {
         $context = TransactionContext::fromHeaders('', 'sentry-sample_rand=-1.0');
         $sampleRand = $context->getMetadata()->getSampleRand();
@@ -181,7 +181,7 @@ final class TransactionContextTest extends TestCase
         $client->method('getOptions')
             ->willReturn(new Options(['logger' => $logger]));
 
-        SentrySdk::setCurrentHub(new Hub($client));
+        MyTraceLightSdk::setCurrentHub(new Hub($client));
 
         try {
             TransactionContext::fromHeaders(
@@ -189,7 +189,7 @@ final class TransactionContextTest extends TestCase
                 'sentry-sample_rand=-1.0'
             );
         } finally {
-            SentrySdk::setCurrentHub(new Hub());
+            MyTraceLightSdk::setCurrentHub(new Hub());
         }
     }
 
@@ -216,7 +216,7 @@ final class TransactionContextTest extends TestCase
         $this->assertLessThanOrEqual(0.999999, $sampleRand);
     }
 
-    public function testParentSamplingRateIsIgnoredWithoutSentryTraceHeader(): void
+    public function testParentSamplingRateIsIgnoredWithoutMyTraceLightTraceHeader(): void
     {
         $context = TransactionContext::fromHeaders('', 'sentry-sample_rate=1');
 

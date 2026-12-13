@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
-use Sentry\ClientBuilder;
-use Sentry\DataCollection\DataCollectionOptions;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\KeyValueCollectionBehavior;
-use Sentry\Dsn;
-use Sentry\Event;
-use Sentry\HttpClient\HttpClient;
-use Sentry\Options;
-use Sentry\OptionsResolver;
-use Sentry\Serializer\PayloadSerializer;
-use Sentry\Transport\HttpTransport;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\DataCollection\DataCollectionOptions;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\KeyValueCollectionBehavior;
+use MyTraceLight\Dsn;
+use MyTraceLight\Event;
+use MyTraceLight\HttpClient\HttpClient;
+use MyTraceLight\Options;
+use MyTraceLight\OptionsResolver;
+use MyTraceLight\Serializer\PayloadSerializer;
+use MyTraceLight\Transport\HttpTransport;
 
 final class OptionsTest extends TestCase
 {
@@ -276,7 +276,7 @@ final class OptionsTest extends TestCase
 
         yield [
             'dsn',
-            Dsn::createFromString('http://public:secret@example.com/sentry/1'),
+            Dsn::createFromString('http://public:secret@example.com/mytracelight/1'),
             'getDsn',
             null,
         ];
@@ -605,10 +605,10 @@ final class OptionsTest extends TestCase
     public function testDefaultOptionValues(): void
     {
         unset(
-            $_SERVER['SENTRY_DSN'],
-            $_SERVER['SENTRY_ENVIRONMENT'],
-            $_SERVER['SENTRY_RELEASE'],
-            $_SERVER['SENTRY_SPOTLIGHT'],
+            $_SERVER['MYTRACELIGHT_DSN'],
+            $_SERVER['MYTRACELIGHT_ENVIRONMENT'],
+            $_SERVER['MYTRACELIGHT_RELEASE'],
+            $_SERVER['MYTRACELIGHT_SPOTLIGHT'],
             $_SERVER['AWS_LAMBDA_FUNCTION_VERSION']
         );
 
@@ -712,10 +712,10 @@ final class OptionsTest extends TestCase
     public function testAllDefaultValuesPassValidation(): void
     {
         unset(
-            $_SERVER['SENTRY_DSN'],
-            $_SERVER['SENTRY_ENVIRONMENT'],
-            $_SERVER['SENTRY_RELEASE'],
-            $_SERVER['SENTRY_SPOTLIGHT'],
+            $_SERVER['MYTRACELIGHT_DSN'],
+            $_SERVER['MYTRACELIGHT_ENVIRONMENT'],
+            $_SERVER['MYTRACELIGHT_RELEASE'],
+            $_SERVER['MYTRACELIGHT_SPOTLIGHT'],
             $_SERVER['AWS_LAMBDA_FUNCTION_VERSION']
         );
 
@@ -782,13 +782,13 @@ final class OptionsTest extends TestCase
     public static function dsnOptionDataProvider(): \Generator
     {
         yield [
-            'http://public:secret@example.com/sentry/1',
-            Dsn::createFromString('http://public:secret@example.com/sentry/1'),
+            'http://public:secret@example.com/mytracelight/1',
+            Dsn::createFromString('http://public:secret@example.com/mytracelight/1'),
         ];
 
         yield [
-            Dsn::createFromString('http://public:secret@example.com/sentry/1'),
-            Dsn::createFromString('http://public:secret@example.com/sentry/1'),
+            Dsn::createFromString('http://public:secret@example.com/mytracelight/1'),
+            Dsn::createFromString('http://public:secret@example.com/mytracelight/1'),
         ];
 
         yield [
@@ -1183,9 +1183,9 @@ final class OptionsTest extends TestCase
 
     public function testDsnOptionDefaultValueIsGotFromEnvironmentVariable(): void
     {
-        $_SERVER['SENTRY_DSN'] = 'http://public@example.com/1';
+        $_SERVER['MYTRACELIGHT_DSN'] = 'http://public@example.com/1';
 
-        $this->assertEquals(Dsn::createFromString($_SERVER['SENTRY_DSN']), (new Options())->getDsn());
+        $this->assertEquals(Dsn::createFromString($_SERVER['MYTRACELIGHT_DSN']), (new Options())->getDsn());
     }
 
     /**
@@ -1193,7 +1193,7 @@ final class OptionsTest extends TestCase
      */
     public function testInvalidDsnOptionFromEnvironmentVariableFallsBackToNull(): void
     {
-        $_SERVER['SENTRY_DSN'] = 'invalid';
+        $_SERVER['MYTRACELIGHT_DSN'] = 'invalid';
 
         $options = new Options(['logger' => StubLogger::getInstance()]);
 
@@ -1206,7 +1206,7 @@ final class OptionsTest extends TestCase
      */
     public function testEnvironmentOptionDefaultValueIsGotFromEnvironmentVariable(): void
     {
-        $_SERVER['SENTRY_ENVIRONMENT'] = 'test_environment';
+        $_SERVER['MYTRACELIGHT_ENVIRONMENT'] = 'test_environment';
 
         $this->assertSame('test_environment', (new Options())->getEnvironment());
     }
@@ -1216,7 +1216,7 @@ final class OptionsTest extends TestCase
      */
     public function testReleaseOptionDefaultValueIsGotFromEnvironmentVariable(): void
     {
-        $_SERVER['SENTRY_RELEASE'] = '0.0.1';
+        $_SERVER['MYTRACELIGHT_RELEASE'] = '0.0.1';
 
         $this->assertSame('0.0.1', (new Options())->getRelease());
     }
@@ -1234,10 +1234,10 @@ final class OptionsTest extends TestCase
     /**
      * @backupGlobals enabled
      */
-    public function testReleaseOptionDefaultValueIsPreferredFromSentryEnvironmentVariable(): void
+    public function testReleaseOptionDefaultValueIsPreferredFromMyTraceLightEnvironmentVariable(): void
     {
         $_SERVER['AWS_LAMBDA_FUNCTION_VERSION'] = '0.0.3';
-        $_SERVER['SENTRY_RELEASE'] = '0.0.4';
+        $_SERVER['MYTRACELIGHT_RELEASE'] = '0.0.4';
 
         $this->assertSame('0.0.4', (new Options())->getRelease());
     }
@@ -1249,7 +1249,7 @@ final class OptionsTest extends TestCase
      */
     public function testSpotlightOptionDefaultValueIsControlledFromEnvironmentVariable(string $environmentVariableValue, bool $expectedSpotlightEnabled, string $expectedSpotlightUrl): void
     {
-        $_SERVER['SENTRY_SPOTLIGHT'] = $environmentVariableValue;
+        $_SERVER['MYTRACELIGHT_SPOTLIGHT'] = $environmentVariableValue;
 
         $options = new Options();
 
@@ -1295,11 +1295,11 @@ final class OptionsTest extends TestCase
 
     public static function invalidEnvironmentBackedOptionDataProvider(): \Generator
     {
-        yield 'environment' => ['SENTRY_ENVIRONMENT', 'getEnvironment', null];
-        yield 'Sentry release' => ['SENTRY_RELEASE', 'getRelease', null];
+        yield 'environment' => ['MYTRACELIGHT_ENVIRONMENT', 'getEnvironment', null];
+        yield 'MyTraceLight release' => ['MYTRACELIGHT_RELEASE', 'getRelease', null];
         yield 'Lambda release' => ['AWS_LAMBDA_FUNCTION_VERSION', 'getRelease', null];
-        yield 'Spotlight' => ['SENTRY_SPOTLIGHT', 'isSpotlightEnabled', false];
-        yield 'DSN' => ['SENTRY_DSN', 'getDsn', null];
+        yield 'Spotlight' => ['MYTRACELIGHT_SPOTLIGHT', 'isSpotlightEnabled', false];
+        yield 'DSN' => ['MYTRACELIGHT_DSN', 'getDsn', null];
     }
 
     /**
@@ -1307,10 +1307,10 @@ final class OptionsTest extends TestCase
      */
     public function testInvalidEnvironmentBackedOptionsAreSafeDuringClientConstruction(): void
     {
-        $_SERVER['SENTRY_DSN'] = [];
-        $_SERVER['SENTRY_ENVIRONMENT'] = [];
-        $_SERVER['SENTRY_RELEASE'] = [];
-        $_SERVER['SENTRY_SPOTLIGHT'] = [];
+        $_SERVER['MYTRACELIGHT_DSN'] = [];
+        $_SERVER['MYTRACELIGHT_ENVIRONMENT'] = [];
+        $_SERVER['MYTRACELIGHT_RELEASE'] = [];
+        $_SERVER['MYTRACELIGHT_SPOTLIGHT'] = [];
 
         $client = ClientBuilder::create(['logger' => StubLogger::getInstance()])->getClient();
         $options = $client->getOptions();
@@ -1339,10 +1339,10 @@ final class OptionsTest extends TestCase
      */
     public function testExplicitOptionsTakePrecedenceOverEnvironmentBackedOptions(): void
     {
-        $_SERVER['SENTRY_DSN'] = [];
-        $_SERVER['SENTRY_ENVIRONMENT'] = [];
-        $_SERVER['SENTRY_RELEASE'] = [];
-        $_SERVER['SENTRY_SPOTLIGHT'] = [];
+        $_SERVER['MYTRACELIGHT_DSN'] = [];
+        $_SERVER['MYTRACELIGHT_ENVIRONMENT'] = [];
+        $_SERVER['MYTRACELIGHT_RELEASE'] = [];
+        $_SERVER['MYTRACELIGHT_SPOTLIGHT'] = [];
 
         $dsn = Dsn::createFromString('http://public@example.com/1');
         $options = new Options([

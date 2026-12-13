@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\ClientReport;
+namespace MyTraceLight\Tests\ClientReport;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Attachment\Attachment;
-use Sentry\Client;
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\ClientReport\Reason;
-use Sentry\Event;
-use Sentry\Logs\Log;
-use Sentry\Logs\LogLevel;
-use Sentry\Metrics\Types\CounterMetric;
-use Sentry\Metrics\Types\DistributionMetric;
-use Sentry\Options;
-use Sentry\Profiling\Profile;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\Tests\StubLogger;
-use Sentry\Tests\StubTransport;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\TraceId;
-use Sentry\Transport\DataCategory;
-use Sentry\Unit;
+use MyTraceLight\Attachment\Attachment;
+use MyTraceLight\Client;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\Reason;
+use MyTraceLight\Event;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\Logs\LogLevel;
+use MyTraceLight\Metrics\Types\CounterMetric;
+use MyTraceLight\Metrics\Types\DistributionMetric;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\Profile;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\Tests\StubLogger;
+use MyTraceLight\Tests\StubTransport;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Transport\DataCategory;
+use MyTraceLight\Unit;
 
 class ClientReportAggregatorTest extends TestCase
 {
@@ -35,7 +35,7 @@ class ClientReportAggregatorTest extends TestCase
         ini_set('zend.exception_ignore_args', '0');
         StubTransport::$events = [];
         StubLogger::$logs = [];
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'logger' => StubLogger::getInstance(),
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
@@ -82,7 +82,7 @@ class ClientReportAggregatorTest extends TestCase
 
     public function testFlushDoesNotOverwriteLastEventId(): void
     {
-        $hub = SentrySdk::getCurrentHub();
+        $hub = MyTraceLightSdk::getCurrentHub();
         $eventId = $hub->captureMessage('foo');
 
         $this->assertNotNull($eventId);
@@ -116,11 +116,11 @@ class ClientReportAggregatorTest extends TestCase
 
     public function testNegativeQuantityDiscardedWhenNoClientIsBound(): void
     {
-        SentrySdk::setCurrentHub(new Hub());
+        MyTraceLightSdk::setCurrentHub(new Hub());
 
         ClientReportAggregator::getInstance()->add(DataCategory::profile(), Reason::eventProcessor(), -10);
 
-        SentrySdk::setCurrentHub(new Hub(new Client(new Options([
+        MyTraceLightSdk::setCurrentHub(new Hub(new Client(new Options([
             'logger' => StubLogger::getInstance(),
         ]), StubTransport::getInstance())));
 
@@ -226,7 +226,7 @@ class ClientReportAggregatorTest extends TestCase
 
     public function testNothingIsRecordedWhenClientReportsAreDisabled(): void
     {
-        SentrySdk::getCurrentHub()->bindClient(new Client(new Options([
+        MyTraceLightSdk::getCurrentHub()->bindClient(new Client(new Options([
             'send_client_reports' => false,
         ]), StubTransport::getInstance()));
 

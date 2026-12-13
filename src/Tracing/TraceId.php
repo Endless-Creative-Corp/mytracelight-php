@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
-use Sentry\Util\SentryUid;
+use MyTraceLight\Util\MyTraceLightUid;
 
 /**
  * This class represents an trace ID.
@@ -35,7 +35,7 @@ final class TraceId implements \Stringable
      */
     public static function generate(): self
     {
-        return new self(SentryUid::generate());
+        return new self(MyTraceLightUid::generate());
     }
 
     public function __toString(): string

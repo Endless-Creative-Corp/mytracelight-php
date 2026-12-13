@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
-use Sentry\Options;
+use MyTraceLight\Options;
 
 interface OptionAwareIntegrationInterface extends IntegrationInterface
 {

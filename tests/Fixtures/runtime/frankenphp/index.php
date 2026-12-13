@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use Sentry\Event;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
+use MyTraceLight\Event;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
 
-use function Sentry\configureScope;
-use function Sentry\getTraceparent;
-use function Sentry\init;
-use function Sentry\withContext;
+use function MyTraceLight\configureScope;
+use function MyTraceLight\getTraceparent;
+use function MyTraceLight\init;
+use function MyTraceLight\withContext;
 
 require dirname(__DIR__, 4) . '/vendor/autoload.php';
 
@@ -67,7 +67,7 @@ $handler = static function (): void {
 
         header('Content-Type: application/json');
         echo json_encode([
-            'runtime_context_id' => SentrySdk::getCurrentRuntimeContext()->getId(),
+            'runtime_context_id' => MyTraceLightSdk::getCurrentRuntimeContext()->getId(),
             'traceparent' => getTraceparent(),
             'tags' => $tags,
         ]);

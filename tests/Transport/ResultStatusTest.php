@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Transport;
+namespace MyTraceLight\Tests\Transport;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Transport\ResultStatus;
+use MyTraceLight\Transport\ResultStatus;
 
 final class ResultStatusTest extends TestCase
 {

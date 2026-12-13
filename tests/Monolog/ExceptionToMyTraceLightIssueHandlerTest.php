@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Monolog;
+namespace MyTraceLight\Tests\Monolog;
 
 use Monolog\Logger;
 use Monolog\LogRecord;
 use Monolog\Processor\PsrLogMessageProcessor;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\Monolog\ExceptionToSentryIssueHandler;
-use Sentry\State\Hub;
-use Sentry\State\Scope;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\Monolog\ExceptionToMyTraceLightIssueHandler;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\Scope;
 
-final class ExceptionToSentryIssueHandlerTest extends TestCase
+final class ExceptionToMyTraceLightIssueHandlerTest extends TestCase
 {
     /**
      * @dataProvider capturedRecordsDataProvider
@@ -42,7 +42,7 @@ final class ExceptionToSentryIssueHandlerTest extends TestCase
                 null
             );
 
-        $handler = new ExceptionToSentryIssueHandler(new Hub($client, new Scope()));
+        $handler = new ExceptionToMyTraceLightIssueHandler(new Hub($client, new Scope()));
 
         $this->assertTrue($handler->isHandling($record));
         $handler->handle($record);
@@ -58,7 +58,7 @@ final class ExceptionToSentryIssueHandlerTest extends TestCase
             ->method('captureException')
             ->with($this->identicalTo($exception), $this->isInstanceOf(Scope::class), null);
 
-        $handler = new ExceptionToSentryIssueHandler(new Hub($client, new Scope()), Logger::WARNING);
+        $handler = new ExceptionToMyTraceLightIssueHandler(new Hub($client, new Scope()), Logger::WARNING);
         $record = RecordFactory::create(
             'foo bar',
             Logger::WARNING,
@@ -83,7 +83,7 @@ final class ExceptionToSentryIssueHandlerTest extends TestCase
             ->method('captureException')
             ->with($this->identicalTo($exception), $this->isInstanceOf(Scope::class), null);
 
-        $handler = new ExceptionToSentryIssueHandler(new Hub($client, new Scope()), Logger::WARNING, false);
+        $handler = new ExceptionToMyTraceLightIssueHandler(new Hub($client, new Scope()), Logger::WARNING, false);
         $record = RecordFactory::create(
             'foo bar',
             Logger::WARNING,
@@ -119,7 +119,7 @@ final class ExceptionToSentryIssueHandlerTest extends TestCase
                 null
             );
 
-        $handler = new ExceptionToSentryIssueHandler(new Hub($client, new Scope()));
+        $handler = new ExceptionToMyTraceLightIssueHandler(new Hub($client, new Scope()));
         $handler->pushProcessor(new PsrLogMessageProcessor());
 
         $handler->handle(RecordFactory::create(
@@ -146,27 +146,27 @@ final class ExceptionToSentryIssueHandlerTest extends TestCase
         $client->expects($this->never())
             ->method('captureException');
 
-        $handler = new ExceptionToSentryIssueHandler(new Hub($client, new Scope()), Logger::DEBUG, false);
+        $handler = new ExceptionToMyTraceLightIssueHandler(new Hub($client, new Scope()), Logger::DEBUG, false);
 
         $this->assertTrue($handler->isHandling($record));
         $this->assertFalse($handler->handle($record));
     }
 
-    public function testHandleIgnoresRecordsWithSentryDisabledInContext(): void
+    public function testHandleIgnoresRecordsWithMyTraceLightDisabledInContext(): void
     {
         /** @var ClientInterface&MockObject $client */
         $client = $this->createMock(ClientInterface::class);
         $client->expects($this->never())
             ->method('captureException');
 
-        $handler = new ExceptionToSentryIssueHandler(new Hub($client, new Scope()), Logger::DEBUG, false);
+        $handler = new ExceptionToMyTraceLightIssueHandler(new Hub($client, new Scope()), Logger::DEBUG, false);
         $record = RecordFactory::create(
             'foo bar',
             Logger::ERROR,
             'channel.foo',
             [
                 'exception' => new \RuntimeException('boom'),
-                'sentry_ignore' => true,
+                'mytracelight_ignore' => true,
             ],
             []
         );
@@ -184,7 +184,7 @@ final class ExceptionToSentryIssueHandlerTest extends TestCase
         $client->expects($this->never())
             ->method('captureException');
 
-        $handler = new ExceptionToSentryIssueHandler(new Hub($client, new Scope()), Logger::ERROR, false);
+        $handler = new ExceptionToMyTraceLightIssueHandler(new Hub($client, new Scope()), Logger::ERROR, false);
         $record = RecordFactory::create(
             'foo bar',
             Logger::WARNING,
@@ -205,7 +205,7 @@ final class ExceptionToSentryIssueHandlerTest extends TestCase
             $this->markTestSkipped('Test only works for Monolog < 3');
         }
 
-        $handler = new ExceptionToSentryIssueHandler(new Hub($this->createMock(ClientInterface::class), new Scope()), Logger::WARNING);
+        $handler = new ExceptionToMyTraceLightIssueHandler(new Hub($this->createMock(ClientInterface::class), new Scope()), Logger::WARNING);
 
         $this->assertTrue($handler->isHandling(['level' => Logger::WARNING]));
         $this->assertFalse($handler->isHandling(['level' => Logger::INFO]));

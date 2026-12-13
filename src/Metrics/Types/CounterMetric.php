@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Metrics\Types;
+namespace MyTraceLight\Metrics\Types;
 
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\TraceId;
-use Sentry\Unit;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Unit;
 
 /**
  * @internal

@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Client;
-use Sentry\Metrics\MetricsAggregator;
-use Sentry\Metrics\Types\CounterMetric;
-use Sentry\Metrics\Types\DistributionMetric;
-use Sentry\Metrics\Types\GaugeMetric;
-use Sentry\Metrics\Types\Metric;
-use Sentry\Options;
-use Sentry\State\HubAdapter;
-use Sentry\State\Scope;
-use Sentry\Tests\ClientReport\ClientReportAssertions;
+use MyTraceLight\Client;
+use MyTraceLight\Metrics\MetricsAggregator;
+use MyTraceLight\Metrics\Types\CounterMetric;
+use MyTraceLight\Metrics\Types\DistributionMetric;
+use MyTraceLight\Metrics\Types\GaugeMetric;
+use MyTraceLight\Metrics\Types\Metric;
+use MyTraceLight\Options;
+use MyTraceLight\State\HubAdapter;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tests\ClientReport\ClientReportAssertions;
 
-use function Sentry\traceMetrics;
+use function MyTraceLight\traceMetrics;
 
 final class TraceMetricsTest extends TestCase
 {

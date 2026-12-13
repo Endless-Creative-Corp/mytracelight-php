@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Attributes;
+namespace MyTraceLight\Tests\Attributes;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Attributes\Attribute;
-use Sentry\SentrySdk;
-use Sentry\Serializer\SerializableInterface;
+use MyTraceLight\Attributes\Attribute;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Serializer\SerializableInterface;
 
 /**
  * @phpstan-import-type AttributeType from Attribute
@@ -115,7 +115,7 @@ final class AttributeTest extends TestCase
 
         yield [
             new class implements SerializableInterface {
-                public function toSentry(): ?array
+                public function toMyTraceLight(): ?array
                 {
                     return ['foo' => 'bar'];
                 }
@@ -154,11 +154,11 @@ final class AttributeTest extends TestCase
     public function testCancellationWhileConvertingAnAttributePropagates(): void
     {
         $cancellation = new \RuntimeException('Conversion canceled');
-        SentrySdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
+        MyTraceLightSdk::setCancellationDetector(static function (\Throwable $exception) use ($cancellation): bool {
             return $exception === $cancellation;
         });
         $value = $this->createMock(SerializableInterface::class);
-        $value->method('toSentry')->willThrowException($cancellation);
+        $value->method('toMyTraceLight')->willThrowException($cancellation);
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Conversion canceled');

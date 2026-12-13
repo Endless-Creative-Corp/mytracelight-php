@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Tracing\DynamicSamplingContext;
-use Sentry\Tracing\TransactionMetadata;
-use Sentry\Tracing\TransactionSource;
+use MyTraceLight\Tracing\DynamicSamplingContext;
+use MyTraceLight\Tracing\TransactionMetadata;
+use MyTraceLight\Tracing\TransactionSource;
 
 final class TransactionMetadataTest extends TestCase
 {

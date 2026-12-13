@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\State;
+namespace MyTraceLight\State;
 
-use Sentry\ClientInterface;
+use MyTraceLight\ClientInterface;
 
 /**
  * This class holds a pair of client and scope instances for each element in the

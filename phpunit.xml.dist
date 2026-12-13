@@ -42,6 +42,6 @@
     </filter>
 
     <extensions>
-        <extension class="Sentry\Tests\SentrySdkExtension" />
+        <extension class="MyTraceLight\Tests\MyTraceLightSdkExtension" />
     </extensions>
 </phpunit>

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use GuzzleHttp\Psr7\NoSeekStream;
 use GuzzleHttp\Psr7\Response;
@@ -12,15 +12,15 @@ use Psr\Http\Message\MessageInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\UploadedFileInterface;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpBodyCollector;
-use Sentry\DataCollection\HttpBodySourceInterface;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\DataCollection\Psr7MessageBodySource;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\Serializer\PayloadSerializer;
-use Sentry\Util\JSON;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpBodyCollector;
+use MyTraceLight\DataCollection\HttpBodySourceInterface;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\DataCollection\Psr7MessageBodySource;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\PayloadSerializer;
+use MyTraceLight\Util\JSON;
 
 final class HttpBodyCollectorTest extends TestCase
 {

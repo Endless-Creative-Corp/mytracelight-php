@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Logger;
+namespace MyTraceLight\Logger;
 
 class DebugFileLogger extends DebugLogger
 {

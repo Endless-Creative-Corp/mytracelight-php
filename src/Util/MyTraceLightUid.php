@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Util;
+namespace MyTraceLight\Util;
 
 /**
  * @internal
  */
-final class SentryUid
+final class MyTraceLightUid
 {
     /**
-     * Generate a random "Sentry UID", a UUID version 4 without dashes.
+     * Generate a random "MyTraceLight UID", a UUID version 4 without dashes.
      *
      * @copyright Fabien Potencier MIT License https://github.com/symfony/polyfill/blob/main/LICENSE
      */

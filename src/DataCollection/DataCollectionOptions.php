@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
 use Psr\Log\LoggerInterface;
-use Sentry\OptionsResolver;
+use MyTraceLight\OptionsResolver;
 
 /**
  * @phpstan-type KeyValueCollectionConfig array{mode?: 'off'|'denyList'|'allowList', terms?: string[]}

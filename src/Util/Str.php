@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Util;
+namespace MyTraceLight\Util;
 
 /**
  * This class provides some utility methods to work with strings.

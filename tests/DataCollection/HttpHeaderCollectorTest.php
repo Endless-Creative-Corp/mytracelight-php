@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpHeaderCollector;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\Options;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpHeaderCollector;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\Options;
 
 final class HttpHeaderCollectorTest extends TestCase
 {

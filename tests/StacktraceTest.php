@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Frame;
-use Sentry\Options;
-use Sentry\Serializer\RepresentationSerializer;
-use Sentry\Stacktrace;
-use Sentry\StacktraceBuilder;
+use MyTraceLight\Frame;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\RepresentationSerializer;
+use MyTraceLight\Stacktrace;
+use MyTraceLight\StacktraceBuilder;
 
 final class StacktraceTest extends TestCase
 {
@@ -39,18 +39,18 @@ final class StacktraceTest extends TestCase
                 new Frame(__FUNCTION__, __FILE__, __LINE__),
                 10,
             ],
-            '/^Expected an instance of the "Sentry\\\\Frame" class\. Got: "int"\.$/',
+            '/^Expected an instance of the "MyTraceLight\\\\Frame" class\. Got: "int"\.$/',
         ];
 
         yield [
             [(object) []],
-            '/^Expected an instance of the "Sentry\\\\Frame" class\. Got: "stdClass"\.$/',
+            '/^Expected an instance of the "MyTraceLight\\\\Frame" class\. Got: "stdClass"\.$/',
         ];
 
         yield [
             [new class {
             }],
-            '/^Expected an instance of the "Sentry\\\\Frame" class\. Got: "class@anonymous.*"\.$/',
+            '/^Expected an instance of the "MyTraceLight\\\\Frame" class\. Got: "class@anonymous.*"\.$/',
         ];
     }
 

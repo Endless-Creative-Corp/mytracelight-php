@@ -6,12 +6,12 @@ The preferred way of using the SDK is through our "Static API" / global function
 Here is a simple example to get started:
 
 ```php
-\Sentry\init(['dsn' => '___PUBLIC_DSN___' ]);
+\MyTraceLight\init(['dsn' => '___PUBLIC_DSN___' ]);
 
-\Sentry\configureScope(function (\Sentry\State\Scope $scope): void {
+\MyTraceLight\configureScope(function (\MyTraceLight\State\Scope $scope): void {
      $scope->setTag('page_locale', 'de-at');
      $scope->setUser(['email' => 'john.doe@example.com']);
-     $scope->setLevel(\Sentry\Severity::warning());
+     $scope->setLevel(\MyTraceLight\Severity::warning());
      $scope->setExtra('character_name', 'Mighty Fighter');
 });
 
@@ -19,17 +19,17 @@ Here is a simple example to get started:
 try {
     thisFunctionThrows(); // -> throw new \Exception('foo bar');
 } catch (\Exception $exception) {
-    \Sentry\captureException($exception);
+    \MyTraceLight\captureException($exception);
 }
 
-\Sentry\addBreadcrumb(new Breadcrumb(Breadcrumb::LEVEL_ERROR, Breadcrumb::TYPE_ERROR, 'error_reporting', 'Message'));
+\MyTraceLight\addBreadcrumb(new Breadcrumb(Breadcrumb::LEVEL_ERROR, Breadcrumb::TYPE_ERROR, 'error_reporting', 'Message'));
 ```
 
-The call to `\Sentry\init()` sets up global exception/error handlers and any uncaught error will be sent to Sentry.
-Version `>= 2.0` conforms to the [Unified SDK API](https://docs.sentry.io/development/sdk-dev/unified-api/).
+The call to `\MyTraceLight\init()` sets up global exception/error handlers and any uncaught error will be sent to MyTraceLight.
+Version `>= 2.0` conforms to the [Unified SDK API](https://docs.mytracelight.my.id/development/sdk-dev/unified-api/).
 It has a fundamentally different concept, it's no longer recommended to just use a `Client` unless you really know what you are doing.
 
-Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platform=php) to get a full overview.
+Please visit [our docs](https://docs.mytracelight.my.id/error-reporting/quickstart/?platform=php) to get a full overview.
 
 ### Client options
 
@@ -162,7 +162,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
+  use MyTraceLight\State\Hub;
 
   $options = Hub::getCurrent()->getClient()->getOptions();
 
@@ -184,7 +184,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
+  use MyTraceLight\State\Hub;
 
   $options = Hub::getCurrent()->getClient()->getOptions();
 
@@ -208,7 +208,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
+  use MyTraceLight\State\Hub;
 
   $options = Hub::getCurrent()->getClient()->getOptions();
 
@@ -230,7 +230,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
+  use MyTraceLight\State\Hub;
 
   $options = Hub::getCurrent()->getClient()->getOptions();
 
@@ -252,7 +252,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
+  use MyTraceLight\State\Hub;
 
   $options = Hub::getCurrent()->getClient()->getOptions();
 
@@ -274,7 +274,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
+  use MyTraceLight\State\Hub;
 
   $options = Hub::getCurrent()->getClient()->getOptions();
 
@@ -293,7 +293,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
+  use MyTraceLight\State\Hub;
 
   $options = Hub::getCurrent()->getClient()->getOptions();
 
@@ -461,7 +461,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
 
 - The method `Raven_Client::setProcessors` has been removed.
 
-- The method `Raven_Client::getLastSentryError` has been removed.
+- The method `Raven_Client::getLastMyTraceLightError` has been removed.
 
 - The method `Raven_Client::getShutdownFunctionHasBeenSet` has been removed.
 
@@ -480,7 +480,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\ClientBuilder;
+  use MyTraceLight\ClientBuilder;
 
   $clientBuilder = ClientBuilder::create();
   $clientBuilder->setSerializer(...);
@@ -499,7 +499,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\ClientBuilder;
+  use MyTraceLight\ClientBuilder;
 
   $clientBuilder = ClientBuilder::create();
   $clientBuilder->setRepresentationSerializer(...);
@@ -521,8 +521,8 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
-  use Sentry\State\Scope;
+  use MyTraceLight\State\Hub;
+  use MyTraceLight\State\Scope;
 
   Hub::getCurrent()->configureScope(function (Scope $scope): void {
       $scope->setUser(['email' => 'foo@example.com']);
@@ -541,8 +541,8 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
-  use Sentry\State\Scope;
+  use MyTraceLight\State\Hub;
+  use MyTraceLight\State\Scope;
 
   Hub::getCurrent()->configureScope(function (Scope $scope): void {
       $scope->setTag('tag_name', 'tag_value');
@@ -561,8 +561,8 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\State\Hub;
-  use Sentry\State\Scope;
+  use MyTraceLight\State\Hub;
+  use MyTraceLight\State\Scope;
 
   Hub::getCurrent()->configureScope(function (Scope $scope): void {
       $scope->setExtra('extra_key', 'extra_value');
@@ -627,7 +627,7 @@ Please visit [our docs](https://docs.sentry.io/error-reporting/quickstart/?platf
   After:
 
   ```php
-  use Sentry\ErrorHandler;
+  use MyTraceLight\ErrorHandler;
 
   ErrorHandler::register(function (\Throwable $exception): void {
       // ...

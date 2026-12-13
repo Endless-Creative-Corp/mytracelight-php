@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Util\Fixtures;
+namespace MyTraceLight\Tests\Util\Fixtures;
 
 class SimpleClass
 {

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Options;
-use Sentry\Serializer\RepresentationSerializer;
-use Sentry\StacktraceBuilder;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\RepresentationSerializer;
+use MyTraceLight\StacktraceBuilder;
 
 final class StacktraceBuilderTest extends TestCase
 {

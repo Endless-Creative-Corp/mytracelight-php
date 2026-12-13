@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Metrics;
+namespace MyTraceLight\Metrics;
 
-use Sentry\Client;
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\ClientReport\Reason;
-use Sentry\Event;
-use Sentry\EventId;
-use Sentry\Metrics\Types\CounterMetric;
-use Sentry\Metrics\Types\DistributionMetric;
-use Sentry\Metrics\Types\GaugeMetric;
-use Sentry\Metrics\Types\Metric;
-use Sentry\SentrySdk;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\Tracing\SpanId;
-use Sentry\Tracing\TraceId;
-use Sentry\Transport\DataCategory;
-use Sentry\Unit;
-use Sentry\Util\TelemetryStorage;
+use MyTraceLight\Client;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\Reason;
+use MyTraceLight\Event;
+use MyTraceLight\EventId;
+use MyTraceLight\Metrics\Types\CounterMetric;
+use MyTraceLight\Metrics\Types\DistributionMetric;
+use MyTraceLight\Metrics\Types\GaugeMetric;
+use MyTraceLight\Metrics\Types\Metric;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\SpanId;
+use MyTraceLight\Tracing\TraceId;
+use MyTraceLight\Transport\DataCategory;
+use MyTraceLight\Unit;
+use MyTraceLight\Util\TelemetryStorage;
 
 /**
  * @internal
@@ -54,7 +54,7 @@ final class MetricsAggregator
         array $attributes,
         ?Unit $unit
     ): void {
-        $hub = SentrySdk::getCurrentHub();
+        $hub = MyTraceLightSdk::getCurrentHub();
         $client = $hub->getClient();
         $metricFlushThreshold = null;
 
@@ -142,7 +142,7 @@ final class MetricsAggregator
                     return;
                 }
             } catch (\Throwable $exception) {
-                if (SentrySdk::isCancellation($exception)) {
+                if (MyTraceLightSdk::isCancellation($exception)) {
                     throw $exception;
                 }
 
@@ -173,7 +173,7 @@ final class MetricsAggregator
             return null;
         }
 
-        $hub = $hub ?? SentrySdk::getCurrentHub();
+        $hub = $hub ?? MyTraceLightSdk::getCurrentHub();
         $event = Event::createMetrics()->setMetrics($this->metrics->drain());
 
         return $hub->captureEvent($event);

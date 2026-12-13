@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
-use Sentry\Util\SentryUid;
+use MyTraceLight\Util\MyTraceLightUid;
 
 final class CheckIn
 {
@@ -58,7 +58,7 @@ final class CheckIn
         $this->setMonitorSlug($monitorSlug);
         $this->setStatus($status);
 
-        $this->setId($id ?? SentryUid::generate());
+        $this->setId($id ?? MyTraceLightUid::generate());
         $this->setRelease($release ?? '');
         $this->setEnvironment($environment ?? Event::DEFAULT_ENVIRONMENT);
         $this->setDuration($duration);

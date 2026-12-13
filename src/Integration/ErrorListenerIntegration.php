@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
-use Sentry\ErrorHandler;
-use Sentry\Exception\SilencedErrorException;
-use Sentry\Options;
-use Sentry\SentrySdk;
+use MyTraceLight\ErrorHandler;
+use MyTraceLight\Exception\SilencedErrorException;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
 
 /**
  * This integration hooks into the global error handlers and emits events to
- * Sentry.
+ * MyTraceLight.
  */
 final class ErrorListenerIntegration extends AbstractErrorListenerIntegration implements OptionAwareIntegrationInterface
 {
@@ -33,7 +33,7 @@ final class ErrorListenerIntegration extends AbstractErrorListenerIntegration im
         ErrorHandler::registerOnceErrorHandler($this->options)
                     ->addErrorHandlerListener(
                         static function (\ErrorException $exception): void {
-                            $currentHub = SentrySdk::getCurrentHub();
+                            $currentHub = MyTraceLightSdk::getCurrentHub();
                             $integration = $currentHub->getIntegration(self::class);
                             $client = $currentHub->getClient();
 

@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Profiling;
+namespace MyTraceLight\Tests\Profiling;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Client;
-use Sentry\Context\OsContext;
-use Sentry\Context\RuntimeContext;
-use Sentry\Event;
-use Sentry\EventId;
-use Sentry\Options;
-use Sentry\Profiling\Profile;
-use Sentry\SentrySdk;
-use Sentry\Tests\ClientReport\ClientReportAssertions;
-use Sentry\Tests\StubTransport;
+use MyTraceLight\Client;
+use MyTraceLight\Context\OsContext;
+use MyTraceLight\Context\RuntimeContext;
+use MyTraceLight\Event;
+use MyTraceLight\EventId;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\Profile;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Tests\ClientReport\ClientReportAssertions;
+use MyTraceLight\Tests\StubTransport;
 
 final class ProfileTest extends TestCase
 {
@@ -25,7 +25,7 @@ final class ProfileTest extends TestCase
      */
     public function testGetFormattedDataRecordsDiscardedProfile(Event $event, ?array $excimerLog, float $startTimeStamp, string $expectedReason): void
     {
-        SentrySdk::init()->bindClient(new Client(new Options([
+        MyTraceLightSdk::init()->bindClient(new Client(new Options([
             'send_client_reports' => true,
         ]), StubTransport::getInstance()));
 

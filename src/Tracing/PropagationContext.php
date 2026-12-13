@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
-use Sentry\SentrySdk;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\Tracing\Traits\TraceHeaderParserTrait;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\Traits\TraceHeaderParserTrait;
 
 final class PropagationContext
 {
@@ -61,14 +61,14 @@ final class PropagationContext
         return $context;
     }
 
-    public static function fromHeaders(string $sentryTraceHeader, string $baggageHeader): self
+    public static function fromHeaders(string $mytracelightTraceHeader, string $baggageHeader): self
     {
-        return self::parseTraceparentAndBaggage($sentryTraceHeader, $baggageHeader);
+        return self::parseTraceparentAndBaggage($mytracelightTraceHeader, $baggageHeader);
     }
 
-    public static function fromEnvironment(string $sentryTrace, string $baggage): self
+    public static function fromEnvironment(string $mytracelightTrace, string $baggage): self
     {
-        return self::parseTraceparentAndBaggage($sentryTrace, $baggage);
+        return self::parseTraceparentAndBaggage($mytracelightTrace, $baggage);
     }
 
     /**
@@ -95,7 +95,7 @@ final class PropagationContext
     public function toBaggage(?HubInterface $hub = null): string
     {
         if ($this->dynamicSamplingContext === null) {
-            $hub = $hub ?? SentrySdk::getCurrentHub();
+            $hub = $hub ?? MyTraceLightSdk::getCurrentHub();
             $client = $hub->getClient();
 
             if ($client !== null) {

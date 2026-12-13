@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\ClientReport;
+namespace MyTraceLight\ClientReport;
 
 class Reason
 {

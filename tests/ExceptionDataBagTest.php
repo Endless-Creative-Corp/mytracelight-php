@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\ExceptionDataBag;
-use Sentry\ExceptionMechanism;
-use Sentry\Frame;
-use Sentry\Stacktrace;
+use MyTraceLight\ExceptionDataBag;
+use MyTraceLight\ExceptionMechanism;
+use MyTraceLight\Frame;
+use MyTraceLight\Stacktrace;
 
 final class ExceptionDataBagTest extends TestCase
 {

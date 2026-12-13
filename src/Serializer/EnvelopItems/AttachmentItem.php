@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Serializer\EnvelopItems;
+namespace MyTraceLight\Serializer\EnvelopItems;
 
-use Sentry\Attachment\Attachment;
-use Sentry\Util\JSON;
+use MyTraceLight\Attachment\Attachment;
+use MyTraceLight\Util\JSON;
 
 class AttachmentItem
 {

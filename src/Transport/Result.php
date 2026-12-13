@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Transport;
+namespace MyTraceLight\Transport;
 
-use Sentry\Event;
+use MyTraceLight\Event;
 
 /**
  * This class contains the details of the sending operation of an event, e.g.

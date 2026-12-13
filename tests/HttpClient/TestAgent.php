@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\HttpClient;
+namespace MyTraceLight\Tests\HttpClient;
 
 /**
  * This is a test agent that can be used to test the AgentClient.
@@ -47,7 +47,7 @@ trait TestAgent
             throw new \RuntimeException('There is already a test agent instance running.');
         }
 
-        $outputFile = tempnam(sys_get_temp_dir(), 'sentry-agent-client-output-');
+        $outputFile = tempnam(sys_get_temp_dir(), 'mytracelight-agent-client-output-');
 
         if ($outputFile === false) {
             throw new \RuntimeException('Failed to create the output file for the test agent.');

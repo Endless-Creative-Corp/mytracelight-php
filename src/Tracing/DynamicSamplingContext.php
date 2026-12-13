@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
-use Sentry\Options;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
+use MyTraceLight\Options;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
 
 /**
  * This class represents the Dynamic Sampling Context (dsc).
@@ -15,7 +15,7 @@ use Sentry\State\Scope;
  */
 final class DynamicSamplingContext
 {
-    private const SENTRY_ENTRY_PREFIX = 'sentry-';
+    private const MYTRACELIGHT_ENTRY_PREFIX = 'sentry-';
 
     /**
      * @var array<string, string> The dsc entries
@@ -135,14 +135,14 @@ final class DynamicSamplingContext
             $key = trim($key);
             $value = trim($value);
 
-            if (strncmp($key, self::SENTRY_ENTRY_PREFIX, \strlen(self::SENTRY_ENTRY_PREFIX)) === 0) {
-                $samplingContext->set(rawurldecode(substr($key, \strlen(self::SENTRY_ENTRY_PREFIX))), rawurldecode($value));
+            if (strncmp($key, self::MYTRACELIGHT_ENTRY_PREFIX, \strlen(self::MYTRACELIGHT_ENTRY_PREFIX)) === 0) {
+                $samplingContext->set(rawurldecode(substr($key, \strlen(self::MYTRACELIGHT_ENTRY_PREFIX))), rawurldecode($value));
             }
         }
 
-        // Once we receive a baggage header with Sentry entries from an upstream SDK,
+        // Once we receive a baggage header with MyTraceLight entries from an upstream SDK,
         // we freeze the contents so it cannot be mutated anymore by this SDK.
-        // It should only be propagated to the next downstream SDK or the Sentry server itself.
+        // It should only be propagated to the next downstream SDK or the MyTraceLight server itself.
         $samplingContext->isFrozen = $samplingContext->hasEntries();
 
         return $samplingContext;
@@ -237,7 +237,7 @@ final class DynamicSamplingContext
         $result = [];
 
         foreach ($this->entries as $key => $value) {
-            $result[] = rawurlencode(self::SENTRY_ENTRY_PREFIX . $key) . '=' . rawurlencode($value);
+            $result[] = rawurlencode(self::MYTRACELIGHT_ENTRY_PREFIX . $key) . '=' . rawurlencode($value);
         }
 
         return implode(',', $result);

@@ -6,11 +6,11 @@ when inside an application with an autoloader that throws, like Yii or Magento (
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\Options;
-use Sentry\Serializer\Serializer;
-use Sentry\Tests\Fixtures\code\BrokenClass;
+use MyTraceLight\Options;
+use MyTraceLight\Serializer\Serializer;
+use MyTraceLight\Tests\Fixtures\code\BrokenClass;
 
 $vendor = __DIR__;
 

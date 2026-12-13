@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
 use Psr\Log\LoggerInterface;
-use Sentry\Options;
+use MyTraceLight\Options;
 
 /**
  * @internal

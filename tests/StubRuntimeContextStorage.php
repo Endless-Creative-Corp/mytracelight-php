@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\State\RuntimeContext;
-use Sentry\State\RuntimeContextStorageInterface;
+use MyTraceLight\State\RuntimeContext;
+use MyTraceLight\State\RuntimeContextStorageInterface;
 
 /**
  * Models independently selectable execution slots, contexts shared between executions and

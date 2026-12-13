@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Attachment;
+namespace MyTraceLight\Attachment;
 
 abstract class Attachment
 {

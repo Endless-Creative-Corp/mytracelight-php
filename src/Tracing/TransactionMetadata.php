@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
 final class TransactionMetadata
 {

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Integration;
+namespace MyTraceLight\Integration;
 
-use Sentry\ErrorHandler;
-use Sentry\SentrySdk;
+use MyTraceLight\ErrorHandler;
+use MyTraceLight\MyTraceLightSdk;
 
 /**
  * This integration hooks into the global error handlers and emits events to
- * Sentry.
+ * MyTraceLight.
  */
 final class ExceptionListenerIntegration extends AbstractErrorListenerIntegration
 {
@@ -20,7 +20,7 @@ final class ExceptionListenerIntegration extends AbstractErrorListenerIntegratio
     {
         $errorHandler = ErrorHandler::registerOnceExceptionHandler();
         $errorHandler->addExceptionHandlerListener(static function (\Throwable $exception): void {
-            $currentHub = SentrySdk::getCurrentHub();
+            $currentHub = MyTraceLightSdk::getCurrentHub();
             $integration = $currentHub->getIntegration(self::class);
 
             // The client bound to the current hub, if any, could not have this

@@ -12,10 +12,10 @@ fatal_error_backtraces=1
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
-use Sentry\ErrorHandler;
-use Sentry\Exception\FatalErrorException;
+use MyTraceLight\ErrorHandler;
+use MyTraceLight\Exception\FatalErrorException;
 
 $vendor = __DIR__;
 
@@ -51,9 +51,9 @@ function outer(): void
 outer();
 ?>
 --EXPECTF--
-Fatal error: Class Sentry\Tests\TestClass contains 1 abstract method and must therefore be declared abstract or implement the remaining method (JsonSerializable::jsonSerialize) in %s on line %d
+Fatal error: Class MyTraceLight\Tests\TestClass contains 1 abstract method and must therefore be declared abstract or implement the remaining method (JsonSerializable::jsonSerialize) in %s on line %d
 Stack trace:
 %A
 Fatal error listener called
-Sentry\Tests\inner
-Sentry\Tests\outer
+MyTraceLight\Tests\inner
+MyTraceLight\Tests\outer

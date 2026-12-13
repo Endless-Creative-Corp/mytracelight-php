@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\HttpClient;
+namespace MyTraceLight\Tests\HttpClient;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\HttpClient\Response;
+use MyTraceLight\HttpClient\Response;
 
 final class ResponseTest extends TestCase
 {

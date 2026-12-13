@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\DataCollection\DatabaseDataCollector;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\Options;
+use MyTraceLight\DataCollection\DatabaseDataCollector;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\Options;
 
 final class DatabaseDataCollectorTest extends TestCase
 {

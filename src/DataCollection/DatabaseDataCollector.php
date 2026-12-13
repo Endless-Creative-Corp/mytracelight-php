@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
-use Sentry\Serializer\Serializer;
+use MyTraceLight\Serializer\Serializer;
 
 final class DatabaseDataCollector
 {

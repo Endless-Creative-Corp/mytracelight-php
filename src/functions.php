@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 use Psr\Log\LoggerInterface;
-use Sentry\Attachment\Attachment;
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\Integration\IntegrationInterface;
-use Sentry\Integration\OTLPIntegration;
-use Sentry\Logs\Logs;
-use Sentry\Metrics\Metrics;
-use Sentry\Metrics\TraceMetrics;
-use Sentry\Profiling\Profiles;
-use Sentry\State\HubInterface;
-use Sentry\State\Scope;
-use Sentry\Tracing\PropagationContext;
-use Sentry\Tracing\SpanContext;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\Attachment\Attachment;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\Integration\OTLPIntegration;
+use MyTraceLight\Logs\Logs;
+use MyTraceLight\Metrics\Metrics;
+use MyTraceLight\Metrics\TraceMetrics;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\PropagationContext;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
+use MyTraceLight\Transport\TransportInterface;
 
 /**
  * Creates a new Client and Hub which will be set as current.
@@ -103,11 +103,11 @@ function init(array $options = []): void
 {
     $client = ClientBuilder::create($options)->getClient();
 
-    SentrySdk::init()->bindClient($client);
+    MyTraceLightSdk::init()->bindClient($client);
 }
 
 /**
- * Captures a message event and sends it to Sentry.
+ * Captures a message event and sends it to MyTraceLight.
  *
  * @param string         $message The message
  * @param Severity|null  $level   The severity level of the message
@@ -115,18 +115,18 @@ function init(array $options = []): void
  */
 function captureMessage(string $message, ?Severity $level = null, ?EventHint $hint = null): ?EventId
 {
-    return SentrySdk::getCurrentHub()->captureMessage($message, $level, $hint);
+    return MyTraceLightSdk::getCurrentHub()->captureMessage($message, $level, $hint);
 }
 
 /**
- * Captures an exception event and sends it to Sentry.
+ * Captures an exception event and sends it to MyTraceLight.
  *
  * @param \Throwable     $exception The exception
  * @param EventHint|null $hint      Object that can contain additional information about the event
  */
 function captureException(\Throwable $exception, ?EventHint $hint = null): ?EventId
 {
-    return SentrySdk::getCurrentHub()->captureException($exception, $hint);
+    return MyTraceLightSdk::getCurrentHub()->captureException($exception, $hint);
 }
 
 /**
@@ -137,7 +137,7 @@ function captureException(\Throwable $exception, ?EventHint $hint = null): ?Even
  */
 function captureEvent(Event $event, ?EventHint $hint = null): ?EventId
 {
-    return SentrySdk::getCurrentHub()->captureEvent($event, $hint);
+    return MyTraceLightSdk::getCurrentHub()->captureEvent($event, $hint);
 }
 
 /**
@@ -147,11 +147,11 @@ function captureEvent(Event $event, ?EventHint $hint = null): ?EventId
  */
 function captureLastError(?EventHint $hint = null): ?EventId
 {
-    return SentrySdk::getCurrentHub()->captureLastError($hint);
+    return MyTraceLightSdk::getCurrentHub()->captureLastError($hint);
 }
 
 /**
- * Captures a check-in and sends it to Sentry.
+ * Captures a check-in and sends it to MyTraceLight.
  *
  * @param string             $slug          Identifier of the Monitor
  * @param CheckInStatus      $status        The status of the check-in
@@ -161,7 +161,7 @@ function captureLastError(?EventHint $hint = null): ?EventId
  */
 function captureCheckIn(string $slug, CheckInStatus $status, $duration = null, ?MonitorConfig $monitorConfig = null, ?string $checkInId = null): ?string
 {
-    return SentrySdk::getCurrentHub()->captureCheckIn($slug, $status, $duration, $monitorConfig, $checkInId);
+    return MyTraceLightSdk::getCurrentHub()->captureCheckIn($slug, $status, $duration, $monitorConfig, $checkInId);
 }
 
 /**
@@ -175,7 +175,7 @@ function captureCheckIn(string $slug, CheckInStatus $status, $duration = null, ?
  */
 function withMonitor(string $slug, callable $callback, ?MonitorConfig $monitorConfig = null)
 {
-    $checkInId = SentrySdk::getCurrentHub()->captureCheckIn($slug, CheckInStatus::inProgress(), null, $monitorConfig);
+    $checkInId = MyTraceLightSdk::getCurrentHub()->captureCheckIn($slug, CheckInStatus::inProgress(), null, $monitorConfig);
 
     $status = CheckInStatus::ok();
     $duration = 0;
@@ -191,7 +191,7 @@ function withMonitor(string $slug, callable $callback, ?MonitorConfig $monitorCo
 
         throw $e;
     } finally {
-        SentrySdk::getCurrentHub()->captureCheckIn($slug, $status, $duration, $monitorConfig, $checkInId);
+        MyTraceLightSdk::getCurrentHub()->captureCheckIn($slug, $status, $duration, $monitorConfig, $checkInId);
     }
 }
 
@@ -209,7 +209,7 @@ function withMonitor(string $slug, callable $callback, ?MonitorConfig $monitorCo
  */
 function addBreadcrumb($category, ?string $message = null, array $metadata = [], string $level = Breadcrumb::LEVEL_INFO, string $type = Breadcrumb::TYPE_DEFAULT, ?float $timestamp = null): void
 {
-    SentrySdk::getCurrentHub()->addBreadcrumb(
+    MyTraceLightSdk::getCurrentHub()->addBreadcrumb(
         $category instanceof Breadcrumb
             ? $category
             : new Breadcrumb($level, $type, $category, $message, $metadata, $timestamp)
@@ -224,7 +224,7 @@ function addBreadcrumb($category, ?string $message = null, array $metadata = [],
  */
 function configureScope(callable $callback): void
 {
-    SentrySdk::getCurrentHub()->configureScope($callback);
+    MyTraceLightSdk::getCurrentHub()->configureScope($callback);
 }
 
 /**
@@ -243,7 +243,7 @@ function configureScope(callable $callback): void
  */
 function withScope(callable $callback)
 {
-    return SentrySdk::getCurrentHub()->withScope($callback);
+    return MyTraceLightSdk::getCurrentHub()->withScope($callback);
 }
 
 /**
@@ -254,13 +254,13 @@ function withScope(callable $callback)
  * creates an isolated hub from the baseline.
  *
  * If a context is already active, this function is a no-op and the provided hub
- * is ignored. Use SentrySdk::setCurrentHub() to replace the active context's hub.
+ * is ignored. Use MyTraceLightSdk::setCurrentHub() to replace the active context's hub.
  *
  * @param HubInterface|null $hub The hub to use for the new context
  */
 function startContext(?HubInterface $hub = null): void
 {
-    SentrySdk::startContext($hub);
+    MyTraceLightSdk::startContext($hub);
 }
 
 /**
@@ -272,7 +272,7 @@ function startContext(?HubInterface $hub = null): void
  */
 function endContext(?int $timeout = null): void
 {
-    SentrySdk::endContext($timeout);
+    MyTraceLightSdk::endContext($timeout);
 }
 
 /**
@@ -293,7 +293,7 @@ function endContext(?int $timeout = null): void
  */
 function withContext(callable $callback, ?int $timeout = null)
 {
-    return SentrySdk::withContext($callback, $timeout);
+    return MyTraceLightSdk::withContext($callback, $timeout);
 }
 
 /**
@@ -309,14 +309,14 @@ function withContext(callable $callback, ?int $timeout = null)
  *
  * The transaction must be finished with a call to its `finish()` method, at
  * which point the transaction with all its finished child spans will be sent to
- * Sentry.
+ * MyTraceLight.
  *
  * @param TransactionContext   $context               Properties of the new transaction
  * @param array<string, mixed> $customSamplingContext Additional context that will be passed to the {@see Tracing\SamplingContext}
  */
 function startTransaction(TransactionContext $context, array $customSamplingContext = []): Transaction
 {
-    return SentrySdk::getCurrentHub()->startTransaction($context, $customSamplingContext);
+    return MyTraceLightSdk::getCurrentHub()->startTransaction($context, $customSamplingContext);
 }
 
 /**
@@ -332,7 +332,7 @@ function startTransaction(TransactionContext $context, array $customSamplingCont
  */
 function trace(callable $trace, SpanContext $context)
 {
-    return SentrySdk::getCurrentHub()->withScope(static function (Scope $scope) use ($context, $trace) {
+    return MyTraceLightSdk::getCurrentHub()->withScope(static function (Scope $scope) use ($context, $trace) {
         $parentSpan = $scope->getSpan();
         $span = null;
 
@@ -362,7 +362,7 @@ function trace(callable $trace, SpanContext $context)
  */
 function getOtlpTracesEndpointUrl(): ?string
 {
-    $hub = SentrySdk::getCurrentHub();
+    $hub = MyTraceLightSdk::getCurrentHub();
     $client = $hub->getClient();
 
     if ($client === null) {
@@ -383,14 +383,14 @@ function getOtlpTracesEndpointUrl(): ?string
 }
 
 /**
- * Creates the current Sentry traceparent string, to be used as a HTTP header value
+ * Creates the current MyTraceLight traceparent string, to be used as a HTTP header value
  * or HTML meta tag value.
  * This function is context aware, as in it either returns the traceparent based
  * on the current span, or the scope's propagation context.
  */
 function getTraceparent(?HubInterface $hub = null): string
 {
-    $hub = $hub ?? SentrySdk::getCurrentHub();
+    $hub = $hub ?? MyTraceLightSdk::getCurrentHub();
     $client = $hub->getClient();
 
     if ($client !== null) {
@@ -437,7 +437,7 @@ function getW3CTraceparent(): string
  */
 function getBaggage(?HubInterface $hub = null): string
 {
-    $hub = $hub ?? SentrySdk::getCurrentHub();
+    $hub = $hub ?? MyTraceLightSdk::getCurrentHub();
     $client = $hub->getClient();
 
     if ($client !== null) {
@@ -469,13 +469,13 @@ function getBaggage(?HubInterface $hub = null): string
  * this function returns a populated TransactionContext.
  * In any other cases, it populates the propagation context on the scope.
  */
-function continueTrace(string $sentryTrace, string $baggage): TransactionContext
+function continueTrace(string $mytracelightTrace, string $baggage): TransactionContext
 {
     // With the new `strict_trace_continuation`, it's possible that we start two new
     // traces if we parse the TransactionContext and PropagationContext from the same
     // headers. To make sure the trace is the same, we will create one transaction
     // context from headers and copy relevant information over.
-    $transactionContext = TransactionContext::fromHeaders($sentryTrace, $baggage);
+    $transactionContext = TransactionContext::fromHeaders($mytracelightTrace, $baggage);
     $propagationContext = PropagationContext::fromDefaults();
     $metadata = $transactionContext->getMetadata();
 
@@ -491,7 +491,7 @@ function continueTrace(string $sentryTrace, string $baggage): TransactionContext
         $propagationContext->setDynamicSamplingContext($dynamicSamplingContext);
     }
 
-    $hub = SentrySdk::getCurrentHub();
+    $hub = MyTraceLightSdk::getCurrentHub();
     $hub->configureScope(static function (Scope $scope) use ($propagationContext): void {
         $scope->setPropagationContext($propagationContext);
     });
@@ -500,7 +500,7 @@ function continueTrace(string $sentryTrace, string $baggage): TransactionContext
 }
 
 /**
- * Get the Sentry Logs client.
+ * Get the MyTraceLight Logs client.
  */
 function logger(): Logs
 {
@@ -521,7 +521,7 @@ function traceMetrics(): TraceMetrics
 }
 
 /**
- * Get the Sentry Profiles client.
+ * Get the MyTraceLight Profiles client.
  */
 function profiler(): Profiles
 {
@@ -542,18 +542,18 @@ function trace_metrics(): TraceMetrics
  */
 function addFeatureFlag(string $name, bool $result): void
 {
-    SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope) use ($name, $result) {
+    MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope) use ($name, $result) {
         $scope->addFeatureFlag($name, $result);
     });
 }
 
 /**
  * Adds an attachment to the current scope. For large attachments, it might be helpful
- * to use the SDK Sidecar Transport: https://docs.sentry.io/platforms/php/agent/.
+ * to use the SDK Sidecar Transport: https://docs.mytracelight.my.id/platforms/php/agent/.
  */
 function addAttachment(Attachment $attachment): void
 {
-    SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope) use ($attachment) {
+    MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope) use ($attachment) {
         $scope->addAttachment($attachment);
     });
 }
@@ -570,5 +570,5 @@ function addAttachment(Attachment $attachment): void
  */
 function flush(): void
 {
-    SentrySdk::flush();
+    MyTraceLightSdk::flush();
 }

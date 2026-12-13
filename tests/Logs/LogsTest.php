@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Logs;
+namespace MyTraceLight\Tests\Logs;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientBuilder;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\Logs\Log;
-use Sentry\Logs\LogLevel;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\Transport\Result;
-use Sentry\Transport\ResultStatus;
-use Sentry\Transport\TransportInterface;
+use MyTraceLight\ClientBuilder;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\Logs\Log;
+use MyTraceLight\Logs\LogLevel;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\Transport\Result;
+use MyTraceLight\Transport\ResultStatus;
+use MyTraceLight\Transport\TransportInterface;
 
-use function Sentry\logger;
+use function MyTraceLight\logger;
 
 final class LogsTest extends TestCase
 {
@@ -174,7 +174,7 @@ final class LogsTest extends TestCase
         $client = ClientBuilder::create($options)->setTransport($transport)->getClient();
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         return $client;
     }

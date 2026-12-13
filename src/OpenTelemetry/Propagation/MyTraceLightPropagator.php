@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\OpenTelemetry\Propagation;
+namespace MyTraceLight\OpenTelemetry\Propagation;
 
 use OpenTelemetry\API\Globals;
 use OpenTelemetry\API\Trace\Propagation\TraceContextPropagator;
@@ -16,9 +16,9 @@ use OpenTelemetry\Context\Propagation\PropagationGetterInterface;
 use OpenTelemetry\Context\Propagation\PropagationSetterInterface;
 use OpenTelemetry\Context\Propagation\TextMapPropagatorInterface;
 
-class SentryPropagator implements TextMapPropagatorInterface
+class MyTraceLightPropagator implements TextMapPropagatorInterface
 {
-    public const SENTRY_TRACE = 'sentry-trace';
+    public const MYTRACELIGHT_TRACE = 'sentry-trace';
 
     /**
      * @var self|null
@@ -36,7 +36,7 @@ class SentryPropagator implements TextMapPropagatorInterface
 
     public function fields(): array
     {
-        return [self::SENTRY_TRACE];
+        return [self::MYTRACELIGHT_TRACE];
     }
 
     /**
@@ -59,9 +59,9 @@ class SentryPropagator implements TextMapPropagatorInterface
         }
 
         $sampled = $spanContext->isSampled() ? '1' : '0';
-        $sentryTrace = \sprintf('%s-%s-%s', $spanContext->getTraceId(), $spanContext->getSpanId(), $sampled);
+        $mytracelightTrace = \sprintf('%s-%s-%s', $spanContext->getTraceId(), $spanContext->getSpanId(), $sampled);
 
-        $setter->set($carrier, self::SENTRY_TRACE, $sentryTrace);
+        $setter->set($carrier, self::MYTRACELIGHT_TRACE, $mytracelightTrace);
     }
 
     /**
@@ -82,13 +82,13 @@ class SentryPropagator implements TextMapPropagatorInterface
             return $context;
         }
 
-        $sentryTrace = $getter->get($carrier, self::SENTRY_TRACE);
-        if ($sentryTrace === null) {
+        $mytracelightTrace = $getter->get($carrier, self::MYTRACELIGHT_TRACE);
+        if ($mytracelightTrace === null) {
             return $context;
         }
 
         // Format: sentry-trace = {trace-id}-{span-id}-{sampled flag (optional)}.
-        $parts = explode('-', $sentryTrace);
+        $parts = explode('-', $mytracelightTrace);
 
         // If the header does not have at least 2 parts, it is invalid.
         if (\count($parts) < 2) {

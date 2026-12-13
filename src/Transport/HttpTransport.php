@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Transport;
+namespace MyTraceLight\Transport;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\ClientReport\ClientReportAggregator;
-use Sentry\ClientReport\Reason;
-use Sentry\Event;
-use Sentry\HttpClient\HttpClientInterface;
-use Sentry\HttpClient\Request;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\Serializer\PayloadSerializerInterface;
-use Sentry\Spotlight\SpotlightClient;
+use MyTraceLight\ClientReport\ClientReportAggregator;
+use MyTraceLight\ClientReport\Reason;
+use MyTraceLight\Event;
+use MyTraceLight\HttpClient\HttpClientInterface;
+use MyTraceLight\HttpClient\Request;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Serializer\PayloadSerializerInterface;
+use MyTraceLight\Spotlight\SpotlightClient;
 
 /**
  * @internal
@@ -135,7 +135,7 @@ class HttpTransport implements TransportInterface
         try {
             $payload = $this->payloadSerializer->serialize($event);
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
@@ -155,7 +155,7 @@ class HttpTransport implements TransportInterface
         try {
             $response = $this->httpClient->sendRequest($request, $this->options);
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 
@@ -170,11 +170,11 @@ class HttpTransport implements TransportInterface
             return new Result(ResultStatus::failed());
         }
 
-        // Sentry replies to rate limited requests with an error body, so the rate limits
+        // MyTraceLight replies to rate limited requests with an error body, so the rate limits
         // must be recorded before bailing out on error responses.
         $this->rateLimiter->handleResponse($response);
 
-        // Sentry already records the outcome of rate limited requests, so a 429 isn't counted again
+        // MyTraceLight already records the outcome of rate limited requests, so a 429 isn't counted again
         if ($response->getStatusCode() >= 400 && $response->getStatusCode() !== 429) {
             ClientReportAggregator::getInstance()->addEvent($event, Reason::sendError());
         }
@@ -250,7 +250,7 @@ class HttpTransport implements TransportInterface
                 );
             }
         } catch (\Throwable $exception) {
-            if (SentrySdk::isCancellation($exception)) {
+            if (MyTraceLightSdk::isCancellation($exception)) {
                 throw $exception;
             }
 

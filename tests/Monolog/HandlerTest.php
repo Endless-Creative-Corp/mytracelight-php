@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Monolog;
+namespace MyTraceLight\Tests\Monolog;
 
 use Monolog\Logger;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventHint;
-use Sentry\Monolog\Handler;
-use Sentry\Severity;
-use Sentry\State\Hub;
-use Sentry\State\Scope;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventHint;
+use MyTraceLight\Monolog\Handler;
+use MyTraceLight\Severity;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\Scope;
 
 final class HandlerTest extends TestCase
 {
@@ -49,7 +49,7 @@ final class HandlerTest extends TestCase
         $handler->handle($record);
     }
 
-    public function testHandleIgnoresRecordsWithSentryDisabledInContext(): void
+    public function testHandleIgnoresRecordsWithMyTraceLightDisabledInContext(): void
     {
         /** @var ClientInterface&MockObject $client */
         $client = $this->createMock(ClientInterface::class);
@@ -58,8 +58,8 @@ final class HandlerTest extends TestCase
 
         $handler = new Handler(new Hub($client, new Scope()), Logger::DEBUG, false);
 
-        $this->assertFalse($handler->handle(RecordFactory::create('foo bar', Logger::WARNING, 'channel.foo', ['sentry_ignore' => true], [])));
-        $this->assertFalse($handler->handle(RecordFactory::create('foo bar', Logger::ERROR, 'channel.foo', ['exception' => new \RuntimeException('boom'), 'sentry_ignore' => true], [])));
+        $this->assertFalse($handler->handle(RecordFactory::create('foo bar', Logger::WARNING, 'channel.foo', ['mytracelight_ignore' => true], [])));
+        $this->assertFalse($handler->handle(RecordFactory::create('foo bar', Logger::ERROR, 'channel.foo', ['exception' => new \RuntimeException('boom'), 'mytracelight_ignore' => true], [])));
     }
 
     public static function handleDataProvider(): iterable

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
 /**
  * This class stores the information about the authenticated user for a request.
@@ -227,7 +227,7 @@ final class UserDataBag
             }
 
             if (filter_var($ipAddress, \FILTER_VALIDATE_IP) === false) {
-                $client = SentrySdk::getCurrentHub()->getClient();
+                $client = MyTraceLightSdk::getCurrentHub()->getClient();
 
                 if ($client !== null) {
                     $client->getOptions()->getLoggerOrNullLogger()->debug(

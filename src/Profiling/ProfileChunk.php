@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Profiling;
+namespace MyTraceLight\Profiling;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sentry\Event;
-use Sentry\Options;
-use Sentry\Util\SentryUid;
+use MyTraceLight\Event;
+use MyTraceLight\Options;
+use MyTraceLight\Util\MyTraceLightUid;
 
 /**
- * Type definition of the Sentry V2 profile chunk format.
+ * Type definition of the MyTraceLight V2 profile chunk format.
  *
  * @see https://develop.sentry.dev/sdk/telemetry/profiles/#v2-sample-format-payload
  *
- * @phpstan-type SentryProfileChunkFrame array{
+ * @phpstan-type MyTraceLightProfileChunkFrame array{
  *     abs_path: string,
  *     filename: string,
  *     function: string,
  *     module: string|null,
  *     lineno: int|null,
  * }
- * @phpstan-type SentryProfileChunk array{
+ * @phpstan-type MyTraceLightProfileChunk array{
  *     version: string,
  *     profiler_id: string,
  *     chunk_id: string,
@@ -34,7 +34,7 @@ use Sentry\Util\SentryUid;
  *         version: string,
  *     },
  *     profile: array{
- *         frames: array<int, SentryProfileChunkFrame>,
+ *         frames: array<int, MyTraceLightProfileChunkFrame>,
  *         samples: array<int, array{
  *             stack_id: int,
  *             thread_id: string,
@@ -97,7 +97,7 @@ final class ProfileChunk
     public function __construct(string $profilerId, float $startTimestamp, ProfileData $profileData, ?Options $options = null)
     {
         $this->profilerId = $profilerId;
-        $this->chunkId = SentryUid::generate();
+        $this->chunkId = MyTraceLightUid::generate();
         $this->startTimestamp = $startTimestamp;
         $this->profileData = $profileData;
         $this->logger = $options !== null ? $options->getLoggerOrNullLogger() : new NullLogger();
@@ -114,7 +114,7 @@ final class ProfileChunk
     }
 
     /**
-     * @return SentryProfileChunk|null
+     * @return MyTraceLightProfileChunk|null
      */
     public function getFormattedData(Event $event): ?array
     {

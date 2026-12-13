@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Util;
+namespace MyTraceLight\Tests\Util;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Util\Str;
+use MyTraceLight\Util\Str;
 
 final class StrTest extends TestCase
 {

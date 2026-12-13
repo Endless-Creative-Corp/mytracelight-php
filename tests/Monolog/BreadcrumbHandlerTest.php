@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Monolog;
+namespace MyTraceLight\Tests\Monolog;
 
 use Monolog\Logger;
 use Monolog\LogRecord;
 use PHPUnit\Framework\TestCase;
-use Sentry\Breadcrumb;
-use Sentry\Monolog\BreadcrumbHandler;
-use Sentry\State\HubInterface;
+use MyTraceLight\Breadcrumb;
+use MyTraceLight\Monolog\BreadcrumbHandler;
+use MyTraceLight\State\HubInterface;
 
 final class BreadcrumbHandlerTest extends TestCase
 {

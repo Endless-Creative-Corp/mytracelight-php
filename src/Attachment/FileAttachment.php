@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Attachment;
+namespace MyTraceLight\Attachment;
 
 /**
  * Represents a file that is readable by using a path.

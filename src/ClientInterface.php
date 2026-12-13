@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
-use Sentry\Integration\IntegrationInterface;
-use Sentry\State\Scope;
-use Sentry\Transport\Result;
+use MyTraceLight\Integration\IntegrationInterface;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Transport\Result;
 
 interface ClientInterface
 {

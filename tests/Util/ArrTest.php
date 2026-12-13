@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Util;
+namespace MyTraceLight\Tests\Util;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Util\Arr;
+use MyTraceLight\Util\Arr;
 
 final class ArrTest extends TestCase
 {

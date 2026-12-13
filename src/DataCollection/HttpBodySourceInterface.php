@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\DataCollection;
+namespace MyTraceLight\DataCollection;
 
 /**
  * Interface to represent different HTTP body sources. It can either wrap a stream

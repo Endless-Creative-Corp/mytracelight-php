@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
-use Sentry\Util\SentryUid;
+use MyTraceLight\Util\MyTraceLightUid;
 
 /**
  * This class represents an span ID.
@@ -35,7 +35,7 @@ final class SpanId implements \Stringable
      */
     public static function generate(): self
     {
-        return new self(substr(SentryUid::generate(), 0, 16));
+        return new self(substr(MyTraceLightUid::generate(), 0, 16));
     }
 
     /**

@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Profiling;
+namespace MyTraceLight\Tests\Profiling;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\Client;
-use Sentry\Event;
-use Sentry\EventType;
-use Sentry\Options;
-use Sentry\Profiling\Profile;
-use Sentry\Profiling\Profiler;
-use Sentry\SentrySdk;
-use Sentry\Tests\StubTransport;
-use Sentry\Tracing\SpanContext;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\Client;
+use MyTraceLight\Event;
+use MyTraceLight\EventType;
+use MyTraceLight\Options;
+use MyTraceLight\Profiling\Profile;
+use MyTraceLight\Profiling\Profiler;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\Tests\StubTransport;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 
 /**
  * @requires extension excimer
@@ -45,7 +45,7 @@ final class ProfilerTest extends TestCase
     {
         StubTransport::$events = [];
 
-        $hub = SentrySdk::init();
+        $hub = MyTraceLightSdk::init();
         $hub->bindClient(new Client(new Options([
             'traces_sample_rate' => 1.0,
             'profiles_sample_rate' => 1.0,

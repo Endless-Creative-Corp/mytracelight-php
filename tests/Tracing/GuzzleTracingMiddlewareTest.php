@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Tracing;
+namespace MyTraceLight\Tests\Tracing;
 
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Promise\FulfilledPromise;
@@ -15,18 +15,18 @@ use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Uri;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\StreamInterface;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\EventType;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\State\Scope;
-use Sentry\Tracing\GuzzleTracingMiddleware;
-use Sentry\Tracing\Span;
-use Sentry\Tracing\SpanStatus;
-use Sentry\Tracing\Transaction;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\EventType;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tracing\GuzzleTracingMiddleware;
+use MyTraceLight\Tracing\Span;
+use MyTraceLight\Tracing\SpanStatus;
+use MyTraceLight\Tracing\Transaction;
+use MyTraceLight\Tracing\TransactionContext;
 
 final class GuzzleTracingMiddlewareTest extends TestCase
 {
@@ -39,7 +39,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
             ]));
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $transaction = $hub->startTransaction(TransactionContext::make());
 
@@ -83,7 +83,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
             ]));
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $transaction = $hub->startTransaction(TransactionContext::make());
 
@@ -129,7 +129,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $expectedPromiseResult = new Response();
 
@@ -160,7 +160,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $transaction = $hub->startTransaction(new TransactionContext());
 
@@ -203,7 +203,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
             ]));
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
         $expectedPromiseResult = new Response();
 
         $middleware = GuzzleTracingMiddleware::trace($hub);
@@ -330,7 +330,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
             ]));
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $client->expects($this->once())
             ->method('captureEvent')
@@ -542,7 +542,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
         $client = $this->createMock(ClientInterface::class);
         $client->method('getOptions')->willReturn(new Options(['traces_sample_rate' => 1]));
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
         $transaction = $hub->startTransaction(new TransactionContext());
         $hub->setSpan($transaction);
 
@@ -586,7 +586,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
         $currentHubClient = $this->createMock(ClientInterface::class);
         $currentHubClient->method('getOptions')->willReturn(new Options(['traces_sample_rate' => 1]));
         $currentHub = new Hub($currentHubClient);
-        SentrySdk::setCurrentHub($currentHub);
+        MyTraceLightSdk::setCurrentHub($currentHub);
         $currentHub->setSpan($currentHub->startTransaction(new TransactionContext()));
 
         $client = $this->createMock(ClientInterface::class);
@@ -649,7 +649,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
             'vendor=blue,other=1,',
         ];
 
-        yield 'existing Sentry members are replaced' => [
+        yield 'existing MyTraceLight members are replaced' => [
             ['sentry-trace_id=771a43a4192642f0b136d5159a501700,vendor=blue,sentry-sample_rate=1'],
             'vendor=blue,',
         ];
@@ -888,7 +888,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
         $client = $this->createMock(ClientInterface::class);
         $client->method('getOptions')->willReturn(new Options($options + ['traces_sample_rate' => 1]));
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
         $transaction = $hub->startTransaction(new TransactionContext());
         if ($attachSpan) {
             $hub->setSpan($transaction);
@@ -918,7 +918,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
         $client = $this->createMock(ClientInterface::class);
         $client->method('getOptions')->willReturn(new Options($options + ['traces_sample_rate' => 1]));
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
         $transaction = $hub->startTransaction(new TransactionContext());
         $hub->setSpan($transaction);
         $requestPosition = $request->getBody()->tell();

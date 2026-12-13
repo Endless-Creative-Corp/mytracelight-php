@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Integration;
+namespace MyTraceLight\Tests\Integration;
 
 use Http\Discovery\ClassDiscovery;
 use OpenTelemetry\API\Globals;
@@ -15,16 +15,16 @@ use OpenTelemetry\SDK\SdkBuilder;
 use OpenTelemetry\SDK\Trace\TracerProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Integration\OTLPIntegration;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\State\Scope;
-use Sentry\Tests\Fixtures\OpenTelemetry\StubOtelHttpClient;
-use Sentry\Tests\Fixtures\OpenTelemetry\TestClientDiscoverer;
-use Sentry\Tests\Fixtures\OpenTelemetry\TestDiscoveryStrategy;
-use Sentry\Tests\StubLogger;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Integration\OTLPIntegration;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Tests\Fixtures\OpenTelemetry\StubOtelHttpClient;
+use MyTraceLight\Tests\Fixtures\OpenTelemetry\TestClientDiscoverer;
+use MyTraceLight\Tests\Fixtures\OpenTelemetry\TestDiscoveryStrategy;
+use MyTraceLight\Tests\StubLogger;
 
 final class OTLPIntegrationTest extends TestCase
 {
@@ -79,7 +79,7 @@ final class OTLPIntegrationTest extends TestCase
         parent::tearDown();
     }
 
-    public function testSetupOnceLogsAndSkipsWhenSentryTracingIsEnabled(): void
+    public function testSetupOnceLogsAndSkipsWhenMyTraceLightTracingIsEnabled(): void
     {
         $integration = new OTLPIntegration(false);
         $integration->setOptions(new Options([
@@ -92,7 +92,7 @@ final class OTLPIntegrationTest extends TestCase
         $this->assertNull(Scope::getExternalPropagationContext());
         $this->assertCount(1, StubLogger::$logs);
         $this->assertSame('debug', StubLogger::$logs[0]['level']);
-        $this->assertStringContainsString('Skipping OTLPIntegration because Sentry tracing is enabled.', StubLogger::$logs[0]['message']);
+        $this->assertStringContainsString('Skipping OTLPIntegration because MyTraceLight tracing is enabled.', StubLogger::$logs[0]['message']);
     }
 
     public function testSetupOnceRegistersExternalPropagationContext(): void
@@ -115,7 +115,7 @@ final class OTLPIntegrationTest extends TestCase
             ->willReturn($integration);
 
         try {
-            SentrySdk::setCurrentHub(new Hub($client));
+            MyTraceLightSdk::setCurrentHub(new Hub($client));
 
             $this->assertSame([
                 'trace_id' => '771a43a4192642f0b136d5159a501700',
@@ -146,7 +146,7 @@ final class OTLPIntegrationTest extends TestCase
             ->willReturn(null);
 
         try {
-            SentrySdk::setCurrentHub(new Hub($client));
+            MyTraceLightSdk::setCurrentHub(new Hub($client));
 
             $this->assertNull(Scope::getExternalPropagationContext());
         } finally {
@@ -204,7 +204,7 @@ final class OTLPIntegrationTest extends TestCase
         $this->assertStringContainsString('existing OpenTelemetry tracer provider cannot be modified after construction', StubLogger::$logs[0]['message']);
     }
 
-    public function testSetupOnceUsesCollectorUrlWithoutSentryAuthHeader(): void
+    public function testSetupOnceUsesCollectorUrlWithoutMyTraceLightAuthHeader(): void
     {
         $this->requireOpenTelemetry();
         $this->useCapturingHttpClient();
@@ -306,7 +306,7 @@ final class OTLPIntegrationTest extends TestCase
     private function exportSpan(TracerProvider $tracerProvider): void
     {
         $span = $tracerProvider
-            ->getTracer('sentry.tests.otlp')
+            ->getTracer('mytracelight.tests.otlp')
             ->spanBuilder('otlp-test-span')
             ->startSpan();
 

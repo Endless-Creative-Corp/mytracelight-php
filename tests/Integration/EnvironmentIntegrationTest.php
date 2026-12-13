@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\Integration;
+namespace MyTraceLight\Tests\Integration;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Context\OsContext;
-use Sentry\Context\RuntimeContext;
-use Sentry\Event;
-use Sentry\Integration\EnvironmentIntegration;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
-use Sentry\Util\PHPVersion;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Context\OsContext;
+use MyTraceLight\Context\RuntimeContext;
+use MyTraceLight\Event;
+use MyTraceLight\Integration\EnvironmentIntegration;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Util\PHPVersion;
 
-use function Sentry\withScope;
+use function MyTraceLight\withScope;
 
 final class EnvironmentIntegrationTest extends TestCase
 {
@@ -33,7 +33,7 @@ final class EnvironmentIntegrationTest extends TestCase
             ->method('getIntegration')
             ->willReturn($isIntegrationEnabled ? $integration : null);
 
-        SentrySdk::getCurrentHub()->bindClient($client);
+        MyTraceLightSdk::getCurrentHub()->bindClient($client);
 
         withScope(function (Scope $scope) use ($expectedRuntimeContext, $expectedOsContext, $initialRuntimeContext, $initialOsContext): void {
             $event = Event::createEvent();

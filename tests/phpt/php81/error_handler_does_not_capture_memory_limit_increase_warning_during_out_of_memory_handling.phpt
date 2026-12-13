@@ -15,7 +15,7 @@ memory_limit=67108864
 
 declare(strict_types=1);
 
-namespace Sentry {
+namespace MyTraceLight {
     // override the function so that we can trace how often it got invoked
     function ini_set(string $option, string $value)
     {
@@ -23,7 +23,7 @@ namespace Sentry {
             return \ini_set($option, $value);
         }
 
-        $GLOBALS['sentry_test_ini_set_calls'] = ($GLOBALS['sentry_test_ini_set_calls'] ?? 0) + 1;
+        $GLOBALS['mytracelight_test_ini_set_calls'] = ($GLOBALS['mytracelight_test_ini_set_calls'] ?? 0) + 1;
 
         return \ini_set($option, $value);
     }
@@ -32,12 +32,12 @@ namespace Sentry {
     // that is lower than currently in use
     function memory_get_usage(bool $realUsage = false): int
     {
-        return $GLOBALS['sentry_test_memory_get_usage'] ?? \memory_get_usage($realUsage);
+        return $GLOBALS['mytracelight_test_memory_get_usage'] ?? \memory_get_usage($realUsage);
     }
 }
 
-namespace Sentry\Tests {
-    use Sentry\ErrorHandler;
+namespace MyTraceLight\Tests {
+    use MyTraceLight\ErrorHandler;
 
     $vendor = __DIR__;
 
@@ -49,14 +49,14 @@ namespace Sentry\Tests {
 
     error_reporting(\E_ALL & ~\E_DEPRECATED & ~\E_USER_DEPRECATED);
 
-    $GLOBALS['sentry_test_memory_get_usage'] = 1;
+    $GLOBALS['mytracelight_test_memory_get_usage'] = 1;
 
     set_error_handler(static function (int $level): bool {
         if (\E_WARNING !== $level) {
             return false;
         }
 
-        $GLOBALS['sentry_test_warning_handler_calls'] = ($GLOBALS['sentry_test_warning_handler_calls'] ?? 0) + 1;
+        $GLOBALS['mytracelight_test_warning_handler_calls'] = ($GLOBALS['mytracelight_test_warning_handler_calls'] ?? 0) + 1;
 
         return true;
     });
@@ -67,8 +67,8 @@ namespace Sentry\Tests {
     });
 
     register_shutdown_function(static function (): void {
-        echo 'Memory limit increase attempts: ' . ($GLOBALS['sentry_test_ini_set_calls'] ?? 0) . \PHP_EOL;
-        echo 'Warning handler calls: ' . ($GLOBALS['sentry_test_warning_handler_calls'] ?? 0) . \PHP_EOL;
+        echo 'Memory limit increase attempts: ' . ($GLOBALS['mytracelight_test_ini_set_calls'] ?? 0) . \PHP_EOL;
+        echo 'Warning handler calls: ' . ($GLOBALS['mytracelight_test_warning_handler_calls'] ?? 0) . \PHP_EOL;
     });
 
     $foo = str_repeat('x', 1024 * 1024 * 1024);

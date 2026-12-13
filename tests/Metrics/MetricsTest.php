@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests;
+namespace MyTraceLight\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Sentry\ClientInterface;
-use Sentry\Event;
-use Sentry\Metrics\MetricsUnit;
-use Sentry\Options;
-use Sentry\SentrySdk;
-use Sentry\State\Hub;
-use Sentry\Tests\TestUtil\ClockMock;
-use Sentry\Tracing\SpanContext;
-use Sentry\Tracing\TransactionContext;
+use MyTraceLight\ClientInterface;
+use MyTraceLight\Event;
+use MyTraceLight\Metrics\MetricsUnit;
+use MyTraceLight\Options;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Hub;
+use MyTraceLight\Tests\TestUtil\ClockMock;
+use MyTraceLight\Tracing\SpanContext;
+use MyTraceLight\Tracing\TransactionContext;
 
-use function Sentry\metrics;
+use function MyTraceLight\metrics;
 
 final class MetricsTest extends TestCase
 {
@@ -39,7 +39,7 @@ final class MetricsTest extends TestCase
             ->method('captureEvent');
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         metrics()->increment(
             'foo',
@@ -78,7 +78,7 @@ final class MetricsTest extends TestCase
             ->method('captureEvent');
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         metrics()->distribution(
             'foo',
@@ -117,7 +117,7 @@ final class MetricsTest extends TestCase
             ->method('captureEvent');
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $firstTimingResult = metrics()->timing(
             'foo',
@@ -168,7 +168,7 @@ final class MetricsTest extends TestCase
             ->method('captureEvent');
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         metrics()->gauge(
             'foo',
@@ -207,7 +207,7 @@ final class MetricsTest extends TestCase
             ->method('captureEvent');
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         metrics()->set(
             'foo',
@@ -266,7 +266,7 @@ final class MetricsTest extends TestCase
             }));
 
         $hub = new Hub($client);
-        SentrySdk::setCurrentHub($hub);
+        MyTraceLightSdk::setCurrentHub($hub);
 
         $transactionContext = TransactionContext::make()
             ->setName('GET /metrics')

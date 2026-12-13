@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tracing;
+namespace MyTraceLight\Tracing;
 
-use Sentry\EventId;
-use Sentry\Profiling\ProfileChunk;
-use Sentry\Profiling\Profiles;
-use Sentry\SentrySdk;
-use Sentry\State\Scope;
-use Sentry\Unit;
+use MyTraceLight\EventId;
+use MyTraceLight\Profiling\ProfileChunk;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\MyTraceLightSdk;
+use MyTraceLight\State\Scope;
+use MyTraceLight\Unit;
 
 /**
  * This class stores all the information about a span.
@@ -311,7 +311,7 @@ class Span
      */
     public function setHttpStatus(int $statusCode)
     {
-        SentrySdk::getCurrentHub()->configureScope(static function (Scope $scope) use ($statusCode) {
+        MyTraceLightSdk::getCurrentHub()->configureScope(static function (Scope $scope) use ($statusCode) {
             $scope->setContext('response', [
                 'status_code' => $statusCode,
             ]);

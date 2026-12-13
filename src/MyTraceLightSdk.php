@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Sentry;
+namespace MyTraceLight;
 
-use Sentry\Logs\Logs;
-use Sentry\Metrics\TraceMetrics;
-use Sentry\Profiling\Profiles;
-use Sentry\State\Hub;
-use Sentry\State\HubInterface;
-use Sentry\State\RuntimeContext;
-use Sentry\State\RuntimeContextManager;
-use Sentry\State\RuntimeContextStorageInterface;
+use MyTraceLight\Logs\Logs;
+use MyTraceLight\Metrics\TraceMetrics;
+use MyTraceLight\Profiling\Profiles;
+use MyTraceLight\State\Hub;
+use MyTraceLight\State\HubInterface;
+use MyTraceLight\State\RuntimeContext;
+use MyTraceLight\State\RuntimeContextManager;
+use MyTraceLight\State\RuntimeContextStorageInterface;
 
 /**
  * This class is the main entry point for all the most common SDK features.
  *
  * @author Stefano Arlandini <sarlandini@alice.it>
  */
-final class SentrySdk
+final class MyTraceLightSdk
 {
     /**
      * @var HubInterface|null The baseline hub

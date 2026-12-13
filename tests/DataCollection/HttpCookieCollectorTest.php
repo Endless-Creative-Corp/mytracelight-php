@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Sentry\Tests\DataCollection;
+namespace MyTraceLight\Tests\DataCollection;
 
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use Sentry\DataCollection\DataCollectionPolicy;
-use Sentry\DataCollection\HttpCookieCollector;
-use Sentry\DataCollection\HttpMessageType;
-use Sentry\Options;
+use MyTraceLight\DataCollection\DataCollectionPolicy;
+use MyTraceLight\DataCollection\HttpCookieCollector;
+use MyTraceLight\DataCollection\HttpMessageType;
+use MyTraceLight\Options;
 
 final class HttpCookieCollectorTest extends TestCase
 {
