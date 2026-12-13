@@ -1,4 +1,4 @@
-The Sentry PHP SDK was originally written by Michael van Tellingen
-and is maintained by the Sentry Team.
+MyTraceLight is maintained by the MyTraceLight team.
 
-http://github.com/getsentry/sentry-php/contributors
+It is a fork of the Sentry PHP SDK, originally written by Michael van Tellingen
+and maintained by the Sentry Team: https://github.com/getsentry/sentry-php/contributors

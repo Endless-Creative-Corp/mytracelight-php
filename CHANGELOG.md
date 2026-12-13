@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Rebranded as MyTraceLight (based on upstream 4.40.0)
+
 ## 4.40.0
 
 The Sentry SDK team is happy to announce the immediate availability of Sentry PHP SDK v4.40.0.
