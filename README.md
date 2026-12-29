@@ -37,13 +37,13 @@ try {
 
 ## Integrations
 
-- [Laravel](https://github.com/enrichoalkalas01/mytracelight-laravel)
-- [Symfony](https://github.com/enrichoalkalas01/mytracelight-symfony)
+- [Laravel](https://github.com/Endless-Creative-Corp/mytracelight-laravel)
+- [Symfony](https://github.com/Endless-Creative-Corp/mytracelight-symfony)
 
 ## Resources
 
 - [Documentation](https://docs.mytracelight.my.id)
-- [Issues](https://github.com/enrichoalkalas01/mytracelight-php/issues)
+- [Issues](https://github.com/Endless-Creative-Corp/mytracelight-php/issues)
 
 ## License
 
