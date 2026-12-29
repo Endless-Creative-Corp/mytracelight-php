@@ -136,10 +136,10 @@ final class GuzzleTracingMiddlewareTest extends TestCase
         $middleware = GuzzleTracingMiddleware::trace($hub);
         $function = $middleware(function (Request $request) use ($expectedPromiseResult, $headersShouldBePresent): PromiseInterface {
             if ($headersShouldBePresent) {
-                $this->assertNotEmpty($request->getHeader('sentry-trace'));
+                $this->assertNotEmpty($request->getHeader('mytracelight-trace'));
                 $this->assertNotEmpty($request->getHeader('baggage'));
             } else {
-                $this->assertEmpty($request->getHeader('sentry-trace'));
+                $this->assertEmpty($request->getHeader('mytracelight-trace'));
                 $this->assertEmpty($request->getHeader('baggage'));
             }
 
@@ -171,10 +171,10 @@ final class GuzzleTracingMiddlewareTest extends TestCase
         $middleware = GuzzleTracingMiddleware::trace($hub);
         $function = $middleware(function (Request $request) use ($expectedPromiseResult, $headersShouldBePresent): PromiseInterface {
             if ($headersShouldBePresent) {
-                $this->assertNotEmpty($request->getHeader('sentry-trace'));
+                $this->assertNotEmpty($request->getHeader('mytracelight-trace'));
                 $this->assertNotEmpty($request->getHeader('baggage'));
             } else {
-                $this->assertEmpty($request->getHeader('sentry-trace'));
+                $this->assertEmpty($request->getHeader('mytracelight-trace'));
                 $this->assertEmpty($request->getHeader('baggage'));
             }
 
@@ -208,7 +208,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
 
         $middleware = GuzzleTracingMiddleware::trace($hub);
         $function = $middleware(function (Request $request) use ($expectedPromiseResult): PromiseInterface {
-            $this->assertEmpty($request->getHeader('sentry-trace'));
+            $this->assertEmpty($request->getHeader('mytracelight-trace'));
             $this->assertEmpty($request->getHeader('baggage'));
 
             return new FulfilledPromise($expectedPromiseResult);
@@ -378,7 +378,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
 
         $middleware = GuzzleTracingMiddleware::trace($hub);
         $function = $middleware(function (Request $request) use ($expectedPromiseResult): PromiseInterface {
-            $this->assertNotEmpty($request->getHeader('sentry-trace'));
+            $this->assertNotEmpty($request->getHeader('mytracelight-trace'));
             $this->assertNotEmpty($request->getHeader('baggage'));
 
             if ($expectedPromiseResult instanceof \Throwable) {
@@ -574,7 +574,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
             $this->assertSame('GET https://www.example.com/' . $i, $span->getDescription());
             $this->assertEquals($transaction->getSpanId(), $span->getParentSpanId());
             $this->assertSame($span, $currentSpanDuringRequest);
-            $this->assertSame($span->toTraceparent(), $request->getHeaderLine('sentry-trace'));
+            $this->assertSame($span->toTraceparent(), $request->getHeaderLine('mytracelight-trace'));
             $this->assertNotNull($span->getEndTimestamp());
         }
 
@@ -607,7 +607,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
         [$request, $span] = $sentRequests[0];
 
         $this->assertNotSame($transaction, $span);
-        $this->assertSame($span->toTraceparent(), $request->getHeaderLine('sentry-trace'));
+        $this->assertSame($span->toTraceparent(), $request->getHeaderLine('mytracelight-trace'));
         $this->assertSame($span->toBaggage(), $request->getHeaderLine('baggage'));
     }
 
@@ -650,7 +650,7 @@ final class GuzzleTracingMiddlewareTest extends TestCase
         ];
 
         yield 'existing MyTraceLight members are replaced' => [
-            ['sentry-trace_id=771a43a4192642f0b136d5159a501700,vendor=blue,sentry-sample_rate=1'],
+            ['mytracelight-trace_id=771a43a4192642f0b136d5159a501700,vendor=blue,mytracelight-sample_rate=1'],
             'vendor=blue,',
         ];
 
@@ -1006,19 +1006,19 @@ final class GuzzleTracingMiddlewareTest extends TestCase
         ];
 
         yield [
-            new Request('POST', 'https://www.example.com', [], 'not-sentry'),
-            new Response(403, [], 'sentry'),
+            new Request('POST', 'https://www.example.com', [], 'not-mytracelight'),
+            new Response(403, [], 'mytracelight'),
             [
                 'url' => 'https://www.example.com',
                 'http.request.method' => 'POST',
-                'http.request.body.size' => 10,
-                'http.response.body.size' => 6,
+                'http.request.body.size' => 16,
+                'http.response.body.size' => 12,
                 'http.response.status_code' => 403,
             ],
             [
                 'http.request.method' => 'POST',
-                'http.request.body.size' => 10,
-                'http.response.body.size' => 6,
+                'http.request.body.size' => 16,
+                'http.response.body.size' => 12,
                 'http.response.status_code' => 403,
             ],
         ];

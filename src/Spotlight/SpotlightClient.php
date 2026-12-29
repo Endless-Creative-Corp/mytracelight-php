@@ -30,7 +30,7 @@ class SpotlightClient
 
         curl_setopt($curlHandle, \CURLOPT_URL, $url);
         curl_setopt($curlHandle, \CURLOPT_HTTPHEADER, [
-            'Content-Type: application/x-sentry-envelope',
+            'Content-Type: application/x-mytracelight-envelope',
         ]);
         curl_setopt($curlHandle, \CURLOPT_TIMEOUT, 2);
         curl_setopt($curlHandle, \CURLOPT_CONNECTTIMEOUT, 1);

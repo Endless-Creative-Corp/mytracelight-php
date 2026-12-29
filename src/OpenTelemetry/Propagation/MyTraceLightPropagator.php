@@ -18,7 +18,7 @@ use OpenTelemetry\Context\Propagation\TextMapPropagatorInterface;
 
 class MyTraceLightPropagator implements TextMapPropagatorInterface
 {
-    public const MYTRACELIGHT_TRACE = 'sentry-trace';
+    public const MYTRACELIGHT_TRACE = 'mytracelight-trace';
 
     /**
      * @var self|null
@@ -77,7 +77,7 @@ class MyTraceLightPropagator implements TextMapPropagatorInterface
             $context = Context::getCurrent();
         }
 
-        // Traceparent header has higher precedence over sentry-trace header if traceparent propagator is enabled.
+        // Traceparent header has higher precedence over mytracelight-trace header if traceparent propagator is enabled.
         if (!empty($getter->get($carrier, TraceContextPropagator::TRACEPARENT)) && $this->isTraceparentPropagatorEnabled()) {
             return $context;
         }
@@ -87,7 +87,7 @@ class MyTraceLightPropagator implements TextMapPropagatorInterface
             return $context;
         }
 
-        // Format: sentry-trace = {trace-id}-{span-id}-{sampled flag (optional)}.
+        // Format: mytracelight-trace = {trace-id}-{span-id}-{sampled flag (optional)}.
         $parts = explode('-', $mytracelightTrace);
 
         // If the header does not have at least 2 parts, it is invalid.

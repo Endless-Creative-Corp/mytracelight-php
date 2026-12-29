@@ -13,8 +13,6 @@ use MyTraceLight\Util\MyTraceLightUid;
 /**
  * Type definition of the MyTraceLight V2 profile chunk format.
  *
- * @see https://develop.sentry.dev/sdk/telemetry/profiles/#v2-sample-format-payload
- *
  * @phpstan-type MyTraceLightProfileChunkFrame array{
  *     abs_path: string,
  *     filename: string,

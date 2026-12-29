@@ -1765,7 +1765,7 @@ final class ClientTest extends TestCase
 
         yield [
             ['dsn' => 'https://public:secret@example.com/1'],
-            'https://example.com/api/1/security/?sentry_key=public',
+            'https://example.com/api/1/security/?mytracelight_key=public',
         ];
 
         yield [
@@ -1773,7 +1773,7 @@ final class ClientTest extends TestCase
                 'dsn' => 'https://public:secret@example.com/1',
                 'release' => 'dev-release',
             ],
-            'https://example.com/api/1/security/?sentry_key=public&sentry_release=dev-release',
+            'https://example.com/api/1/security/?mytracelight_key=public&mytracelight_release=dev-release',
         ];
 
         yield [
@@ -1781,7 +1781,7 @@ final class ClientTest extends TestCase
                 'dsn' => 'https://public:secret@example.com/1',
                 'environment' => 'development',
             ],
-            'https://example.com/api/1/security/?sentry_key=public&sentry_environment=development',
+            'https://example.com/api/1/security/?mytracelight_key=public&mytracelight_environment=development',
         ];
 
         yield [
@@ -1790,7 +1790,7 @@ final class ClientTest extends TestCase
                 'release' => 'dev-release',
                 'environment' => 'development',
             ],
-            'https://example.com/api/1/security/?sentry_key=public&sentry_release=dev-release&sentry_environment=development',
+            'https://example.com/api/1/security/?mytracelight_key=public&mytracelight_release=dev-release&mytracelight_environment=development',
         ];
     }
 }

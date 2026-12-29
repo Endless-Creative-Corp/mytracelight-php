@@ -221,27 +221,27 @@ final class DsnTest extends TestCase
     {
         yield [
             'http://public@example.com/mytracelight/1',
-            'http://example.com/mytracelight/api/1/security/?sentry_key=public',
+            'http://example.com/mytracelight/api/1/security/?mytracelight_key=public',
         ];
 
         yield [
             'http://public@example.com/1',
-            'http://example.com/api/1/security/?sentry_key=public',
+            'http://example.com/api/1/security/?mytracelight_key=public',
         ];
 
         yield [
             'http://public@example.com:8080/mytracelight/1',
-            'http://example.com:8080/mytracelight/api/1/security/?sentry_key=public',
+            'http://example.com:8080/mytracelight/api/1/security/?mytracelight_key=public',
         ];
 
         yield [
             'https://public@example.com/mytracelight/1',
-            'https://example.com/mytracelight/api/1/security/?sentry_key=public',
+            'https://example.com/mytracelight/api/1/security/?mytracelight_key=public',
         ];
 
         yield [
             'https://public@example.com:4343/mytracelight/1',
-            'https://example.com:4343/mytracelight/api/1/security/?sentry_key=public',
+            'https://example.com:4343/mytracelight/api/1/security/?mytracelight_key=public',
         ];
     }
 

@@ -106,7 +106,7 @@ final class OTLPIntegration implements OptionAwareIntegrationInterface
 
         if ($endpoint === null && $dsn !== null) {
             $endpoint = $dsn->getOtlpTracesEndpointUrl();
-            $headers['X-Sentry-Auth'] = Http::getMyTraceLightAuthHeader($dsn, Client::SDK_IDENTIFIER, Client::SDK_VERSION);
+            $headers['X-MyTraceLight-Auth'] = Http::getMyTraceLightAuthHeader($dsn, Client::SDK_IDENTIFIER, Client::SDK_VERSION);
         }
 
         if ($endpoint === null) {

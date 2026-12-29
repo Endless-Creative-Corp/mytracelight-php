@@ -57,7 +57,7 @@ final class DynamicSamplingContextTest extends TestCase
         ];
 
         yield [
-            'sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-public_key=public,sentry-sample_rate=1',
+            'mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-public_key=public,mytracelight-sample_rate=1',
             'd49d9bf66f13450b81f65bc51cf49c03',
             'public',
             '1',
@@ -68,7 +68,7 @@ final class DynamicSamplingContextTest extends TestCase
         ];
 
         yield [
-            'sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-public_key=public,sentry-sample_rate=1,sentry-release=1.0.0,sentry-environment=test,sentry-user_segment=my_segment,sentry-transaction=<unlabeled transaction>,sentry-sample_rand=0.5',
+            'mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-public_key=public,mytracelight-sample_rate=1,mytracelight-release=1.0.0,mytracelight-environment=test,mytracelight-user_segment=my_segment,mytracelight-transaction=<unlabeled transaction>,mytracelight-sample_rand=0.5',
             'd49d9bf66f13450b81f65bc51cf49c03',
             'public',
             '1',
@@ -79,7 +79,7 @@ final class DynamicSamplingContextTest extends TestCase
         ];
 
         yield 'optional whitespace around the delimiters is ignored' => [
-            "sentry-trace_id = d49d9bf66f13450b81f65bc51cf49c03 , sentry-public_key\t=\tpublic,sentry-sample_rate= 1,sentry-release =dock%207 ; property = value",
+            "mytracelight-trace_id = d49d9bf66f13450b81f65bc51cf49c03 , mytracelight-public_key\t=\tpublic,mytracelight-sample_rate= 1,mytracelight-release =dock%207 ; property = value",
             'd49d9bf66f13450b81f65bc51cf49c03',
             'public',
             '1',
@@ -90,7 +90,7 @@ final class DynamicSamplingContextTest extends TestCase
         ];
 
         yield 'percent-encoded whitespace is part of the value' => [
-            'sentry-release=%20dock%207%20',
+            'mytracelight-release=%20dock%207%20',
             null,
             null,
             null,
@@ -249,7 +249,7 @@ final class DynamicSamplingContextTest extends TestCase
         ];
 
         yield [
-            DynamicSamplingContext::fromHeader('sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-public_key=public,sentry-sample_rate=1'),
+            DynamicSamplingContext::fromHeader('mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-public_key=public,mytracelight-sample_rate=1'),
             [
                 'trace_id' => 'd49d9bf66f13450b81f65bc51cf49c03',
                 'public_key' => 'public',
@@ -258,7 +258,7 @@ final class DynamicSamplingContextTest extends TestCase
         ];
 
         yield [
-            DynamicSamplingContext::fromHeader('sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-public_key=public,sentry-sample_rate=1,foo=bar;foo;bar;bar=baz'),
+            DynamicSamplingContext::fromHeader('mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-public_key=public,mytracelight-sample_rate=1,foo=bar;foo;bar;bar=baz'),
             [
                 'trace_id' => 'd49d9bf66f13450b81f65bc51cf49c03',
                 'public_key' => 'public',
@@ -283,13 +283,13 @@ final class DynamicSamplingContextTest extends TestCase
         ];
 
         yield [
-            DynamicSamplingContext::fromHeader('sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-public_key=public,sentry-sample_rate=1'),
-            'sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-public_key=public,sentry-sample_rate=1',
+            DynamicSamplingContext::fromHeader('mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-public_key=public,mytracelight-sample_rate=1'),
+            'mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-public_key=public,mytracelight-sample_rate=1',
         ];
 
         yield [
-            DynamicSamplingContext::fromHeader('sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-public_key=public,sentry-sample_rate=1,foo=bar;foo;bar;bar=baz'),
-            'sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-public_key=public,sentry-sample_rate=1',
+            DynamicSamplingContext::fromHeader('mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-public_key=public,mytracelight-sample_rate=1,foo=bar;foo;bar;bar=baz'),
+            'mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-public_key=public,mytracelight-sample_rate=1',
         ];
 
         yield [

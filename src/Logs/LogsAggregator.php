@@ -73,18 +73,18 @@ final class LogsAggregator
         $parentSpanId = $traceData['parent_span_id'];
 
         $log = (new Log($timestamp, $traceId, $level, $formattedMessage))
-            ->setAttribute('sentry.environment', $options->getEnvironment() ?? Event::DEFAULT_ENVIRONMENT)
+            ->setAttribute('mytracelight.environment', $options->getEnvironment() ?? Event::DEFAULT_ENVIRONMENT)
             ->setAttribute('server.address', $options->getServerName())
-            ->setAttribute('sentry.trace.parent_span_id', $parentSpanId);
+            ->setAttribute('mytracelight.trace.parent_span_id', $parentSpanId);
 
         $release = $options->getRelease();
         if ($release !== null) {
-            $log->setAttribute('sentry.release', $release);
+            $log->setAttribute('mytracelight.release', $release);
         }
 
         if ($client instanceof Client) {
-            $log->setAttribute('sentry.sdk.name', $client->getSdkIdentifier());
-            $log->setAttribute('sentry.sdk.version', $client->getSdkVersion());
+            $log->setAttribute('mytracelight.sdk.name', $client->getSdkIdentifier());
+            $log->setAttribute('mytracelight.sdk.version', $client->getSdkVersion());
         }
 
         $hub->configureScope(static function (Scope $scope) use ($log) {
@@ -103,10 +103,10 @@ final class LogsAggregator
         });
 
         if (\count($values)) {
-            $log->setAttribute('sentry.message.template', $message);
+            $log->setAttribute('mytracelight.message.template', $message);
 
             foreach ($values as $key => $value) {
-                $log->setAttribute("sentry.message.parameter.{$key}", $value);
+                $log->setAttribute("mytracelight.message.parameter.{$key}", $value);
             }
         }
 

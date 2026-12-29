@@ -650,7 +650,7 @@ final class FunctionsTest extends TestCase
 
         $baggage = getBaggage();
 
-        $this->assertSame('sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-sample_rand=0.25,sentry-release=1.0.0,sentry-environment=development', $baggage);
+        $this->assertSame('mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-sample_rand=0.25,mytracelight-release=1.0.0,mytracelight-environment=development', $baggage);
     }
 
     public function testBaggageWithTracingEnabled(): void
@@ -683,7 +683,7 @@ final class FunctionsTest extends TestCase
 
         $baggage = getBaggage();
 
-        $this->assertSame('sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-sample_rate=1,sentry-transaction=Test,sentry-release=1.0.0,sentry-environment=development,sentry-sampled=true,sentry-sample_rand=0.25', $baggage);
+        $this->assertSame('mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-sample_rate=1,mytracelight-transaction=Test,mytracelight-release=1.0.0,mytracelight-environment=development,mytracelight-sampled=true,mytracelight-sample_rand=0.25', $baggage);
     }
 
     public function testTraceHeadersUseTheGivenHub(): void
@@ -721,7 +721,7 @@ final class FunctionsTest extends TestCase
 
         $baggage = getBaggage($hub);
 
-        $this->assertStringContainsString('sentry-release=given-hub-release', $baggage);
+        $this->assertStringContainsString('mytracelight-release=given-hub-release', $baggage);
         $this->assertStringNotContainsString('current-hub-release', $baggage);
     }
 
@@ -770,7 +770,7 @@ final class FunctionsTest extends TestCase
 
         $transactionContext = continueTrace(
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
-            'sentry-trace_id=566e3688a61d4bc888951642d6f14a19'
+            'mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19'
         );
 
         $this->assertSame('566e3688a61d4bc888951642d6f14a19', (string) $transactionContext->getTraceId());
@@ -805,7 +805,7 @@ final class FunctionsTest extends TestCase
 
         $transactionContext = continueTrace(
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
-            'sentry-org_id=2'
+            'mytracelight-org_id=2'
         );
 
         $newTraceId = (string) $transactionContext->getTraceId();
@@ -843,7 +843,7 @@ final class FunctionsTest extends TestCase
 
         $transactionContext = continueTrace(
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
-            'sentry-org_id=1'
+            'mytracelight-org_id=1'
         );
 
         $this->assertSame('566e3688a61d4bc888951642d6f14a19', (string) $transactionContext->getTraceId());

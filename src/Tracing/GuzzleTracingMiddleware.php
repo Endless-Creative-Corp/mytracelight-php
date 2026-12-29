@@ -84,7 +84,7 @@ final class GuzzleTracingMiddleware
                 if (self::shouldAttachTracingHeaders($sdkOptions, $request)) {
                     $traceParent = getTraceparent($hub);
                     if ($traceParent !== '') {
-                        $request = $request->withHeader('sentry-trace', $traceParent);
+                        $request = $request->withHeader('mytracelight-trace', $traceParent);
                     }
 
                     $baggage = getBaggage($hub);
@@ -199,7 +199,7 @@ final class GuzzleTracingMiddleware
         foreach (explode(',', $existingBaggage) as $member) {
             $member = trim($member);
 
-            if ($member !== '' && strncmp($member, 'sentry-', 7) !== 0) {
+            if ($member !== '' && strncmp($member, 'mytracelight-', \strlen('mytracelight-')) !== 0) {
                 $members[] = $member;
             }
         }

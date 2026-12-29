@@ -10,6 +10,3 @@ tests/clover.xml
 
 # Local Claude Code settings that should not be committed
 .claude/settings.local.json
-
-# decision-model-linter dependencies
-/decision-model-linter/node_modules

@@ -57,7 +57,7 @@ final class LogsAggregatorTest extends TestCase
                 $log->attributes()->toSimpleArray(),
                 static function (string $key) {
                     // We are not testing internal MyTraceLight attributes here, only the ones the user supplied
-                    return !str_starts_with($key, 'sentry.') && $key !== 'server.address';
+                    return !str_starts_with($key, 'mytracelight.') && $key !== 'server.address';
                 },
                 \ARRAY_FILTER_USE_KEY
             )
@@ -110,9 +110,9 @@ final class LogsAggregatorTest extends TestCase
         $this->assertSame($expected, $log->getBody());
 
         if (\count($values)) {
-            $this->assertNotNull($log->attributes()->get('sentry.message.template'));
+            $this->assertNotNull($log->attributes()->get('mytracelight.message.template'));
         } else {
-            $this->assertNull($log->attributes()->get('sentry.message.template'));
+            $this->assertNull($log->attributes()->get('mytracelight.message.template'));
         }
     }
 
@@ -199,13 +199,13 @@ final class LogsAggregatorTest extends TestCase
         $log = $logs[0];
         $attributes = $log->attributes();
 
-        $this->assertSame('1.0.0', $attributes->get('sentry.release')->getValue());
-        $this->assertSame('production', $attributes->get('sentry.environment')->getValue());
+        $this->assertSame('1.0.0', $attributes->get('mytracelight.release')->getValue());
+        $this->assertSame('production', $attributes->get('mytracelight.environment')->getValue());
         $this->assertSame('web-server-01', $attributes->get('server.address')->getValue());
-        $this->assertSame('User %s performed action %s', $attributes->get('sentry.message.template')->getValue());
-        $this->assertSame('566e3688a61d4bc8', $attributes->get('sentry.trace.parent_span_id')->getValue());
-        $this->assertSame('mytracelight.php', $attributes->get('sentry.sdk.name')->getValue());
-        $this->assertSame(Client::SDK_VERSION, $attributes->get('sentry.sdk.version')->getValue());
+        $this->assertSame('User %s performed action %s', $attributes->get('mytracelight.message.template')->getValue());
+        $this->assertSame('566e3688a61d4bc8', $attributes->get('mytracelight.trace.parent_span_id')->getValue());
+        $this->assertSame('mytracelight.php', $attributes->get('mytracelight.sdk.name')->getValue());
+        $this->assertSame(Client::SDK_VERSION, $attributes->get('mytracelight.sdk.version')->getValue());
         $this->assertSame('unique_id', $attributes->get('user.id')->getValue());
         $this->assertSame('foo@example.com', $attributes->get('user.email')->getValue());
         $this->assertSame('my_user', $attributes->get('user.name')->getValue());
@@ -221,7 +221,7 @@ final class LogsAggregatorTest extends TestCase
         $logs = $aggregator->all();
 
         $this->assertCount(1, $logs);
-        $this->assertNull($logs[0]->attributes()->get('sentry.release'));
+        $this->assertNull($logs[0]->attributes()->get('mytracelight.release'));
     }
 
     public function testUserAttributesCanBeSetManuallyWithDefaultPiiOff(): void
@@ -383,7 +383,7 @@ final class LogsAggregatorTest extends TestCase
         $this->assertCount(1, $logs);
         $this->assertSame('771a43a4192642f0b136d5159a501700', $logs[0]->getTraceId());
 
-        $parentSpanId = $logs[0]->attributes()->get('sentry.trace.parent_span_id');
+        $parentSpanId = $logs[0]->attributes()->get('mytracelight.trace.parent_span_id');
         $this->assertNotNull($parentSpanId);
         // Log attributes normalize null values to the string "null".
         $this->assertSame('null', $parentSpanId->getValue());
@@ -409,7 +409,7 @@ final class LogsAggregatorTest extends TestCase
         $logs = $aggregator->all();
         $this->assertCount(1, $logs);
         $this->assertSame('771a43a4192642f0b136d5159a501700', $logs[0]->getTraceId());
-        $this->assertSame('1234567890abcdef', $logs[0]->attributes()->get('sentry.trace.parent_span_id')->getValue());
+        $this->assertSame('1234567890abcdef', $logs[0]->attributes()->get('mytracelight.trace.parent_span_id')->getValue());
 
         Scope::clearExternalPropagationContext();
     }

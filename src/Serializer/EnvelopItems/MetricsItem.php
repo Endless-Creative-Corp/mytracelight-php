@@ -22,7 +22,7 @@ class MetricsItem implements EnvelopeItemInterface
         $header = [
             'type' => (string) EventType::metrics(),
             'item_count' => \count($metrics),
-            'content_type' => 'application/vnd.sentry.items.trace-metric+json',
+            'content_type' => 'application/vnd.mytracelight.items.trace-metric+json',
         ];
 
         return \sprintf(

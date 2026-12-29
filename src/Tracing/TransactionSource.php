@@ -6,8 +6,6 @@ namespace MyTraceLight\Tracing;
 
 /**
  * This enum represents all the possible types of transaction sources.
- *
- * @see https://develop.sentry.dev/sdk/event-payloads/transaction/#transaction-annotations
  */
 final class TransactionSource implements \Stringable
 {

@@ -15,7 +15,7 @@ final class HttpTest extends TestCase
         $dsn = Dsn::createFromString('http://public@example.com/1');
 
         $this->assertSame(
-            'Sentry sentry_version=7, sentry_client=mytracelight.sdk.identifier/1.2.3, sentry_key=public',
+            'MyTraceLight mytracelight_version=7, mytracelight_client=mytracelight.sdk.identifier/1.2.3, mytracelight_key=public',
             Http::getMyTraceLightAuthHeader($dsn, 'mytracelight.sdk.identifier', '1.2.3')
         );
     }
@@ -35,8 +35,8 @@ final class HttpTest extends TestCase
             'mytracelight.sdk.identifier',
             '1.2.3',
             [
-                'Content-Type: application/x-sentry-envelope',
-                'X-Sentry-Auth: ' . Http::getMyTraceLightAuthHeader(
+                'Content-Type: application/x-mytracelight-envelope',
+                'X-MyTraceLight-Auth: ' . Http::getMyTraceLightAuthHeader(
                     Dsn::createFromString('http://public@example.com/1'),
                     'mytracelight.sdk.identifier',
                     '1.2.3'
@@ -69,9 +69,9 @@ final class HttpTest extends TestCase
         ];
 
         yield [
-            'X-Sentry-Rate-Limits: 60:transaction:key,2700:default;error;security:organization',
+            'X-MyTraceLight-Rate-Limits: 60:transaction:key,2700:default;error;security:organization',
             [
-                'X-Sentry-Rate-Limits' => [
+                'X-MyTraceLight-Rate-Limits' => [
                     '60:transaction:key,2700:default;error;security:organization',
                 ],
             ],

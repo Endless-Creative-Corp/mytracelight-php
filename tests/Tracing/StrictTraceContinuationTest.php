@@ -86,13 +86,13 @@ final class StrictTraceContinuationTest extends TestCase
 
     public static function strictTraceContinuationDataProvider(): \Generator
     {
-        // First 10 Test cases are modelled after: https://develop.sentry.dev/sdk/telemetry/traces/#stricttracecontinuation
+        // First 10 Test cases cover the combinations of the strictTraceContinuation option
         yield [
             new Options([
                 'strict_trace_continuation' => false,
                 'org_id' => 1,
             ]),
-            'sentry-org_id=1',
+            'mytracelight-org_id=1',
             true,
         ];
 
@@ -109,7 +109,7 @@ final class StrictTraceContinuationTest extends TestCase
             new Options([
                 'strict_trace_continuation' => false,
             ]),
-            'sentry-org_id=1',
+            'mytracelight-org_id=1',
             true,
         ];
 
@@ -126,7 +126,7 @@ final class StrictTraceContinuationTest extends TestCase
                 'strict_trace_continuation' => false,
                 'org_id' => 2,
             ]),
-            'sentry-org_id=1',
+            'mytracelight-org_id=1',
             false,
         ];
 
@@ -135,7 +135,7 @@ final class StrictTraceContinuationTest extends TestCase
                 'strict_trace_continuation' => true,
                 'org_id' => 1,
             ]),
-            'sentry-org_id=1',
+            'mytracelight-org_id=1',
             true,
         ];
 
@@ -152,7 +152,7 @@ final class StrictTraceContinuationTest extends TestCase
             new Options([
                 'strict_trace_continuation' => true,
             ]),
-            'sentry-org_id=1',
+            'mytracelight-org_id=1',
             false,
         ];
 
@@ -169,7 +169,7 @@ final class StrictTraceContinuationTest extends TestCase
                 'strict_trace_continuation' => true,
                 'org_id' => 2,
             ]),
-            'sentry-org_id=1',
+            'mytracelight-org_id=1',
             false,
         ];
 
@@ -178,7 +178,7 @@ final class StrictTraceContinuationTest extends TestCase
                 'strict_trace_continuation' => true,
                 'dsn' => 'http://public@o1.example.com/1',
             ]),
-            'sentry-org_id=1',
+            'mytracelight-org_id=1',
             true,
         ];
 
@@ -188,7 +188,7 @@ final class StrictTraceContinuationTest extends TestCase
                 'dsn' => 'http://public@o1.example.com/1',
                 'org_id' => 2,
             ]),
-            'sentry-org_id=1',
+            'mytracelight-org_id=1',
             false,
         ];
 
@@ -198,7 +198,7 @@ final class StrictTraceContinuationTest extends TestCase
                 'dsn' => 'http://public@o1.example.com/1',
                 'org_id' => 2,
             ]),
-            'sentry-org_id=2',
+            'mytracelight-org_id=2',
             true,
         ];
 
@@ -207,7 +207,7 @@ final class StrictTraceContinuationTest extends TestCase
                 'strict_trace_continuation' => false,
                 'org_id' => 1,
             ]),
-            'sentry-org_id=01',
+            'mytracelight-org_id=01',
             false,
         ];
 
@@ -216,7 +216,7 @@ final class StrictTraceContinuationTest extends TestCase
                 'strict_trace_continuation' => false,
                 'org_id' => 1,
             ]),
-            'sentry-org_id= 1',
+            'mytracelight-org_id= 1',
             true,
         ];
     }

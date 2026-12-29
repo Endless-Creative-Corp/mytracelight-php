@@ -53,9 +53,6 @@
         "ext-excimer": "Enable MyTraceLight profiling with the Excimer PHP extension.",
         "monolog/monolog": "Allow sending log messages to MyTraceLight by using the included Monolog handler."
     },
-    "conflict": {
-        "raven/raven": "*"
-    },
     "autoload": {
         "files": [
             "src/functions.php"

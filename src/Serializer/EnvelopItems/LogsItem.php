@@ -22,7 +22,7 @@ class LogsItem implements EnvelopeItemInterface
         $header = [
             'type' => (string) EventType::logs(),
             'item_count' => \count($logs),
-            'content_type' => 'application/vnd.sentry.items.log+json',
+            'content_type' => 'application/vnd.mytracelight.items.log+json',
         ];
 
         return \sprintf(

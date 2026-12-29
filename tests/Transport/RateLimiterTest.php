@@ -43,16 +43,16 @@ final class RateLimiterTest extends TestCase
             false,
         ];
 
-        yield 'Back-off using X-Sentry-Rate-Limits header with single category' => [
-            new Response(429, ['X-Sentry-Rate-Limits' => ['60:error:org']], ''),
+        yield 'Back-off using X-MyTraceLight-Rate-Limits header with single category' => [
+            new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:error:org']], ''),
             true,
             [
                 EventType::event(),
             ],
         ];
 
-        yield 'Back-off using X-Sentry-Rate-Limits header with multiple categories' => [
-            new Response(429, ['X-Sentry-Rate-Limits' => ['60:error;transaction;metric_bucket:org']], ''),
+        yield 'Back-off using X-MyTraceLight-Rate-Limits header with multiple categories' => [
+            new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:error;transaction;metric_bucket:org']], ''),
             true,
             [
                 EventType::event(),
@@ -60,22 +60,22 @@ final class RateLimiterTest extends TestCase
             ],
         ];
 
-        yield 'Back-off using X-Sentry-Rate-Limits header with profile_chunk category' => [
-            new Response(429, ['X-Sentry-Rate-Limits' => ['60:profile_chunk:org']], ''),
+        yield 'Back-off using X-MyTraceLight-Rate-Limits header with profile_chunk category' => [
+            new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:profile_chunk:org']], ''),
             true,
             [
                 EventType::profileChunk(),
             ],
         ];
 
-        yield 'Back-off using X-Sentry-Rate-Limits header with missing categories should lock them all' => [
-            new Response(429, ['X-Sentry-Rate-Limits' => ['60::org']], ''),
+        yield 'Back-off using X-MyTraceLight-Rate-Limits header with missing categories should lock them all' => [
+            new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60::org']], ''),
             true,
             EventType::cases(),
         ];
 
-        yield 'Do not back-off using X-Sentry-Rate-Limits header with metric_bucket category, namespace foo' => [
-            new Response(429, ['X-Sentry-Rate-Limits' => ['60:metric_bucket:organization:quota_exceeded:foo']], ''),
+        yield 'Do not back-off using X-MyTraceLight-Rate-Limits header with metric_bucket category, namespace foo' => [
+            new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:metric_bucket:organization:quota_exceeded:foo']], ''),
             false,
             [],
         ];
@@ -108,8 +108,8 @@ final class RateLimiterTest extends TestCase
     {
         ClockMock::withClockMock(1644105600);
 
-        // Relay joins multiple rate limits with ", "
-        $this->rateLimiter->handleResponse(new Response(429, ['X-Sentry-Rate-Limits' => ['60:transaction:key, 2700:default;error;security:organization']], ''));
+        // The server joins multiple rate limits with ", "
+        $this->rateLimiter->handleResponse(new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:transaction:key, 2700:default;error;security:organization']], ''));
 
         $this->assertSame(1644105600 + 60, $this->rateLimiter->getDisabledUntil(EventType::transaction()));
         $this->assertSame(1644105600 + 2700, $this->rateLimiter->getDisabledUntil(EventType::event()));
@@ -122,7 +122,7 @@ final class RateLimiterTest extends TestCase
     {
         ClockMock::withClockMock(1644105600);
 
-        $this->rateLimiter->handleResponse(new Response(429, ['X-Sentry-Rate-Limits' => [$rateLimitsHeader]], ''));
+        $this->rateLimiter->handleResponse(new Response(429, ['X-MyTraceLight-Rate-Limits' => [$rateLimitsHeader]], ''));
 
         $this->assertTrue($this->rateLimiter->isRateLimited(RateLimiter::DATA_CATEGORY_ATTACHMENT));
         $this->assertSame($expectedDisabledUntil, $this->rateLimiter->getDisabledUntil(RateLimiter::DATA_CATEGORY_ATTACHMENT));
@@ -137,12 +137,12 @@ final class RateLimiterTest extends TestCase
 
     public static function attachmentRateLimitsDataProvider(): \Generator
     {
-        yield 'Back-off using X-Sentry-Rate-Limits header with attachment category' => [
+        yield 'Back-off using X-MyTraceLight-Rate-Limits header with attachment category' => [
             '60:attachment:organization',
             1644105600 + 60,
         ];
 
-        yield 'Back-off using X-Sentry-Rate-Limits header with attachment_item category' => [
+        yield 'Back-off using X-MyTraceLight-Rate-Limits header with attachment_item category' => [
             '60:attachment_item:organization',
             1644105600 + 60,
         ];
@@ -170,7 +170,7 @@ final class RateLimiterTest extends TestCase
         $this->assertEventTypesAreRateLimited([]);
 
         // Events should be rate-limited for 60 seconds, but transactions should still be allowed to be sent
-        $this->rateLimiter->handleResponse(new Response(429, ['X-Sentry-Rate-Limits' => ['60:error:org']], ''));
+        $this->rateLimiter->handleResponse(new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:error:org']], ''));
 
         $this->assertEventTypesAreRateLimited([EventType::event()]);
 
@@ -180,7 +180,7 @@ final class RateLimiterTest extends TestCase
         $this->assertEventTypesAreRateLimited([]);
 
         // Both events and transactions should be rate-limited if all categories are
-        $this->rateLimiter->handleResponse(new Response(429, ['X-Sentry-Rate-Limits' => ['60:all:org']], ''));
+        $this->rateLimiter->handleResponse(new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:all:org']], ''));
 
         $this->assertEventTypesAreRateLimited(EventType::cases());
 
@@ -194,7 +194,7 @@ final class RateLimiterTest extends TestCase
     {
         ClockMock::withClockMock(1644105600.8);
 
-        $this->rateLimiter->handleResponse(new Response(200, ['X-Sentry-Rate-Limits' => ['1:error:organization']], ''));
+        $this->rateLimiter->handleResponse(new Response(200, ['X-MyTraceLight-Rate-Limits' => ['1:error:organization']], ''));
 
         // 350 ms later (1644105601.15) is still inside the 1-second window ending at 1644105601.8
         ClockMock::withClockMock(1644105601.15);
@@ -206,7 +206,7 @@ final class RateLimiterTest extends TestCase
 
         // Fractional retry_after (0.8s) starting at 1644105602.8 expires at 1644105603.6
         ClockMock::withClockMock(1644105602.8);
-        $this->rateLimiter->handleResponse(new Response(200, ['X-Sentry-Rate-Limits' => ['0.8:error:organization']], ''));
+        $this->rateLimiter->handleResponse(new Response(200, ['X-MyTraceLight-Rate-Limits' => ['0.8:error:organization']], ''));
 
         ClockMock::withClockMock(1644105603.15);
         $this->assertTrue($this->rateLimiter->isRateLimited(EventType::event()));
@@ -235,7 +235,7 @@ final class RateLimiterTest extends TestCase
     {
         yield 'Keep the longest limit of a category within the same header' => [
             [
-                new Response(429, ['X-Sentry-Rate-Limits' => ['2700:default;error;security:organization, 60:error:key']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['2700:default;error;security:organization, 60:error:key']], ''),
             ],
             EventType::event(),
             1644105600 + 2700,
@@ -243,8 +243,8 @@ final class RateLimiterTest extends TestCase
 
         yield 'Keep the longest limit of a category across responses' => [
             [
-                new Response(429, ['X-Sentry-Rate-Limits' => ['2700:error:organization']], ''),
-                new Response(429, ['X-Sentry-Rate-Limits' => ['60:error:key']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['2700:error:organization']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:error:key']], ''),
             ],
             EventType::event(),
             1644105600 + 2700,
@@ -252,8 +252,8 @@ final class RateLimiterTest extends TestCase
 
         yield 'Extend the limit of a category if a longer one is received' => [
             [
-                new Response(429, ['X-Sentry-Rate-Limits' => ['60:error:key']], ''),
-                new Response(429, ['X-Sentry-Rate-Limits' => ['2700:error:organization']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:error:key']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['2700:error:organization']], ''),
             ],
             EventType::event(),
             1644105600 + 2700,
@@ -278,7 +278,7 @@ final class RateLimiterTest extends TestCase
 
         yield 'Round up floating point retry_after' => [
             [
-                new Response(429, ['X-Sentry-Rate-Limits' => ['2700.5:error:organization']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['2700.5:error:organization']], ''),
             ],
             EventType::event(),
             1644105600 + 2701,
@@ -286,7 +286,7 @@ final class RateLimiterTest extends TestCase
 
         yield 'Fall back to the default duration for invalid retry_after' => [
             [
-                new Response(429, ['X-Sentry-Rate-Limits' => ['foo:error:organization']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['foo:error:organization']], ''),
             ],
             EventType::event(),
             1644105600 + 60,
@@ -294,7 +294,7 @@ final class RateLimiterTest extends TestCase
 
         yield 'Ignore empty limits' => [
             [
-                new Response(429, ['X-Sentry-Rate-Limits' => ['60:error:organization,']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:error:organization,']], ''),
             ],
             EventType::transaction(),
             0,
@@ -302,7 +302,7 @@ final class RateLimiterTest extends TestCase
 
         yield 'Apply limits without categories to all categories' => [
             [
-                new Response(429, ['X-Sentry-Rate-Limits' => ['10']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['10']], ''),
             ],
             EventType::transaction(),
             1644105600 + 10,
@@ -310,7 +310,7 @@ final class RateLimiterTest extends TestCase
 
         yield 'Apply limits following a limit without categories' => [
             [
-                new Response(429, ['X-Sentry-Rate-Limits' => ['60:error:organization, 10, 2700:transaction:key']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:error:organization, 10, 2700:transaction:key']], ''),
             ],
             EventType::transaction(),
             1644105600 + 2700,

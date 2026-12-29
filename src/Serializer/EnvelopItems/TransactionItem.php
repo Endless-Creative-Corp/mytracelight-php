@@ -154,7 +154,7 @@ class TransactionItem implements EnvelopeItemInterface
             $genAiHeaders = [
                 'type' => 'span',
                 'item_count' => \count($genAiSpans),
-                'content_type' => 'application/vnd.sentry.items.span.v2+json',
+                'content_type' => 'application/vnd.mytracelight.items.span.v2+json',
             ];
 
             return \sprintf("%s\n%s\n%s\n%s", JSON::encode($header), JSON::encode($payload), JSON::encode($genAiHeaders), JSON::encode($genAi));
@@ -277,15 +277,15 @@ class TransactionItem implements EnvelopeItemInterface
     private static function collectV2Attributes(Span $span, Event $event): AttributeBag
     {
         $attributes = new AttributeBag();
-        $attributes->setUnlessNull('sentry.op', $span->getOp());
-        $attributes->set('sentry.origin', $span->getOrigin() ?? 'manual');
-        $attributes->setUnlessNull('sentry.release', $event->getRelease());
-        $attributes->setUnlessNull('sentry.environment', $event->getEnvironment());
+        $attributes->setUnlessNull('mytracelight.op', $span->getOp());
+        $attributes->set('mytracelight.origin', $span->getOrigin() ?? 'manual');
+        $attributes->setUnlessNull('mytracelight.release', $event->getRelease());
+        $attributes->setUnlessNull('mytracelight.environment', $event->getEnvironment());
         $attributes->setUnlessNull('server.address', $event->getServerName());
-        $attributes->setUnlessNull('sentry.segment.name', $event->getTransaction());
-        $attributes->set('sentry.sdk.name', $event->getSdkPayload()['name'] ?? null);
-        $attributes->set('sentry.sdk.version', $event->getSdkPayload()['version'] ?? null);
-        $attributes->set('sentry.segment.id', $event->getContexts()['trace']['span_id'] ?? null);
+        $attributes->setUnlessNull('mytracelight.segment.name', $event->getTransaction());
+        $attributes->set('mytracelight.sdk.name', $event->getSdkPayload()['name'] ?? null);
+        $attributes->set('mytracelight.sdk.version', $event->getSdkPayload()['version'] ?? null);
+        $attributes->set('mytracelight.segment.id', $event->getContexts()['trace']['span_id'] ?? null);
 
         foreach ($span->getTags() as $key => $value) {
             $attributes->set($key, $value);

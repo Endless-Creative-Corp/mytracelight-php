@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyTraceLight\Logs;
 
 /**
- * @see: https://develop.sentry.dev/sdk/telemetry/logs/#log-severity-level
+ * This enum represents all the possible severity levels of a log.
  */
 class LogLevel
 {

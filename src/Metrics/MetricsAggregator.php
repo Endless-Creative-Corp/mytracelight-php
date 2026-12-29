@@ -93,13 +93,13 @@ final class MetricsAggregator
             $metricFlushThreshold = $options->getMetricFlushThreshold();
 
             $defaultAttributes = [
-                'sentry.environment' => $options->getEnvironment() ?? Event::DEFAULT_ENVIRONMENT,
+                'mytracelight.environment' => $options->getEnvironment() ?? Event::DEFAULT_ENVIRONMENT,
                 'server.address' => $options->getServerName(),
             ];
 
             if ($client instanceof Client) {
-                $defaultAttributes['sentry.sdk.name'] = $client->getSdkIdentifier();
-                $defaultAttributes['sentry.sdk.version'] = $client->getSdkVersion();
+                $defaultAttributes['mytracelight.sdk.name'] = $client->getSdkIdentifier();
+                $defaultAttributes['mytracelight.sdk.version'] = $client->getSdkVersion();
             }
 
             $hub->configureScope(static function (Scope $scope) use (&$defaultAttributes) {
@@ -119,7 +119,7 @@ final class MetricsAggregator
 
             $release = $options->getRelease();
             if ($release !== null) {
-                $defaultAttributes['sentry.release'] = $release;
+                $defaultAttributes['mytracelight.release'] = $release;
             }
 
             $attributes += $defaultAttributes;

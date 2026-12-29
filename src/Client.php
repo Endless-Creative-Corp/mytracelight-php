@@ -129,8 +129,8 @@ class Client implements ClientInterface
 
         $endpoint = $dsn->getCspReportEndpointUrl();
         $query = array_filter([
-            'sentry_release' => $this->options->getRelease(),
-            'sentry_environment' => $this->options->getEnvironment(),
+            'mytracelight_release' => $this->options->getRelease(),
+            'mytracelight_environment' => $this->options->getEnvironment(),
         ]);
 
         if (!empty($query)) {

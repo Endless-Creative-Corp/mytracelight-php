@@ -23,7 +23,7 @@ final class TransactionMetadataTest extends TestCase
 
     public static function constructorDataProvider(): \Generator
     {
-        $samplingContext = DynamicSamplingContext::fromHeader('sentry-public_key=public,sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-sample_rate=1');
+        $samplingContext = DynamicSamplingContext::fromHeader('mytracelight-public_key=public,mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-sample_rate=1');
         $source = TransactionSource::custom();
 
         yield [
@@ -75,7 +75,7 @@ final class TransactionMetadataTest extends TestCase
 
     public function testGettersAndSetters(): void
     {
-        $samplingContext = DynamicSamplingContext::fromHeader('sentry-public_key=public,sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-sample_rate=1');
+        $samplingContext = DynamicSamplingContext::fromHeader('mytracelight-public_key=public,mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-sample_rate=1');
         $source = TransactionSource::task();
 
         $transactionMetadata = new TransactionMetadata();

@@ -146,7 +146,7 @@ class LogsHandler implements HandlerInterface
      */
     protected function compileAttributes($record): array
     {
-        $attributes = array_merge($record['context'], $record['extra'], ['sentry.origin' => 'auto.log.monolog']);
+        $attributes = array_merge($record['context'], $record['extra'], ['mytracelight.origin' => 'auto.log.monolog']);
 
         // Context and extra take precedence over the channel, matching the previous merge order
         if ($this->includeChannel && !\array_key_exists('channel', $attributes)) {

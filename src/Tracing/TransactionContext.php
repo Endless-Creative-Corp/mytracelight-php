@@ -127,7 +127,7 @@ final class TransactionContext extends SpanContext
     /**
      * Returns a context populated with the data of the given environment variables.
      *
-     * @param string $mytracelightTrace The sentry-trace value from the environment
+     * @param string $mytracelightTrace The mytracelight-trace value from the environment
      * @param string $baggage     The baggage header value from the environment
      */
     public static function fromEnvironment(string $mytracelightTrace, string $baggage): self
@@ -138,7 +138,7 @@ final class TransactionContext extends SpanContext
     /**
      * Returns a context populated with the data of the given headers.
      *
-     * @param string $mytracelightTraceHeader The sentry-trace header from an incoming request
+     * @param string $mytracelightTraceHeader The mytracelight-trace header from an incoming request
      * @param string $baggageHeader     The baggage header from an incoming request
      */
     public static function fromHeaders(string $mytracelightTraceHeader, string $baggageHeader): self

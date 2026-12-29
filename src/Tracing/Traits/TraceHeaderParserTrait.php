@@ -15,14 +15,14 @@ use MyTraceLight\Tracing\TraceId;
 trait TraceHeaderParserTrait
 {
     /**
-     * @var string The regex for parsing the sentry-trace header
+     * @var string The regex for parsing the mytracelight-trace header
      */
     private static $mytracelightTraceparentHeaderRegex = '/^[ \\t]*(?<trace_id>[0-9a-f]{32})?-?(?<span_id>[0-9a-f]{16})?-?(?<sampled>[01])?[ \\t]*$/i';
 
     /**
-     * Parses the sentry-trace and baggage headers and returns the extracted data.
+     * Parses the mytracelight-trace and baggage headers and returns the extracted data.
      *
-     * @param string $mytracelightTrace The sentry-trace header value
+     * @param string $mytracelightTrace The mytracelight-trace header value
      * @param string $baggage     The baggage header value
      *
      * @return array{
@@ -132,7 +132,7 @@ trait TraceHeaderParserTrait
         $client = $hub->getClient();
         if ($client !== null) {
             $client->getOptions()->getLoggerOrNullLogger()->debug(
-                'Ignoring invalid sentry-sample_rand baggage value because it must be a numeric value in the range [0, 1).',
+                'Ignoring invalid mytracelight-sample_rand baggage value because it must be a numeric value in the range [0, 1).',
                 ['sample_rand' => $sampleRand]
             );
         }

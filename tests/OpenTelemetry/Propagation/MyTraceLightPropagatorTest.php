@@ -34,7 +34,7 @@ class MyTraceLightPropagatorTest extends TestCase
     {
         $propagator = new MyTraceLightPropagator();
 
-        $this->assertSame(['sentry-trace'], $propagator->fields());
+        $this->assertSame(['mytracelight-trace'], $propagator->fields());
     }
 
     public function testInjectEmpty(): void
@@ -72,7 +72,7 @@ class MyTraceLightPropagatorTest extends TestCase
         );
 
         $this->assertSame(
-            ['sentry-trace' => $expected],
+            ['mytracelight-trace' => $expected],
             $carrier
         );
     }

@@ -6,8 +6,6 @@ namespace MyTraceLight;
 
 /**
  * This class stores the information about the authenticated user for a request.
- *
- * @see https://develop.sentry.dev/sdk/event-payloads/types/#user
  */
 final class UserDataBag
 {

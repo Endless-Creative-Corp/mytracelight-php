@@ -121,7 +121,7 @@ final class TransactionContextTest extends TestCase
 
         yield [
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
-            'sentry-public_key=public,sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-sample_rate=1',
+            'mytracelight-public_key=public,mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-sample_rate=1',
             new SpanId('566e3688a61d4bc8'),
             new TraceId('566e3688a61d4bc888951642d6f14a19'),
             true,
@@ -147,7 +147,7 @@ final class TransactionContextTest extends TestCase
     {
         $context = TransactionContext::fromHeaders(
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
-            'sentry-sample_rate=0.4,sentry-sample_rand=' . rawurlencode($sampleRand)
+            'mytracelight-sample_rate=0.4,mytracelight-sample_rand=' . rawurlencode($sampleRand)
         );
 
         $generatedSampleRand = $context->getMetadata()->getSampleRand();
@@ -159,7 +159,7 @@ final class TransactionContextTest extends TestCase
 
     public function testSampleRandIsIgnoredWithoutMyTraceLightTraceHeader(): void
     {
-        $context = TransactionContext::fromHeaders('', 'sentry-sample_rand=-1.0');
+        $context = TransactionContext::fromHeaders('', 'mytracelight-sample_rand=-1.0');
         $sampleRand = $context->getMetadata()->getSampleRand();
 
         $this->assertNotNull($sampleRand);
@@ -173,7 +173,7 @@ final class TransactionContextTest extends TestCase
         $logger->expects($this->once())
             ->method('debug')
             ->with(
-                $this->stringContains('Ignoring invalid sentry-sample_rand baggage value'),
+                $this->stringContains('Ignoring invalid mytracelight-sample_rand baggage value'),
                 ['sample_rand' => '-1.0']
             );
 
@@ -186,7 +186,7 @@ final class TransactionContextTest extends TestCase
         try {
             TransactionContext::fromHeaders(
                 '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8',
-                'sentry-sample_rand=-1.0'
+                'mytracelight-sample_rand=-1.0'
             );
         } finally {
             MyTraceLightSdk::setCurrentHub(new Hub());
@@ -205,7 +205,7 @@ final class TransactionContextTest extends TestCase
     {
         $context = TransactionContext::fromHeaders(
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-0',
-            'sentry-sample_rate=0.4'
+            'mytracelight-sample_rate=0.4'
         );
 
         $sampleRand = $context->getMetadata()->getSampleRand();
@@ -218,7 +218,7 @@ final class TransactionContextTest extends TestCase
 
     public function testParentSamplingRateIsIgnoredWithoutMyTraceLightTraceHeader(): void
     {
-        $context = TransactionContext::fromHeaders('', 'sentry-sample_rate=1');
+        $context = TransactionContext::fromHeaders('', 'mytracelight-sample_rate=1');
 
         $this->assertNull($context->getMetadata()->getParentSamplingRate());
     }

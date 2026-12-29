@@ -22,5 +22,3 @@
 /.git-blame-ignore-revs export-ignore
 /analysis-baseline.toml export-ignore
 /mago.toml export-ignore
-/decision-model-linter export-ignore
-/warden.toml export-ignore

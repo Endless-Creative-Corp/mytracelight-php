@@ -103,8 +103,6 @@ class Span
 
     /**
      * @var string|null The trace origin of the span. If no origin is set, the span is considered to be "manual".
-     *
-     * @see https://develop.sentry.dev/sdk/performance/trace-origin/
      */
     protected $origin;
 
@@ -600,7 +598,7 @@ class Span
     }
 
     /**
-     * Returns a string that can be used for the `sentry-trace` header & meta tag.
+     * Returns a string that can be used for the `mytracelight-trace` header & meta tag.
      */
     public function toTraceparent(): string
     {

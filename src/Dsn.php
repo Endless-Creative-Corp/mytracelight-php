@@ -190,7 +190,7 @@ final class Dsn implements \Stringable
      */
     public function getCspReportEndpointUrl(): string
     {
-        return $this->getBaseEndpointUrl() . '/security/?sentry_key=' . $this->publicKey;
+        return $this->getBaseEndpointUrl() . '/security/?mytracelight_key=' . $this->publicKey;
     }
 
     /**

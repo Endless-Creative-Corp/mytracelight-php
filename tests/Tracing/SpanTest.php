@@ -131,13 +131,13 @@ final class SpanTest extends TestCase
         ];
 
         yield [
-            'sentry-public_key=public,sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-sample_rate=1',
-            'sentry-public_key=public,sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-sample_rate=1',
+            'mytracelight-public_key=public,mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-sample_rate=1',
+            'mytracelight-public_key=public,mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-sample_rate=1',
         ];
 
         yield [
-            'sentry-public_key=public,sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-sample_rate=1,foo=bar,bar=baz',
-            'sentry-public_key=public,sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-sample_rate=1',
+            'mytracelight-public_key=public,mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-sample_rate=1,foo=bar,bar=baz',
+            'mytracelight-public_key=public,mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-sample_rate=1',
         ];
     }
 

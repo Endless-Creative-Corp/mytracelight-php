@@ -453,14 +453,14 @@ TEXT
 {"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"event_id":"fc9442f5aef34234bb22b9a615e30ccd"}
 {"type":"transaction","content_type":"application\/json"}
 {"timestamp":1597790835,"platform":"php","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]},"transaction":"POST \/ai\/chat","contexts":{"trace":{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"5dd538dc297544cc"}},"spans":[{"span_id":"b01b9f6349558cd1","trace_id":"21160e9b836d479f81611368b2aa3d2c","start_timestamp":1597790836,"origin":"manual","parent_span_id":"5dd538dc297544cc","timestamp":1597790836.25,"status":"ok","description":"GET https:\/\/api.example.com\/models","op":"http.client","data":{"url":"https:\/\/api.example.com\/models","method":"GET"},"tags":{"http.status_code":"200"}}]}
-{"type":"span","item_count":2,"content_type":"application\/vnd.sentry.items.span.v2+json"}
-{"items":[{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"a01b9f6349558cd1","name":"chat.completions create","is_segment":false,"start_timestamp":1597790836.5,"attributes":{"sentry.op":{"type":"string","value":"gen_ai.chat"},"sentry.origin":{"type":"string","value":"auto.ai.openai"},"sentry.segment.name":{"type":"string","value":"POST \/ai\/chat"},"sentry.sdk.name":{"type":"string","value":"mytracelight.php"},"sentry.sdk.version":{"type":"string","value":"$sdkVersion"},"sentry.segment.id":{"type":"string","value":"5dd538dc297544cc"},"ai.provider":{"type":"string","value":"openai"},"ai.operation":{"type":"string","value":"chat"},"gen_ai.request.model":{"type":"string","value":"gpt-4o-mini"},"gen_ai.response.streaming":{"type":"boolean","value":true},"gen_ai.usage.input_tokens":{"type":"integer","value":12},"gen_ai.request.temperature":{"type":"double","value":0.7}},"status":"ok","end_timestamp":1597790837.25,"parent_span_id":"b01b9f6349558cd1"},{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"a01b9f6349558cd2","name":"embeddings create","is_segment":false,"start_timestamp":1597790837.5,"attributes":{"sentry.op":{"type":"string","value":"gen_ai.embeddings"},"sentry.origin":{"type":"string","value":"manual"},"sentry.segment.name":{"type":"string","value":"POST \/ai\/chat"},"sentry.sdk.name":{"type":"string","value":"mytracelight.php"},"sentry.sdk.version":{"type":"string","value":"$sdkVersion"},"sentry.segment.id":{"type":"string","value":"5dd538dc297544cc"},"gen_ai.request.model":{"type":"string","value":"text-embedding-3-small"},"gen_ai.usage.input_tokens":{"type":"integer","value":7}},"status":"error","end_timestamp":1597790838,"parent_span_id":"a01b9f6349558cd1"}],"version":2}
+{"type":"span","item_count":2,"content_type":"application\/vnd.mytracelight.items.span.v2+json"}
+{"items":[{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"a01b9f6349558cd1","name":"chat.completions create","is_segment":false,"start_timestamp":1597790836.5,"attributes":{"mytracelight.op":{"type":"string","value":"gen_ai.chat"},"mytracelight.origin":{"type":"string","value":"auto.ai.openai"},"mytracelight.segment.name":{"type":"string","value":"POST \/ai\/chat"},"mytracelight.sdk.name":{"type":"string","value":"mytracelight.php"},"mytracelight.sdk.version":{"type":"string","value":"$sdkVersion"},"mytracelight.segment.id":{"type":"string","value":"5dd538dc297544cc"},"ai.provider":{"type":"string","value":"openai"},"ai.operation":{"type":"string","value":"chat"},"gen_ai.request.model":{"type":"string","value":"gpt-4o-mini"},"gen_ai.response.streaming":{"type":"boolean","value":true},"gen_ai.usage.input_tokens":{"type":"integer","value":12},"gen_ai.request.temperature":{"type":"double","value":0.7}},"status":"ok","end_timestamp":1597790837.25,"parent_span_id":"b01b9f6349558cd1"},{"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"a01b9f6349558cd2","name":"embeddings create","is_segment":false,"start_timestamp":1597790837.5,"attributes":{"mytracelight.op":{"type":"string","value":"gen_ai.embeddings"},"mytracelight.origin":{"type":"string","value":"manual"},"mytracelight.segment.name":{"type":"string","value":"POST \/ai\/chat"},"mytracelight.sdk.name":{"type":"string","value":"mytracelight.php"},"mytracelight.sdk.version":{"type":"string","value":"$sdkVersion"},"mytracelight.segment.id":{"type":"string","value":"5dd538dc297544cc"},"gen_ai.request.model":{"type":"string","value":"text-embedding-3-small"},"gen_ai.usage.input_tokens":{"type":"integer","value":7}},"status":"error","end_timestamp":1597790838,"parent_span_id":"a01b9f6349558cd1"}],"version":2}
 TEXT
             ,
         ];
 
         $event = Event::createTransaction(new EventId('fc9442f5aef34234bb22b9a615e30ccd'));
-        $event->setSdkMetadata('dynamic_sampling_context', DynamicSamplingContext::fromHeader('sentry-public_key=public,sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-sample_rate=1'));
+        $event->setSdkMetadata('dynamic_sampling_context', DynamicSamplingContext::fromHeader('mytracelight-public_key=public,mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-sample_rate=1'));
         $event->setSdkMetadata('transaction_metadata', new TransactionMetadata());
 
         yield [
@@ -574,7 +574,7 @@ TEXT
             $event,
             <<<TEXT
 {"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
-{"type":"log","item_count":1,"content_type":"application\/vnd.sentry.items.log+json"}
+{"type":"log","item_count":1,"content_type":"application\/vnd.mytracelight.items.log+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","level":"info","body":"A log message","attributes":{"foo":{"type":"string","value":"bar"}}}]}
 TEXT
             ,
@@ -591,7 +591,7 @@ TEXT
             $event,
             <<<TEXT
 {"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
-{"type":"log","item_count":2,"content_type":"application\/vnd.sentry.items.log+json"}
+{"type":"log","item_count":2,"content_type":"application\/vnd.mytracelight.items.log+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","level":"info","body":"A log message","attributes":{}},{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","level":"info","body":"A log message","attributes":{"0":{"type":"string","value":"zero"}}}]}
 TEXT
             ,
@@ -606,7 +606,7 @@ TEXT
             $event,
             <<<TEXT
 {"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
-{"type":"trace_metric","item_count":1,"content_type":"application\/vnd.sentry.items.trace-metric+json"}
+{"type":"trace_metric","item_count":1,"content_type":"application\/vnd.mytracelight.items.trace-metric+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"d051f34163cd45fb","name":"test-counter","value":5,"unit":"bit","type":"counter","attributes":{}}]}
 TEXT
         ];
@@ -620,7 +620,7 @@ TEXT
             $event,
             <<<TEXT
 {"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
-{"type":"trace_metric","item_count":1,"content_type":"application\/vnd.sentry.items.trace-metric+json"}
+{"type":"trace_metric","item_count":1,"content_type":"application\/vnd.mytracelight.items.trace-metric+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"d051f34163cd45fb","name":"test-counter","value":5,"unit":"bit","type":"counter","attributes":{"foo":{"type":"string","value":"bar"}}}]}
 TEXT
         ];
@@ -634,7 +634,7 @@ TEXT
             $event,
             <<<TEXT
 {"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
-{"type":"trace_metric","item_count":1,"content_type":"application\/vnd.sentry.items.trace-metric+json"}
+{"type":"trace_metric","item_count":1,"content_type":"application\/vnd.mytracelight.items.trace-metric+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"d051f34163cd45fb","name":"test-gauge","value":5,"unit":"second","type":"gauge","attributes":{"foo":{"type":"string","value":"bar"}}}]}
 TEXT
         ];
@@ -648,7 +648,7 @@ TEXT
             $event,
             <<<TEXT
 {"sent_at":"2020-08-18T22:47:15Z","dsn":"http:\/\/public@example.com\/mytracelight\/1","sdk":{"name":"mytracelight.php","version":"$sdkVersion","packages":[{"name":"composer:mytracelight\/mytracelight","version":"$sdkVersion"}]}}
-{"type":"trace_metric","item_count":1,"content_type":"application\/vnd.sentry.items.trace-metric+json"}
+{"type":"trace_metric","item_count":1,"content_type":"application\/vnd.mytracelight.items.trace-metric+json"}
 {"items":[{"timestamp":1597790835,"trace_id":"21160e9b836d479f81611368b2aa3d2c","span_id":"d051f34163cd45fb","name":"test-distribution","value":5,"unit":"day","type":"distribution","attributes":{"foo":{"type":"string","value":"bar"}}}]}
 TEXT
         ];

@@ -80,7 +80,7 @@ final class PropagationContextTest extends TestCase
 
         yield [
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
-            'sentry-public_key=public,sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-sample_rate=1',
+            'mytracelight-public_key=public,mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-sample_rate=1',
             new TraceId('566e3688a61d4bc888951642d6f14a19'),
             new SpanId('566e3688a61d4bc8'),
             true,
@@ -106,11 +106,11 @@ final class PropagationContextTest extends TestCase
 
     public function testToBaggage(): void
     {
-        $dynamicSamplingContext = DynamicSamplingContext::fromHeader('sentry-trace_id=566e3688a61d4bc888951642d6f14a19');
+        $dynamicSamplingContext = DynamicSamplingContext::fromHeader('mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19');
         $propagationContext = PropagationContext::fromDefaults();
         $propagationContext->setDynamicSamplingContext($dynamicSamplingContext);
 
-        $this->assertSame('sentry-trace_id=566e3688a61d4bc888951642d6f14a19', $propagationContext->toBaggage());
+        $this->assertSame('mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19', $propagationContext->toBaggage());
     }
 
     public function testGetTraceContext(): void
@@ -143,7 +143,7 @@ final class PropagationContextTest extends TestCase
     {
         $propagationContext = PropagationContext::fromHeaders(
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-1',
-            'sentry-sample_rate=0.4,sentry-sample_rand=' . rawurlencode($sampleRand)
+            'mytracelight-sample_rate=0.4,mytracelight-sample_rand=' . rawurlencode($sampleRand)
         );
 
         $generatedSampleRand = $propagationContext->getSampleRand();
@@ -155,7 +155,7 @@ final class PropagationContextTest extends TestCase
 
     public function testSampleRandIsIgnoredWithoutMyTraceLightTraceHeader(): void
     {
-        $propagationContext = PropagationContext::fromHeaders('', 'sentry-sample_rand=-1.0');
+        $propagationContext = PropagationContext::fromHeaders('', 'mytracelight-sample_rand=-1.0');
         $sampleRand = $propagationContext->getSampleRand();
 
         $this->assertNotNull($sampleRand);
@@ -175,7 +175,7 @@ final class PropagationContextTest extends TestCase
     {
         $propagationContext = PropagationContext::fromHeaders(
             '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8-0',
-            'sentry-sample_rate=0.4'
+            'mytracelight-sample_rate=0.4'
         );
 
         $sampleRand = $propagationContext->getSampleRand();

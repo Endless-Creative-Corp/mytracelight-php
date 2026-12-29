@@ -173,7 +173,7 @@ final class OTLPIntegrationTest extends TestCase
 
         $this->assertCount(1, StubOtelHttpClient::$requests);
         $this->assertSame('https://example.com/api/1/integration/otlp/v1/traces/', (string) StubOtelHttpClient::$requests[0]->getUri());
-        $this->assertStringContainsString('sentry_key=public', StubOtelHttpClient::$requests[0]->getHeaderLine('X-Sentry-Auth'));
+        $this->assertStringContainsString('mytracelight_key=public', StubOtelHttpClient::$requests[0]->getHeaderLine('X-MyTraceLight-Auth'));
     }
 
     public function testSetupOnceLogsAndSkipsWhenExistingTracerProviderCannotBeModified(): void
@@ -222,7 +222,7 @@ final class OTLPIntegrationTest extends TestCase
 
         $this->assertCount(1, StubOtelHttpClient::$requests);
         $this->assertSame('http://collector:4318/v1/traces', (string) StubOtelHttpClient::$requests[0]->getUri());
-        $this->assertSame('', StubOtelHttpClient::$requests[0]->getHeaderLine('X-Sentry-Auth'));
+        $this->assertSame('', StubOtelHttpClient::$requests[0]->getHeaderLine('X-MyTraceLight-Auth'));
     }
 
     public function testSetupOnceLogsAndSkipsExporterSetupWhenEndpointCannotBeResolved(): void

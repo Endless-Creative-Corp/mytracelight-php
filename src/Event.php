@@ -351,8 +351,6 @@ final class Event
     /**
      * Gets the SDK playload that will be sent to MyTraceLight.
      *
-     * @see https://develop.sentry.dev/sdk/data-model/event-payloads/sdk/
-     *
      * @return array{name: string, version: string, packages: SdkPackageEntry[]}
      *
      * @internal

@@ -45,7 +45,7 @@ final class RateLimiter
      * The name of the header to look at to know the rate limits for the events
      * categories supported by the server.
      */
-    private const RATE_LIMITS_HEADER = 'X-Sentry-Rate-Limits';
+    private const RATE_LIMITS_HEADER = 'X-MyTraceLight-Rate-Limits';
 
     /**
      * The name of the header to look at to know after how many seconds the HTTP
@@ -196,7 +196,7 @@ final class RateLimiter
     }
 
     /**
-     * Parses the number of seconds of a limit in the X-Sentry-Rate-Limits header,
+     * Parses the number of seconds of a limit in the X-MyTraceLight-Rate-Limits header,
      * which can be either an integer or a floating point number.
      */
     private function parseRateLimitRetryAfter(string $retryAfter): float

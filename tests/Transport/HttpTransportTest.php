@@ -435,7 +435,7 @@ final class HttpTransportTest extends TestCase
                 429,
                 [
                     'Retry-After' => ['60'],
-                    'X-Sentry-Rate-Limits' => ['60:error:organization'],
+                    'X-MyTraceLight-Rate-Limits' => ['60:error:organization'],
                 ],
                 '{"detail":"event submission rejected with_reason: RateLimited"}'
             ));
@@ -485,7 +485,7 @@ final class HttpTransportTest extends TestCase
         $this->httpClient->expects($this->exactly(2))
             ->method('sendRequest')
             ->willReturnOnConsecutiveCalls(
-                new Response(429, ['X-Sentry-Rate-Limits' => ['60:profile:key']], ''),
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:profile:key']], ''),
                 new Response(200, [], '')
             );
 
@@ -544,7 +544,7 @@ final class HttpTransportTest extends TestCase
         $this->httpClient->expects($this->exactly(2))
             ->method('sendRequest')
             ->willReturnOnConsecutiveCalls(
-                new Response(200, ['X-Sentry-Rate-Limits' => [$rateLimitsHeader]], ''),
+                new Response(200, ['X-MyTraceLight-Rate-Limits' => [$rateLimitsHeader]], ''),
                 new Response(200, [], '')
             );
 
@@ -613,7 +613,7 @@ final class HttpTransportTest extends TestCase
 
         $this->httpClient->expects($this->exactly(2))
             ->method('sendRequest')
-            ->willReturn(new Response(200, ['X-Sentry-Rate-Limits' => ['60:profile:organization']], ''));
+            ->willReturn(new Response(200, ['X-MyTraceLight-Rate-Limits' => ['60:profile:organization']], ''));
 
         // First request informs about a rate limit unrelated to attachments
         $transport->send(Event::createEvent());
@@ -650,7 +650,7 @@ final class HttpTransportTest extends TestCase
         $this->httpClient->expects($this->exactly(1))
             ->method('sendRequest')
             ->willReturn(
-                new Response(429, ['X-Sentry-Rate-Limits' => ['60:monitor:key']], '')
+                new Response(429, ['X-MyTraceLight-Rate-Limits' => ['60:monitor:key']], '')
             );
 
         $result = $transport->send($event);

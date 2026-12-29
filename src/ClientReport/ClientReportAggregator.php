@@ -72,7 +72,7 @@ class ClientReportAggregator
                 break;
             case EventType::transaction():
                 $this->add(DataCategory::transaction(), $reason, 1);
-                // Relay extracts an additional span from the transaction itself
+                // The server extracts an additional span from the transaction itself
                 $this->add(DataCategory::span(), $reason, \count($event->getSpans()) + 1);
 
                 if ($event->getSdkMetadata('profile') !== null) {

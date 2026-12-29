@@ -31,7 +31,7 @@ final class StacktraceBuilder
         $this->frameBuilder = new FrameBuilder($options, $representationSerializer);
 
         if (PHPConfiguration::isBooleanIniOptionEnabled('zend.exception_ignore_args')) {
-            $options->getLoggerOrNullLogger()->warning('The "zend.exception_ignore_args" PHP setting is enabled which results in missing stack trace arguments, see: https://docs.mytracelight.my.id/platforms/php/troubleshooting/#missing-variables-in-stack-traces.');
+            $options->getLoggerOrNullLogger()->warning('The "zend.exception_ignore_args" PHP setting is enabled which results in missing stack trace arguments, see: https://app.mytracelight.my.id/docs.');
         }
     }
 

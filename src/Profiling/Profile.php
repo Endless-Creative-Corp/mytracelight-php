@@ -20,8 +20,6 @@ use MyTraceLight\Util\MyTraceLightUid;
  * Type definition of the MyTraceLight profile format.
  * All fields are none otpional.
  *
- * @see https://develop.sentry.dev/sdk/sample-format/
- *
  * @phpstan-import-type ExcimerLogStackEntry from ExcimerLogConverter
  *
  * @phpstan-type MyTraceLightProfileFrame array{

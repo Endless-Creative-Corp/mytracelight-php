@@ -549,7 +549,7 @@ function addFeatureFlag(string $name, bool $result): void
 
 /**
  * Adds an attachment to the current scope. For large attachments, it might be helpful
- * to use the SDK Sidecar Transport: https://docs.mytracelight.my.id/platforms/php/agent/.
+ * to use the SDK Sidecar Transport: https://app.mytracelight.my.id/docs.
  */
 function addAttachment(Attachment $attachment): void
 {

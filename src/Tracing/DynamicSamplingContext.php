@@ -10,12 +10,10 @@ use MyTraceLight\State\Scope;
 
 /**
  * This class represents the Dynamic Sampling Context (dsc).
- *
- * @see https://develop.sentry.dev/sdk/performance/dynamic-sampling-context/
  */
 final class DynamicSamplingContext
 {
-    private const MYTRACELIGHT_ENTRY_PREFIX = 'sentry-';
+    private const MYTRACELIGHT_ENTRY_PREFIX = 'mytracelight-';
 
     /**
      * @var array<string, string> The dsc entries
@@ -150,8 +148,6 @@ final class DynamicSamplingContext
 
     /**
      * Create a dsc object.
-     *
-     * @see https://develop.sentry.dev/sdk/performance/dynamic-sampling-context/#baggage-header
      */
     public static function fromTransaction(Transaction $transaction, HubInterface $hub): self
     {

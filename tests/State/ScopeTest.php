@@ -846,7 +846,7 @@ final class ScopeTest extends TestCase
 
     public function testApplyToEventKeepsDynamicSamplingContextOfEventWithoutSpanOnScope(): void
     {
-        $dynamicSamplingContext = DynamicSamplingContext::fromHeader('sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-transaction=foo');
+        $dynamicSamplingContext = DynamicSamplingContext::fromHeader('mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-transaction=foo');
 
         $event = Event::createTransaction();
         $event->setSdkMetadata('dynamic_sampling_context', $dynamicSamplingContext);
@@ -863,7 +863,7 @@ final class ScopeTest extends TestCase
 
     public function testApplyToEventKeepsDynamicSamplingContextOfEventWithOtherTransactionOnScope(): void
     {
-        $dynamicSamplingContext = DynamicSamplingContext::fromHeader('sentry-trace_id=566e3688a61d4bc888951642d6f14a19,sentry-transaction=foo');
+        $dynamicSamplingContext = DynamicSamplingContext::fromHeader('mytracelight-trace_id=566e3688a61d4bc888951642d6f14a19,mytracelight-transaction=foo');
 
         $event = Event::createTransaction();
         $event->setSdkMetadata('dynamic_sampling_context', $dynamicSamplingContext);

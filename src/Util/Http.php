@@ -15,12 +15,12 @@ final class Http
     public static function getMyTraceLightAuthHeader(Dsn $dsn, string $sdkIdentifier, string $sdkVersion): string
     {
         $authHeader = [
-            'sentry_version=' . Client::PROTOCOL_VERSION,
-            'sentry_client=' . $sdkIdentifier . '/' . $sdkVersion,
-            'sentry_key=' . $dsn->getPublicKey(),
+            'mytracelight_version=' . Client::PROTOCOL_VERSION,
+            'mytracelight_client=' . $sdkIdentifier . '/' . $sdkVersion,
+            'mytracelight_key=' . $dsn->getPublicKey(),
         ];
 
-        return 'Sentry ' . implode(', ', $authHeader);
+        return 'MyTraceLight ' . implode(', ', $authHeader);
     }
 
     /**
@@ -29,8 +29,8 @@ final class Http
     public static function getRequestHeaders(Dsn $dsn, string $sdkIdentifier, string $sdkVersion): array
     {
         return [
-            'Content-Type: application/x-sentry-envelope',
-            'X-Sentry-Auth: ' . self::getMyTraceLightAuthHeader($dsn, $sdkIdentifier, $sdkVersion),
+            'Content-Type: application/x-mytracelight-envelope',
+            'X-MyTraceLight-Auth: ' . self::getMyTraceLightAuthHeader($dsn, $sdkIdentifier, $sdkVersion),
         ];
     }
 

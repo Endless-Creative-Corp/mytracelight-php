@@ -44,7 +44,6 @@ final class PayloadSerializer implements PayloadSerializerInterface
     {
         $envelopeHeader = null;
         if ($event->getType() !== EventType::clientReport()) {
-            // @see https://develop.sentry.dev/sdk/envelopes/#envelope-headers
             $envelopeHeader = [
                 'sent_at' => gmdate('Y-m-d\TH:i:s\Z'),
                 'dsn' => (string) $this->options->getDsn(),

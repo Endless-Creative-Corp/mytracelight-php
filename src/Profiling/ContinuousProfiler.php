@@ -38,7 +38,7 @@ final class ContinuousProfiler
 
     /**
      * @var float The maximum duration of a profile chunk in seconds, which fits a full chunk of samples (slightly
-     *            more than 60 seconds) and stays below the 66 seconds Relay accepts
+     *            more than 60 seconds) and stays below the 66 seconds the server accepts
      */
     private const MAX_CHUNK_DURATION = 65.0;
 
@@ -471,7 +471,7 @@ final class ContinuousProfiler
             return;
         }
 
-        // Like Relay, only the samples with a stack are counted
+        // Like the server, only the samples with a stack are counted
         $sampleCount = \count(array_filter($entries, static function ($entry): bool {
             return $entry instanceof \ExcimerLogEntry;
         }));

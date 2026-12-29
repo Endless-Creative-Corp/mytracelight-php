@@ -725,7 +725,7 @@ final class HubTest extends TestCase
             ]));
 
         $hub = new Hub($client);
-        $transactionContext = TransactionContext::fromHeaders('', 'sentry-sample_rate=1');
+        $transactionContext = TransactionContext::fromHeaders('', 'mytracelight-sample_rate=1');
         $transaction = $hub->startTransaction($transactionContext);
 
         $this->assertFalse($transaction->getSampled());
@@ -845,7 +845,7 @@ final class HubTest extends TestCase
             ]),
             TransactionContext::fromHeaders(
                 '566e3688a61d4bc888951642d6f14a19-566e3688a61d4bc8',
-                'sentry-sample_rand=2.0'
+                'mytracelight-sample_rand=2.0'
             ),
             true,
         ];
@@ -1124,7 +1124,7 @@ final class HubTest extends TestCase
 
         $hub = new Hub($client);
 
-        $dsc = DynamicSamplingContext::fromHeader('sentry-trace_id=d49d9bf66f13450b81f65bc51cf49c03,sentry-public_key=public');
+        $dsc = DynamicSamplingContext::fromHeader('mytracelight-trace_id=d49d9bf66f13450b81f65bc51cf49c03,mytracelight-public_key=public');
         $transactionMetaData = new TransactionMetadata(null, $dsc);
         $transactionContext = new TransactionContext(TransactionContext::DEFAULT_NAME, null, $transactionMetaData);
 

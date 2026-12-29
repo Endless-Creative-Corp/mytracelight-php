@@ -72,7 +72,7 @@ final class PropagationContext
     }
 
     /**
-     * Returns a string that can be used for the `sentry-trace` header & meta tag.
+     * Returns a string that can be used for the `mytracelight-trace` header & meta tag.
      */
     public function toTraceparent(): string
     {

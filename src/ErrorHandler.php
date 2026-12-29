@@ -38,8 +38,8 @@ final class ErrorHandler
 
     /**
      * The number of innermost stack frames kept for the backtrace of a fatal
-     * error. Together with the outermost ones this mirrors the limit Relay
-     * enforces on stack traces.
+     * error. Together with the outermost ones this mirrors the limit the
+     * server enforces on stack traces.
      */
     private const FATAL_ERROR_BACKTRACE_INNERMOST_FRAMES = 200;
 

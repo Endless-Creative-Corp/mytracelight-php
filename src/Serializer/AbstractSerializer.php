@@ -485,7 +485,7 @@ abstract class AbstractSerializer
 
     private function isCancellation(\Throwable $exception): bool
     {
-        // Catch blocks here handle throwing autoloaders (#1112); an unloaded SDK has no detector.
+        // Catch blocks here handle throwing autoloaders; an unloaded SDK has no detector.
         return class_exists(MyTraceLightSdk::class, false) && MyTraceLightSdk::isCancellation($exception);
     }
 }

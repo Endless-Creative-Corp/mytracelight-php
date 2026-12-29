@@ -54,7 +54,7 @@ final class LogsHandlerTest extends TestCase
                 $log->attributes()->toSimpleArray(),
                 static function (string $key) {
                     // We are not testing MyTraceLight's own attributes here, only the ones the user supplied so filter them out of the expected attributes
-                    return !str_starts_with($key, 'sentry.') && $key !== 'server.address';
+                    return !str_starts_with($key, 'mytracelight.') && $key !== 'server.address';
                 },
                 \ARRAY_FILTER_USE_KEY
             )
@@ -131,8 +131,8 @@ final class LogsHandlerTest extends TestCase
         $logs = Logs::getInstance()->aggregator()->all();
         $this->assertCount(1, $logs);
         $log = $logs[0];
-        $this->assertArrayHasKey('sentry.origin', $log->attributes()->toSimpleArray());
-        $this->assertSame('auto.log.monolog', $log->attributes()->toSimpleArray()['sentry.origin']);
+        $this->assertArrayHasKey('mytracelight.origin', $log->attributes()->toSimpleArray());
+        $this->assertSame('auto.log.monolog', $log->attributes()->toSimpleArray()['mytracelight.origin']);
     }
 
     public function testChannelNotIncludedByDefault(): void
@@ -166,7 +166,7 @@ final class LogsHandlerTest extends TestCase
         $this->assertCount(1, $logs);
         $log = $logs[0];
         $this->assertSame('No origin attribute', $log->getBody());
-        $this->assertArrayNotHasKey('sentry.origin', $log->attributes()->toSimpleArray());
+        $this->assertArrayNotHasKey('mytracelight.origin', $log->attributes()->toSimpleArray());
     }
 
     public static function handleDataProvider(): iterable
