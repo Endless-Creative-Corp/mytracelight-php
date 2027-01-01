@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Runtime protection (`MyTraceLight\Rasp\Rasp`): detects attacks in requests, and checks for SQL, shell, file and URL sinks. It reports by default (`monitor`) and rejects attacks in `block` mode. Nothing is active until you call `Rasp::protect()` or add the PSR-15 middleware.
+- Decoys: paths and API keys no legitimate client uses, from your MyTraceLight settings. Using one is reported as a critical detection.
+
 ## 1.0.0
 
 First MyTraceLight release.

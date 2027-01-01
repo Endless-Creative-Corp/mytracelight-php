@@ -46,12 +46,14 @@
         "open-telemetry/sdk": "^1.1",
         "phpstan/phpstan": "^2.2",
         "phpunit/phpunit": "^8.5.52|^9.6.34",
+        "psr/http-server-middleware": "^1.0",
         "spiral/roadrunner-http": "^3.6",
         "spiral/roadrunner-worker": "^3.6"
     },
     "suggest": {
         "ext-excimer": "Enable MyTraceLight profiling with the Excimer PHP extension.",
-        "monolog/monolog": "Allow sending log messages to MyTraceLight by using the included Monolog handler."
+        "monolog/monolog": "Allow sending log messages to MyTraceLight by using the included Monolog handler.",
+        "psr/http-server-middleware": "Allow protecting PSR-15 applications with the included RaspMiddleware."
     },
     "autoload": {
         "files": [
@@ -94,7 +96,7 @@
     "prefer-stable": true,
     "extra": {
         "branch-alias": {
-            "dev-main": "1.0.x-dev"
+            "dev-main": "1.1.x-dev"
         }
     }
 }

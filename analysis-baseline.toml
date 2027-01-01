@@ -1003,6 +1003,312 @@ message = '''Invalid return type for function `MyTraceLight\Profiling\Profile::g
 count = 1
 
 [[issues]]
+file = "src/Rasp/Agent.php"
+code = "implicit-to-string-cast"
+message = 'Implicit conversion to `string` for left operand via `MyTraceLight\Dsn::__toString()`.'
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "invalid-type-cast"
+message = "Casting `mixed` to `array`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "less-specific-argument"
+message = "Argument type mismatch for argument #1 of `array_change_key_case`: expected `array<string, mixed>`, but provided type `array<array-key, mixed>` is less specific."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "less-specific-nested-argument-type"
+message = 'Argument type mismatch for argument #2 of `MyTraceLight\Rasp\Agent::check`: expected `(callable(MyTraceLight\Rasp\InspectedRequest|null, MyTraceLight\Rasp\Config): iterable<mixed, array{0: string, 1: string, 2: string, 3: string, 4: int, 5: int}>)`, but provided type `(closure(MyTraceLight\Rasp\InspectedRequest|null): iterable<mixed, mixed>)` is less specific.'
+count = 3
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "less-specific-nested-argument-type"
+message = 'Argument type mismatch for argument #2 of `MyTraceLight\Rasp\Agent::check`: expected `(callable(MyTraceLight\Rasp\InspectedRequest|null, MyTraceLight\Rasp\Config): iterable<mixed, array{0: string, 1: string, 2: string, 3: string, 4: int, 5: int}>)`, but provided type `(closure(MyTraceLight\Rasp\InspectedRequest|null, MyTraceLight\Rasp\Config): iterable<mixed, mixed>)` is less specific.'
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 8
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "mixed-assignment"
+message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "non-existent-function"
+message = 'Could not find definition for function `MyTraceLight\Rasp\litespeed_finish_request` (also tried as `litespeed_finish_request` in a broader scope).'
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "possibly-false-argument"
+message = "Argument #1 of function `array_change_key_case` is possibly `false`, but parameter type `array<string, string>` does not accept it."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "possibly-false-operand"
+message = "Possibly false right operand used in string concatenation (type `false|string`)."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "possibly-null-operand"
+message = 'Possibly null left operand used in string concatenation (type `MyTraceLight\Dsn|null`).'
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "redundant-cast"
+message = "Redundant cast to `(string)`: the expression already has this type."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "redundant-logical-operation"
+message = "Redundant `&&` operation: left operand is always truthy and right operand is evaluated."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "redundant-logical-operation"
+message = "Redundant `&&` operation: left operand is evaluated and right operand is always truthy."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Agent.php"
+code = "redundant-type-comparison"
+message = "Redundant type assertion: `$name` is already `non-empty-string`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/AllowEntry.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "src/Rasp/AllowEntry.php"
+code = "mixed-assignment"
+message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
+count = 2
+
+[[issues]]
+file = "src/Rasp/CommandAnalyzer.php"
+code = "invalid-operand"
+message = "Invalid type for left operand."
+count = 2
+
+[[issues]]
+file = "src/Rasp/CommandAnalyzer.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #2 of `array_slice`: expected `int`, but found `mixed`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/CommandAnalyzer.php"
+code = "redundant-cast"
+message = "Redundant cast to `(string)`: the expression already has this type."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Config.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 6
+
+[[issues]]
+file = "src/Rasp/Decoys.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "invalid-destructuring-source"
+message = "Invalid destructuring assignment: Cannot unpack type `string` into variables."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "invalid-operand"
+message = "Invalid type for left operand."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "invalid-return-statement"
+message = 'Invalid return type for function `MyTraceLight\Rasp\Detector::find`: expected `array{0: int, 1: int}|null`, but found `list{string, mixed}`.'
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "less-specific-nested-return-statement"
+message = '''Returned type `list{int(0), mixed}` is less specific than the declared return type `array{0: int, 1: int}|null` for function `MyTraceLight\Rasp\Detector::findInternalTarget` due to nested 'mixed'.'''
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "mixed-argument"
+message = 'Invalid argument type for argument #1 of `MyTraceLight\Rasp\Detector::stripPort`: expected `string`, but found `mixed`.'
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #1 of `strlen`: expected `string`, but found `mixed`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #1 of `strrpos`: expected `string`, but found `mixed`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #1 of `substr`: expected `string`, but found `mixed`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 2
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "mixed-operand"
+message = "Left operand in binary operation has type `mixed`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Detector.php"
+code = "reference-to-undefined-variable"
+message = "Reference created from a previously undefined variable `$match`."
+count = 5
+
+[[issues]]
+file = "src/Rasp/HostClassifier.php"
+code = "redundant-cast"
+message = "Redundant cast to `(string)`: the expression already has this type."
+count = 1
+
+[[issues]]
+file = "src/Rasp/HostClassifier.php"
+code = "reference-to-undefined-variable"
+message = "Reference created from a previously undefined variable `$match`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/InspectedRequest.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 2
+
+[[issues]]
+file = "src/Rasp/InspectedRequest.php"
+code = "redundant-cast"
+message = "Redundant cast to `(string)`: the expression already has this type."
+count = 1
+
+[[issues]]
+file = "src/Rasp/InspectedRequest.php"
+code = "reference-to-undefined-variable"
+message = "Reference created from a previously undefined variable `$match`."
+count = 3
+
+[[issues]]
+file = "src/Rasp/PathCleaner.php"
+code = "reference-to-undefined-variable"
+message = "Reference created from a previously undefined variable `$match`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/RaspBlockedException.php"
+code = "possible-method-access-on-null"
+message = "Attempting to call a method on `null`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Redactor.php"
+code = "reference-to-undefined-variable"
+message = "Reference created from a previously undefined variable `$isCut`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/RemoteConfig.php"
+code = "deprecated-function"
+message = "Call to deprecated function: `curl_close`."
+count = 1
+
+[[issues]]
+file = "src/Rasp/RemoteConfig.php"
+code = "implicit-to-string-cast"
+message = 'Implicit conversion to `string` for left operand via `MyTraceLight\Dsn::__toString()`.'
+count = 1
+
+[[issues]]
+file = "src/Rasp/RemoteConfig.php"
+code = "implicit-to-string-cast"
+message = 'Implicit conversion to `string` for right operand via `MyTraceLight\Dsn::__toString()`.'
+count = 1
+
+[[issues]]
+file = "src/Rasp/RemoteConfig.php"
+code = "impossible-condition"
+message = "This condition (type `false`) will always evaluate to false."
+count = 1
+
+[[issues]]
+file = "src/Rasp/RemoteConfig.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 8
+
+[[issues]]
+file = "src/Rasp/RemoteConfig.php"
+code = "redundant-comparison"
+message = "Redundant `<` comparison: left-hand side is never less than right-hand side."
+count = 1
+
+[[issues]]
+file = "src/Rasp/Store/ApcuStore.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 2
+
+[[issues]]
+file = "src/Rasp/Store/FileStore.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "src/Rasp/UrlAnalyzer.php"
+code = "mixed-assignment"
+message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
+count = 1
+
+[[issues]]
+file = "src/Rasp/UrlAnalyzer.php"
+code = "reference-to-undefined-variable"
+message = "Reference created from a previously undefined variable `$match`."
+count = 1
+
+[[issues]]
 file = "src/Serializer/AbstractSerializer.php"
 code = "generic-object-iteration"
 message = "Iterating over a generic `object`. This will iterate its public properties."
